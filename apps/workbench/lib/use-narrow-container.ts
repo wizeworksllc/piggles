@@ -10,10 +10,10 @@
 // WHY THIS IS SAFE FROM THE OSCILLATION TRAP. Measuring an element and then
 // changing what is inside it is how a responsive toolbar starts flickering:
 // collapse because it overflows, and now it fits, so expand, so it overflows.
-// (scroll-strip.tsx hit the same shape and solved it the same way.) This is
-// immune because the element it measures is `w-full` inside PANE_SHELL, so its
-// width is set by the PANE, not by its own contents — changing the children
-// cannot change the measurement.
+// (Silica's own scrollable TabsList hits the same shape and solves it the same
+// way.) This is immune because the element it measures is `w-full` inside
+// PANE_SHELL, so its width is set by the PANE, not by its own contents —
+// changing the children cannot change the measurement.
 
 import { useEffect, useState, type RefObject } from 'react';
 
