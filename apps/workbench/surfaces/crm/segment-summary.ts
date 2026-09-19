@@ -41,8 +41,8 @@ function isBranch(node: unknown): node is Branch {
   return kind === 'and' || kind === 'or' || kind === 'not';
 }
 
-/** Every condition in the tree, in the order they were written. Flattening is
- *  what lets one line stay readable however deeply the groups nest. */
+/** Every condition in the tree, used only to decide whether a rule is too long
+ *  to write out in full. The SENTENCE is built by walking the tree, not this. */
 function leaves(node: unknown): Leaf[] {
   if (isLeaf(node)) return [node];
   if (!isBranch(node)) return [];
@@ -79,14 +79,76 @@ function describeLeaf(leaf: Leaf, custom: CustomFieldIndex): string {
 }
 
 /**
- * One line for the whole tree: the first condition in full, then how many others
- * ride with it. The first is the useful half — it is usually what the group was
- * named after — and the count says whether there is more to open.
+ * Above this many conditions a rule stops being a sentence and starts being a
+ * paragraph, so the tail is counted instead. Every group the platform seeds has
+ * three or fewer, so in practice this only catches something hand-built.
+ */
+const MAX_SPELLED_OUT = 4;
+
+/**
+ * ONE LINE FOR THE WHOLE TREE, WITH ITS CONNECTORS.
+ *
+ * This used to print the FIRST condition and count the rest: "Number of orders
+ * is at least 1, and 2 more". The reasoning was that the first condition is
+ * usually what the group was named after. Measured against the groups the
+ * platform actually seeds, it is not:
+ *
+ *     At Risk     shown: "Number of orders is at least 1, and 2 more"
+ *                 means: has ordered AND has not ordered for 90 days
+ *
+ * So the one line said "everyone who has ever bought from you", the count beside
+ * it said 0, and those two facts together read as a broken platform rather than
+ * as an empty group. The condition that explains the 0 was one of the two it
+ * hid. Naming a group after its first rule is a guess; printing its rules is not
+ * (persona issue 539).
+ *
+ * `not` is spelled out too. It used to be dropped silently, so a group built on
+ * "not subscribed" read as "Subscribed to marketing is yes" — the exact opposite
+ * of the group, in a sentence with no hint anything was missing.
  */
 export function describeRule(rules: unknown, custom: CustomFieldIndex = {}): string {
-  const all = leaves(rules);
-  const [first, ...rest] = all;
-  if (first === undefined) return NO_CONDITIONS;
-  const head = describeLeaf(first, custom);
-  return rest.length === 0 ? head : `${head}, and ${String(rest.length)} more`;
+  if (leaves(rules).length === 0) return NO_CONDITIONS;
+  if (leaves(rules).length > MAX_SPELLED_OUT) {
+    const [first, ...rest] = leaves(rules);
+    const head = first === undefined ? NO_CONDITIONS : describeLeaf(first, custom);
+    return `${head}, and ${String(rest.length)} more`;
+  }
+  return describeNode(rules, custom, null);
+}
+
+/**
+ * The tree as a sentence. `parent` is the connector this node sits under, so a
+ * group of a DIFFERENT kind gets brackets: without them
+ * "(opened or clicked) and subscribed" flattens into "opened or clicked and
+ * subscribed", which an English reader groups the other way round.
+ */
+function describeNode(
+  node: unknown,
+  custom: CustomFieldIndex,
+  parent: 'and' | 'or' | null
+): string {
+  if (isLeaf(node)) return describeLeaf(node, custom);
+  if (!isBranch(node)) return '';
+  if (node.kind === 'not') {
+    const inner = describeNode(node.child, custom, null);
+    return inner === '' ? '' : `not (${inner})`;
+  }
+  // Hoisted: inside the callback TypeScript no longer remembers that the `not`
+  // case returned above, so the parameter widens back to all three kinds.
+  const kind: 'and' | 'or' = node.kind;
+  const parts = (node.children ?? [])
+    .map((child) => describeNode(child, custom, kind))
+    .filter((part) => part !== '');
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return parts[0] ?? '';
+  const joined = joinWith(parts, kind);
+  return parent !== null && parent !== kind ? `(${joined})` : joined;
+}
+
+/** "A and B" for two, "A, B, and C" for more — the way it would be said out
+ *  loud, rather than "A and B and C". */
+function joinWith(parts: string[], kind: 'and' | 'or'): string {
+  if (parts.length === 2) return `${parts[0] ?? ''} ${kind} ${parts[1] ?? ''}`;
+  const last = parts[parts.length - 1] ?? '';
+  return `${parts.slice(0, -1).join(', ')}, ${kind} ${last}`;
 }
