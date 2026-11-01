@@ -28,7 +28,7 @@ resources:
   - namespace.yaml
   - apps/piggles-web.yaml
   - apps/piggles-account.yaml
-  # - apps/piggles-console.yaml  (third)
+  - apps/piggles-console.yaml
 
 # Hashed name (`piggles-app-env-<hash>`), and the Deployments' references are
 # rewritten to match: a change to a value is a new ConfigMap, so the pods that
