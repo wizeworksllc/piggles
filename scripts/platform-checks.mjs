@@ -19,12 +19,16 @@
 //
 // ── WHAT IS NOT IN THE LIST ────────────────────────────────────────────────
 //
-// sparx's checks about its own repository: the workspace boundaries, which
-// packages publish, Dockerfile paths and dependencies (relative to sparx's
+// sparx's checks about its own repository: which packages publish, Dockerfile paths and dependencies (relative to sparx's
 // root, not this one), the database (Prisma selects, migrations, SQL), the
 // service environment and the Kubernetes overlays. Those either do not apply
 // to a repository that installs the platform as packages, or are proved here
 // by other means (the image build proves the Dockerfiles).
+//
+// check-boundaries IS in the list, although it is mostly about sparx's own
+// tree: its Piggles rules (no sparx app code, no `@sparx/*`, no other brand's
+// name in Piggles' own words, held to a baseline that may only fall) run only
+// when this repository sits at piggles/, which is here.
 //
 // A NEW cross-console check in sparx is not picked up by itself. Add its name
 // below, or it guards only sparx's console.
@@ -39,6 +43,7 @@ const CHECKS = [
   'check-action-labels',
   'check-american-spelling',
   'check-api-hrefs',
+  'check-boundaries',
   'check-app-names',
   'check-automation-health',
   'check-billing-plans',
@@ -83,11 +88,13 @@ const CHECKS = [
 const named = process.env.PLATFORM_DIR;
 if (!named) {
   if (process.env.GITHUB_ACTIONS === 'true') {
-    console.error('✗ platform-checks: PLATFORM_DIR is not set. CI must check sparx out and set it.');
+    console.error(
+      '✗ platform-checks: PLATFORM_DIR is not set. CI must check the platform repository out and set it.'
+    );
     process.exit(1);
   }
   console.warn(
-    'platform-checks skipped: they need a sparx checkout with this repository at piggles/ ' +
+    'platform-checks skipped: they need a platform checkout with this repository at piggles/ ' +
       'inside it, named by PLATFORM_DIR. CI builds that layout on every pull request.'
   );
   process.exit(0);
@@ -101,7 +108,7 @@ const inside = join(PLATFORM, 'piggles');
 if (!existsSync(inside) || realpathSync(inside) !== realpathSync(PIGGLES)) {
   console.error(
     `✗ platform-checks: ${inside} is not this repository (${PIGGLES}). Check this ` +
-      'repository out at piggles/ inside the sparx checkout, or the checks read the wrong console.'
+      'repository out at piggles/ inside the platform checkout, or the checks read the wrong console.'
   );
   process.exit(1);
 }
@@ -111,7 +118,7 @@ for (const name of CHECKS) {
   const script = join(PLATFORM, 'scripts', `${name}.mjs`);
   if (!existsSync(script)) {
     // Renamed or deleted in sparx. Fail by name: skipping it would guard nothing in silence.
-    failed.push(`${name} (missing from sparx)`);
+    failed.push(`${name} (missing from the platform)`);
     continue;
   }
   const run = spawnSync(process.execPath, [script], { cwd: PLATFORM, encoding: 'utf8' });
