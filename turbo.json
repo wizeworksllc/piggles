@@ -17,7 +17,8 @@
       "dependsOn": ["^build"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["PLATFORM_DIR", "GITHUB_ACTIONS"]
     },
     "test:coverage": {
       "dependsOn": ["^build"],
