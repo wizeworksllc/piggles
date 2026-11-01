@@ -37,11 +37,9 @@ const config = {
   // WizeLens patches node:http and reads its own files: load it from node_modules, not a bundle.
   serverExternalPackages: ['@wizeworks/lens-node'],
   output: 'standalone',
-  // Monorepo: trace from the REPO root, not from `piggles/`. This app pulls
-  // workspace deps from BOTH trees — `@piggles/*` alongside it and `@wizeworksllc/auth-client`
-  // above it — so a tracing root inside `piggles/` would produce a standalone
-  // bundle missing the platform half.
-  outputFileTracingRoot: join(__dirname, '../../../'),
+  // Trace from the repository root, where pnpm installs every dependency, so the
+  // standalone bundle carries `@piggles/*` and the published `@wizeworksllc/*` alike.
+  outputFileTracingRoot: join(__dirname, '../../'),
 };
 
 export default config;

@@ -25,8 +25,8 @@
     "clean": "rm -rf .turbo dist *.tsbuildinfo"
   },
   "dependencies": {
-    "@wizeworksllc/silica-catalog": "workspace:*",
-    "@wizeworksllc/site-themes": "workspace:*",
+    "@wizeworksllc/silica-catalog": "1.262.0",
+    "@wizeworksllc/site-themes": "1.262.0",
     "@wizeworks/silicaui-builder": "catalog:",
     "@wizeworks/silicaui-html": "catalog:",
     "@wizeworks/silicaui-react": "catalog:"

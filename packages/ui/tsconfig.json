@@ -1,5 +1,5 @@
 {
-  "extends": "../../../tsconfig.base.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     // `react-jsx`, overriding the base's `preserve` — same reason as
     // sparx/packages/brand: these components do not import React at runtime, and the

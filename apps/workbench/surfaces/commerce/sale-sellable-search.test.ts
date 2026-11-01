@@ -110,7 +110,7 @@ describe('the item picker', () => {
   const pane = () =>
     readFileSync(
       // The picker moved out of sale-lines.tsx (sparx persona issue 230).
-      join(repoRoot(), 'piggles/apps/workbench/surfaces/commerce/sale-sellable-picker.tsx'),
+      join(repoRoot(), 'apps/workbench/surfaces/commerce/sale-sellable-picker.tsx'),
       'utf8'
     );
 

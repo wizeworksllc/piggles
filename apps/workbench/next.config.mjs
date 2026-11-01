@@ -109,8 +109,9 @@ const config = {
     dangerouslyAllowLocalIP: DEV,
   },
   output: 'standalone',
-  // Trace from the REPO root: this app pulls from `piggles/` and `wizeworks/` both.
-  outputFileTracingRoot: join(__dirname, '../../../'),
+  // Trace from the repository root, where pnpm installs every dependency, so the
+  // standalone bundle carries `@piggles/*` and the published `@wizeworksllc/*` alike.
+  outputFileTracingRoot: join(__dirname, '../../'),
 };
 
 export default config;

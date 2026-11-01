@@ -1,5 +1,5 @@
 {
-  "extends": "../../../tsconfig.base.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     // @wizeworksllc/auth-client-server reads `process.env`. Type roots are
     // per-compilation, so the dependency having @types/node does not help

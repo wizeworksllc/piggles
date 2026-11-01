@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PLATFORM_ROOT, platformPath } from '../platform-source';
 import { REWRITTEN_INDUSTRIES, industryDescription } from './industry-words';
 
 // A REWRITE FOR A LINE OF WORK NOBODY OFFERS REWRITES NOTHING.
@@ -11,28 +11,14 @@ import { REWRITTEN_INDUSTRIES, industryDescription } from './industry-words';
 // goes on showing the platform's. The same trap `vocabulary.ts` warns about in
 // its own header. [[feedback_absent_behaves_like_fine]]
 
-function repoRoot(): string {
-  let dir = import.meta.dirname;
-  for (let i = 0; i < 12; i += 1) {
-    if (existsSync(join(dir, 'pnpm-workspace.yaml'))) return dir;
-    const up = dirname(dir);
-    if (up === dir) break;
-    dir = up;
-  }
-  throw new Error('repo root not found: no pnpm-workspace.yaml above this file');
-}
-
-const STARTERS = join(
-  repoRoot(),
-  'wizeworks',
-  'services',
-  'api-rest',
-  'src',
-  'lib',
-  'industry-starters.ts'
-);
+// The starters live in the platform's api-rest (lib/platform-source.ts).
+const STARTERS =
+  PLATFORM_ROOT === null
+    ? null
+    : platformPath('wizeworks', 'services', 'api-rest', 'src', 'lib', 'industry-starters.ts');
 
 function offeredSlugs(): string[] {
+  if (STARTERS === null) return [];
   if (!existsSync(STARTERS)) throw new Error(`industry starters not found at ${STARTERS}`);
   const source = readFileSync(STARTERS, 'utf8');
   const start = source.indexOf('const STARTERS: IndustryStarter[] = [');
@@ -42,8 +28,9 @@ function offeredSlugs(): string[] {
 
 describe('what Piggles says a line of work sets up', () => {
   const offered = offeredSlugs();
+  const onPlatform = it.skipIf(PLATFORM_ROOT === null);
 
-  it('rewrites only lines of work the platform offers', () => {
+  onPlatform('rewrites only lines of work the platform offers', () => {
     // The denominator. A parse that collapsed would make every key below look
     // wrong, or none of them checkable.
     expect(offered.length).toBeGreaterThan(5);
@@ -53,7 +40,7 @@ describe('what Piggles says a line of work sets up', () => {
     expect(unknown, 'these keys rewrite nothing: no starter has that slug').toEqual([]);
   });
 
-  it('covers every one of them, so no card is left speaking the other language', () => {
+  onPlatform('covers every one of them, so no card is left speaking the other language', () => {
     // Unlike the other brand vocabularies, absence here is NOT a statement that
     // the platform got it right: every one of these sentences lists the parts by
     // their internal names. A new starter needs a sentence written for it.

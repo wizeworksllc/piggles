@@ -80,7 +80,7 @@ describe('the till', () => {
   // What the pane holds lives in use-counter-sale.ts, the box it fills in
   // use-sale-payment.ts (split out in sparx persona issue 230).
   const read = (file: string) =>
-    readFileSync(join(repoRoot(), 'piggles/apps/workbench/surfaces/commerce', file), 'utf8');
+    readFileSync(join(repoRoot(), 'apps/workbench/surfaces/commerce', file), 'utf8');
   const pane = () => read('use-counter-sale.ts');
 
   it('works out who is buying from the same field that prices them', () => {

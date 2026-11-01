@@ -1,0 +1,68 @@
+// Where the platform's source is, for the few tests that hold this console to
+// the server it talks to (the scan kinds api-rest accepts, the starters it
+// offers, the page sign-up links to). That source lives in wizeworksllc/sparx;
+// Piggles left that repository in docs/153 Phase 4 and installs the platform as
+// published packages, which carry only what a browser needs.
+//
+// Found, in order: $PLATFORM_DIR, then a checkout beside this repository named
+// `sparx.works` or `sparx`. CI checks the platform out and sets PLATFORM_DIR, so
+// there a missing checkout FAILS. A local run without one skips these tests and
+// says so, rather than passing as though it had compared anything.
+
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+
+/** This repository's root, found rather than counted. */
+export function repoRoot(from: string = import.meta.dirname): string {
+  let dir = from;
+  for (let i = 0; i < 12; i += 1) {
+    if (existsSync(join(dir, 'pnpm-workspace.yaml'))) return dir;
+    const up = dirname(dir);
+    if (up === dir) break;
+    dir = up;
+  }
+  throw new Error(`No pnpm-workspace.yaml above ${from}. A test would scan nothing.`);
+}
+
+/** A platform checkout is one that has its packages where this expects them. */
+function isPlatform(dir: string): boolean {
+  return existsSync(join(dir, 'wizeworks', 'packages'));
+}
+
+function findPlatform(): string | null {
+  const named = process.env.PLATFORM_DIR;
+  if (named) {
+    const dir = resolve(named);
+    if (!isPlatform(dir)) {
+      throw new Error(`PLATFORM_DIR is ${dir}, which has no wizeworks/packages.`);
+    }
+    return dir;
+  }
+  const parent = dirname(repoRoot());
+  for (const name of ['sparx.works', 'sparx']) {
+    const dir = join(parent, name);
+    if (isPlatform(dir)) return dir;
+  }
+  if (process.env.CI) {
+    throw new Error(
+      'CI has no platform checkout. Check out wizeworksllc/sparx and set PLATFORM_DIR.'
+    );
+  }
+  return null;
+}
+
+/** The platform root, or null on a local run with no checkout beside this one. */
+export const PLATFORM_ROOT = findPlatform();
+
+if (PLATFORM_ROOT === null) {
+  console.warn(
+    'platform-source: no wizeworksllc/sparx checkout beside this repository and no ' +
+      'PLATFORM_DIR, so the tests that compare this console with the server are skipped.'
+  );
+}
+
+/** A path inside the platform. Only call it where PLATFORM_ROOT is not null. */
+export function platformPath(...parts: string[]): string {
+  if (PLATFORM_ROOT === null) throw new Error('platformPath called with no platform checkout');
+  return join(PLATFORM_ROOT, ...parts);
+}

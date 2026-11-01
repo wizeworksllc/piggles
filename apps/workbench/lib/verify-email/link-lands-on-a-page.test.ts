@@ -10,13 +10,16 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { sendsOnArrival } from '../../../account/lib/verify-email-landing';
+import { PLATFORM_ROOT, platformPath, repoRoot } from '../platform-source';
 
-const REPO = path.resolve(__dirname, '../../../../..');
-const SIGN_UP = path.join(REPO, 'wizeworks/packages/auth/src/sign-up.ts');
-const ACCOUNT_APP = path.join(REPO, 'piggles/apps/account/app');
+// Sign-up is the platform's (lib/platform-source.ts); the account app is beside this one.
+const SIGN_UP =
+  PLATFORM_ROOT === null ? null : platformPath('wizeworks/packages/auth/src/sign-up.ts');
+const ACCOUNT_APP = path.join(repoRoot(), 'apps/account/app');
 
 describe('the confirm-your-email link', () => {
-  it('comes back to a page the account app has', () => {
+  it.skipIf(SIGN_UP === null)('comes back to a page the account app has', () => {
+    if (SIGN_UP === null) return;
     expect(fs.existsSync(SIGN_UP), SIGN_UP).toBe(true);
     expect(fs.existsSync(ACCOUNT_APP), ACCOUNT_APP).toBe(true);
     const match = /sendVerificationEmail\(\{[\s\S]*?callbackURL:\s*'([^']+)'/.exec(

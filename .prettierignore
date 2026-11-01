@@ -1,0 +1,19 @@
+node_modules
+dist
+build
+.next
+.turbo
+coverage
+pnpm-lock.yaml
+*.tsbuildinfo
+**/next-env.d.ts
+**/playwright/.auth/**
+
+# Delivered art batches. `images/` is a DROP ZONE, not source: raw art from the
+# illustrator plus the manifest and usage notes that ship with each batch.
+# packages/mascot/scripts/ingest.mjs READS it; nothing builds from it, and a
+# vendor's formatting must not block a push.
+images/**
+
+.claude/skills/**
+.claude/worktrees/**

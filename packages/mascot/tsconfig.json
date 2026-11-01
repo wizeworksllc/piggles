@@ -1,5 +1,5 @@
 {
-  "extends": "../../../tsconfig.base.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     // `react-jsx`, for the same reason as @piggles/brand: nothing here imports
     // React at runtime, and under the base's `preserve` TypeScript would resolve

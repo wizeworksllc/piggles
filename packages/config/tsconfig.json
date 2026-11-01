@@ -1,5 +1,5 @@
 {
-  "extends": "../../../tsconfig.base.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     // Resolves @piggles/brand from source without requiring a build or an
     // install to have run. The workspace link is the real resolution path in an

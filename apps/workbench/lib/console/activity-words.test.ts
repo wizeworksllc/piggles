@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PLATFORM_ROOT, platformPath } from '../platform-source';
 import { RENAMED_ACTIONS, activityWord } from './activity-words';
 
 // A RENAME FOR AN ACTION NOTHING WRITES RENAMES NOTHING.
@@ -15,17 +16,6 @@ import { RENAMED_ACTIONS, activityWord } from './activity-words';
 // So the keys are checked against the actions the platform actually writes,
 // found by scanning for them. [[feedback_absent_behaves_like_fine]]
 
-function repoRoot(): string {
-  let dir = import.meta.dirname;
-  for (let i = 0; i < 12; i += 1) {
-    if (existsSync(join(dir, 'pnpm-workspace.yaml'))) return dir;
-    const up = dirname(dir);
-    if (up === dir) break;
-    dir = up;
-  }
-  throw new Error('repo root not found: no pnpm-workspace.yaml above this file');
-}
-
 function tsFiles(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
     if (entry === 'node_modules' || entry === 'dist' || entry === '.next') continue;
@@ -37,8 +27,7 @@ function tsFiles(dir: string, out: string[] = []): string[] {
 }
 
 function auditActions(): Set<string> {
-  const root = repoRoot();
-  const roots = [join(root, 'wizeworks', 'packages'), join(root, 'wizeworks', 'services')];
+  const roots = [platformPath('wizeworks', 'packages'), platformPath('wizeworks', 'services')];
   for (const dir of roots) {
     if (!existsSync(dir)) throw new Error(`scan root missing: ${dir}`);
   }
@@ -83,9 +72,11 @@ const WRITTEN_ANOTHER_WAY = new Set([
 ]);
 
 describe('the words Piggles uses for what has been happening', () => {
-  const written = auditActions();
+  // The platform's source, where the actions are written (lib/platform-source.ts).
+  const written = PLATFORM_ROOT === null ? new Set<string>() : auditActions();
+  const onPlatform = it.skipIf(PLATFORM_ROOT === null);
 
-  it('renames only actions the platform really writes', () => {
+  onPlatform('renames only actions the platform really writes', () => {
     // The denominator first: a scan that found nothing would make every key
     // below look wrong, and a scan that found everything would make none of
     // them checkable.
@@ -98,7 +89,7 @@ describe('the words Piggles uses for what has been happening', () => {
     expect(unwritten, 'these keys rename nothing: no service writes that audit action').toEqual([]);
   });
 
-  it('keeps the ungreppable list to what is really ungreppable', () => {
+  onPlatform('keeps the ungreppable list to what is really ungreppable', () => {
     const nowFindable = [...WRITTEN_ANOTHER_WAY].filter((action) => written.has(action));
     expect(
       nowFindable,
@@ -110,7 +101,7 @@ describe('the words Piggles uses for what has been happening', () => {
     expect(unused).toEqual([]);
   });
 
-  it('leaves the platform sentence alone when there is nothing to say', () => {
+  onPlatform('leaves the platform sentence alone when there is nothing to say', () => {
     // The great majority. An entry for every action would be a second copy of
     // the API's table to keep in step, and the absence of one is the honest
     // statement that the platform already got it right.
