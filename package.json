@@ -22,6 +22,7 @@
     "check:piggles-apps": "node scripts/check-apps.mjs",
     "check:copy-key-sentences": "node scripts/check-copy-key-sentences.mjs",
     "check:em-dashes": "node scripts/check-em-dashes.mjs",
+    "check:k8s": "node scripts/check-k8s.mjs",
     "check:piggles-nav": "node scripts/check-nav-vocabulary.mjs",
     "check:piggles-plain-words": "node scripts/check-plain-words.mjs",
     "check:screen-name-collisions": "node scripts/check-screen-name-collisions.mjs",

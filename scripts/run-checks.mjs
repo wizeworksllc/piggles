@@ -20,6 +20,7 @@ const CHECKS = [
   'check-apps',
   'check-copy-key-sentences',
   'check-em-dashes',
+  'check-k8s',
   'check-nav-vocabulary',
   'check-plain-words',
   'check-screen-name-collisions',
