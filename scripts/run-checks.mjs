@@ -26,6 +26,7 @@ const CHECKS = [
   'check-screen-names',
   'check-theme-opacity',
   'check-toolbar-names',
+  'check-transpile-packages',
 ];
 
 const quiet = process.argv.includes('--quiet');

@@ -28,6 +28,7 @@
     "check:screen-names": "node scripts/check-screen-names.mjs",
     "check:piggles-theme": "node scripts/check-theme-opacity.mjs",
     "check:toolbar-names": "node scripts/check-toolbar-names.mjs",
+    "check:transpile-packages": "node scripts/check-transpile-packages.mjs",
     "provision:piggles-stripe": "node scripts/provision-stripe.mjs"
   },
   "devDependencies": {
