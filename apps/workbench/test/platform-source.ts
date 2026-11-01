@@ -1,11 +1,11 @@
 // Where the platform's source is, for the few tests that hold this console to
 // the server it talks to (the scan kinds api-rest accepts, the starters it
-// offers, the page sign-up links to). That source lives in wizeworksllc/sparx;
+// offers, the page sign-up links to). That source lives in wizeworksllc/platform;
 // Piggles left that repository in docs/153 Phase 4 and installs the platform as
 // published packages, which carry only what a browser needs.
 //
 // Found, in order: $PLATFORM_DIR, then a checkout beside this repository named
-// `sparx.works` or `sparx`. GitHub Actions checks the platform out and sets PLATFORM_DIR, so
+// `sparx.works` or `platform`. GitHub Actions checks the platform out and sets PLATFORM_DIR, so
 // there a missing checkout FAILS. A local run without one skips these tests and
 // says so, rather than passing as though it had compared anything.
 
@@ -39,7 +39,7 @@ function findPlatform(): string | null {
     return dir;
   }
   const parent = dirname(repoRoot());
-  for (const name of ['sparx.works', 'sparx']) {
+  for (const name of ['sparx.works', 'platform']) {
     const dir = join(parent, name);
     if (isPlatform(dir)) return dir;
   }

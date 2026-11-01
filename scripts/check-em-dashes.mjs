@@ -87,24 +87,27 @@ const CONSOLE_ROOTS = [
  *
  * These are SHARED packages, not one brand's, which is why a check in the
  * Piggles repository reads them: both consoles seed from exactly these files.
- * They live in wizeworksllc/sparx, so they are read from the platform checkout
+ * They live in wizeworksllc/platform, so they are read from the platform checkout
  * (scripts/lib/platform-dir.mjs). CI always has one. A local run without one
  * checks the console half only and says so.
  *
  * A stale ROW is a migration and is not this. This half stops the next one
  * being typed.
  */
-const SEED_ROOTS = PLATFORM === null ? [] : [
-  join(PLATFORM, 'wizeworks', 'packages', 'builder-schemas', 'src', 'catalog'),
-  join(PLATFORM, 'wizeworks', 'packages', 'db', 'src', 'sample-data'),
-  join(PLATFORM, 'wizeworks', 'packages', 'db', 'prisma'),
-  join(PLATFORM, 'wizeworks', 'packages', 'crm', 'src', 'services'),
-  join(PLATFORM, 'wizeworks', 'packages', 'legal-templates', 'src'),
-  join(PLATFORM, 'wizeworks', 'packages', 'modules', 'src'),
-  join(PLATFORM, 'wizeworks', 'packages', 'silica-catalog', 'src'),
-  join(PLATFORM, 'wizeworks', 'packages', 'email', 'src', 'templates'),
-  join(PLATFORM, 'wizeworks', 'services', 'api-rest', 'src', 'lib', 'ai'),
-];
+const SEED_ROOTS =
+  PLATFORM === null
+    ? []
+    : [
+        join(PLATFORM, 'wizeworks', 'packages', 'builder-schemas', 'src', 'catalog'),
+        join(PLATFORM, 'wizeworks', 'packages', 'db', 'src', 'sample-data'),
+        join(PLATFORM, 'wizeworks', 'packages', 'db', 'prisma'),
+        join(PLATFORM, 'wizeworks', 'packages', 'crm', 'src', 'services'),
+        join(PLATFORM, 'wizeworks', 'packages', 'legal-templates', 'src'),
+        join(PLATFORM, 'wizeworks', 'packages', 'modules', 'src'),
+        join(PLATFORM, 'wizeworks', 'packages', 'silica-catalog', 'src'),
+        join(PLATFORM, 'wizeworks', 'packages', 'email', 'src', 'templates'),
+        join(PLATFORM, 'wizeworks', 'services', 'api-rest', 'src', 'lib', 'ai'),
+      ];
 
 const SCAN_ROOTS = [...CONSOLE_ROOTS, ...SEED_ROOTS];
 
@@ -226,7 +229,7 @@ const sentences = consoleHalf.sentences + seedHalf.sentences;
 // total would hide it.
 if (PLATFORM === null) {
   console.warn(
-    'check:em-dashes: the seed half is skipped. No wizeworksllc/sparx checkout beside ' +
+    'check:em-dashes: the seed half is skipped. No wizeworksllc/platform checkout beside ' +
       'this repository and no PLATFORM_DIR. CI reads it against a fresh checkout.'
   );
 }

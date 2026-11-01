@@ -54,10 +54,10 @@ jobs:
     steps:
       # sparx is public, so no token. Its main is what the console is compared
       # against, which is the same main the platform packages are published from.
-      - name: Check out the platform (wizeworksllc/sparx)
+      - name: Check out the platform (wizeworksllc/platform)
         uses: actions/checkout@v4
         with:
-          repository: wizeworksllc/sparx
+          repository: wizeworksllc/platform
           ref: main
           path: platform
 

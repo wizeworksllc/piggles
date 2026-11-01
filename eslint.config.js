@@ -1,6 +1,6 @@
 // Flat ESLint config for the Piggles repository. No package carries its own
 // config, so `eslint .` in any of them finds this one. It started as a copy of
-// the platform's root config (wizeworksllc/sparx) when Piggles moved out.
+// the platform's root config (wizeworksllc/platform) when Piggles moved out.
 
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
