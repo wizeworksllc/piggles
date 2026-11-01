@@ -92,11 +92,21 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      # A heap cap on the CI runner only, never on a laptop. This repository is
+      # private, so its runner is the smaller GitHub class, and Node sizes its
+      # default heap from the machine's memory: the console's type-aware lint
+      # ran out at that default (sparx's runner is larger and sets the same cap).
+      # The cap stays below the runner's RAM, so a runaway process fails with a
+      # heap error that names its package instead of losing the runner.
       - name: Lint
         run: pnpm lint
+        env:
+          NODE_OPTIONS: --max-old-space-size=5120
 
       - name: Typecheck
         run: pnpm typecheck
+        env:
+          NODE_OPTIONS: --max-old-space-size=5120
 
       - name: Test
         run: pnpm test
