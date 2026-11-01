@@ -33,7 +33,7 @@ import type { WorkbenchModule } from '@/components/module-scope';
 //
 // Note what the gate does NOT mean here. sparx hides a module the account has
 // not bought; Piggles has no module pricing and every app is included
-// (piggles/CLAUDE.md RULE #2), so on a correctly provisioned Piggles business
+// (CLAUDE.md RULE #2), so on a correctly provisioned Piggles business
 // the entitlement half of that gate never fires. What survives is the per-person
 // half, which is real under both brands. If an app is missing from a Piggles
 // rail, the fault is in provisioning, not here.

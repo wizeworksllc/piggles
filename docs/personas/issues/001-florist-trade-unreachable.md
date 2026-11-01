@@ -12,7 +12,7 @@
 ## What happened
 
 The onboarding trade picker offers nine options
-(`piggles/apps/account/components/onboarding.tsx`, `TRADES`):
+(`apps/account/components/onboarding.tsx`, `TRADES`):
 
 `food · salon · apparel · professional · fitness · auto-parts · electronics · wholesale · generic`
 
@@ -29,7 +29,7 @@ Neither is reachable from Piggles. A florist signing up picks "Something else",
 starter and the generic pack over a business the platform has purpose-built
 content for.
 
-Meanwhile `piggles/apps/account/components/brand-panel.tsx:96` tells that same
+Meanwhile `apps/account/components/brand-panel.tsx:96` tells that same
 person, on the screen before: **"For bakeries, barbers, florists, garages and
 workshops."**
 
@@ -63,7 +63,7 @@ an eleventh?
 
 ## Where it lives
 
-- `piggles/apps/account/components/onboarding.tsx` — `TRADES`, `TRADE_SHELF`
+- `apps/account/components/onboarding.tsx` — `TRADES`, `TRADE_SHELF`
 - `wizeworks/services/api-rest/src/lib/industry-starters.ts`
 - `wizeworks/packages/db/src/sample-data/packs/florist.ts`
 
@@ -100,10 +100,10 @@ Florist is now named and ranked like the rest:
 
 ## Where the fix lives
 
-- `piggles/apps/account/lib/trade-options.ts` — labels + order, browser-safe
-- `piggles/apps/account/lib/trades.ts` — `tradeOptions()`, reading the packs
-- `piggles/apps/account/app/onboarding/page.tsx` — reads them on the server
-- `piggles/apps/account/lib/looks.ts` — the florist shelf and words
+- `apps/account/lib/trade-options.ts` — labels + order, browser-safe
+- `apps/account/lib/trades.ts` — `tradeOptions()`, reading the packs
+- `apps/account/app/onboarding/page.tsx` — reads them on the server
+- `apps/account/lib/looks.ts` — the florist shelf and words
 
 ## Confirmed, and what is still not
 

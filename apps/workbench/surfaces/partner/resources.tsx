@@ -57,7 +57,7 @@ const PITCH: PitchSection[] = [
   {
     // HEADING AND BODY BOTH, because this section is about the PRICING MODEL and
     // the two products do not share one. sparx is priced per module switched on;
-    // Piggles is one flat price with every app included (piggles/CLAUDE.md
+    // Piggles is one flat price with every app included (CLAUDE.md
     // RULE #2). A partner repeating the wrong one is misselling, which is why
     // nothing on this screen may be a name swap.
     heading: productCopy('partner.pitch.modularHeading', 'They only pay for what they switch on'),

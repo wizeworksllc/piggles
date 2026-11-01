@@ -115,7 +115,7 @@
 
   /* ── sparx module keys, mapped onto the same groups ─────────────────────────
    * NOT legacy, and not optional. The workbench SURFACES are shared platform code
-   * (piggles/CLAUDE.md: shell forks, surfaces do not), and they emit
+   * (CLAUDE.md: shell forks, surfaces do not), and they emit
    * `data-module="commerce"` and friends. Without these pairs every shared surface
    * rendered inside Piggles resolves `--color-module` to nothing at all — not to a
    * fallback hue, to blank. Keep complete against sparx/packages/brand/src/theme.css; a

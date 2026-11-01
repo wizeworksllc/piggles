@@ -66,9 +66,9 @@ about the read. [[feedback_never_present_absence_as_measurement]]
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/b2b/wholesale-order-row.ts` — new
-- `piggles/apps/workbench/surfaces/b2b/wholesale-order-row.test.ts` — new
-- `piggles/apps/workbench/surfaces/b2b/orders-list.tsx` — the cell
+- `apps/workbench/surfaces/b2b/wholesale-order-row.ts` — new
+- `apps/workbench/surfaces/b2b/wholesale-order-row.test.ts` — new
+- `apps/workbench/surfaces/b2b/orders-list.tsx` — the cell
 
 ## Not in sparx
 

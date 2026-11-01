@@ -61,9 +61,9 @@ is the right register there. That difference is what the brand split is for.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/inventory/backorders.tsx`
-- `piggles/apps/workbench/surfaces/inventory/backorder-detail.tsx`
-- `piggles/apps/workbench/surfaces/inventory/preorders.tsx`
+- `apps/workbench/surfaces/inventory/backorders.tsx`
+- `apps/workbench/surfaces/inventory/backorder-detail.tsx`
+- `apps/workbench/surfaces/inventory/preorders.tsx`
 
 ## Proof
 

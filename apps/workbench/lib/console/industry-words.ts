@@ -6,7 +6,7 @@
 //   "A clothing store: size charts, an apparel catalog, US sales tax, tiered
 //    shipping, keystone markup, a VIP segment, and a newsletter + sale campaign."
 //
-// Seven nouns, and four of them are words piggles/CLAUDE.md RULE #3 names as
+// Seven nouns, and four of them are words CLAUDE.md RULE #3 names as
 // terms a person must never be made to learn: catalog, segment, markup, and a
 // `+` doing the work of "and". The heading above these cards promises "a head
 // start built for it"; the cards then list the parts by their internal names, so

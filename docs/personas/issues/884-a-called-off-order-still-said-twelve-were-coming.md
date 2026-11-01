@@ -104,9 +104,9 @@ reads 24.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/inventory/purchase-orders-data.ts`
+- `apps/workbench/surfaces/inventory/purchase-orders-data.ts`
 - `sparx/apps/workbench/surfaces/inventory/purchase-orders-data.ts`
-- `piggles/apps/workbench/surfaces/inventory/outstanding-units.test.ts` (new)
+- `apps/workbench/surfaces/inventory/outstanding-units.test.ts` (new)
 - `sparx/apps/workbench/surfaces/inventory/outstanding-units.test.ts` (new)
 
 ## Two things checked and correctly NOT filed

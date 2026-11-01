@@ -25,7 +25,7 @@ Its header explains in forty lines why it replaced dockview's own overflow list.
 **Nothing imported it.**
 
 ```
-$ grep -rn "TabListMenu" piggles/apps/workbench
+$ grep -rn "TabListMenu" apps/workbench
 lib/dock/tab-list-menu.tsx:61:interface TabListMenuProps {
 lib/dock/tab-list-menu.tsx:67:export function TabListMenu({ panels, activePanel }: TabListMenuProps) {
 ```
@@ -225,16 +225,16 @@ exception nobody can see the effect of is how the next one gets waved through."
 
 ## Files
 
-- `piggles/apps/workbench/lib/dock/group-actions.tsx`
+- `apps/workbench/lib/dock/group-actions.tsx`
 - `sparx/apps/workbench/lib/dock/group-actions.tsx`
 - `sparx/apps/workbench/lib/dock/tab-scroll.tsx` (new, ported)
 - seven Stock detail surfaces in piggles, six in sparx
-- `piggles/apps/workbench/surfaces/scheduling/bookings-data.ts`
-- `piggles/apps/workbench/surfaces/scheduling/booking-manage.tsx`
-- `piggles/apps/workbench/surfaces/scheduling/booking-tab-title.test.ts` (new)
-- `piggles/apps/workbench/surfaces/crm/object-type-detail.tsx`
-- `piggles/apps/workbench/surfaces/invoicing/invoice-preview.tsx`
-- `piggles/apps/workbench/surfaces/invoicing/template-preview.tsx`
+- `apps/workbench/surfaces/scheduling/bookings-data.ts`
+- `apps/workbench/surfaces/scheduling/booking-manage.tsx`
+- `apps/workbench/surfaces/scheduling/booking-tab-title.test.ts` (new)
+- `apps/workbench/surfaces/crm/object-type-detail.tsx`
+- `apps/workbench/surfaces/invoicing/invoice-preview.tsx`
+- `apps/workbench/surfaces/invoicing/template-preview.tsx`
 - `sparx/apps/workbench/surfaces/commerce/cart-detail.tsx`
 - `sparx/apps/workbench/surfaces/crm/object-type-detail.tsx`
 - `sparx/apps/workbench/surfaces/invoicing/invoice-preview.tsx`

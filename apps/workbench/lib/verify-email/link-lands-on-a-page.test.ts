@@ -10,9 +10,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { sendsOnArrival } from '../../../account/lib/verify-email-landing';
-import { PLATFORM_ROOT, platformPath, repoRoot } from '../platform-source';
+import { PLATFORM_ROOT, platformPath, repoRoot } from '../../test/platform-source';
 
-// Sign-up is the platform's (lib/platform-source.ts); the account app is beside this one.
+// Sign-up is the platform's (test/platform-source.ts); the account app is beside this one.
 const SIGN_UP =
   PLATFORM_ROOT === null ? null : platformPath('wizeworks/packages/auth/src/sign-up.ts');
 const ACCOUNT_APP = path.join(repoRoot(), 'apps/account/app');

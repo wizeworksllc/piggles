@@ -13,7 +13,7 @@ import type { OnboardingStep } from './types';
 //     Choose a template — "or design your own in the Builder."
 //
 // "CMS" is in `BANNED_IN_PRODUCT_COPY`, which is the enforceable half of
-// piggles/CLAUDE.md RULE #3, and "the Builder" is a product name this console does
+// CLAUDE.md RULE #3, and "the Builder" is a product name this console does
 // not use — it calls that screen My Site. Marisol has never heard either word.
 // Issue #008.
 //
@@ -46,7 +46,7 @@ const WORDS: [RegExp, string][] = [
   // is something she still has to buy. Every Piggles business is given one at
   // signup and the account app says so, so the sentence has to start from the
   // address she already has. The console must not talk about price at all
-  // (piggles/CLAUDE.md RULE #2), which "purchase" edges towards.
+  // (CLAUDE.md RULE #2), which "purchase" edges towards.
   [
     /Purchase a domain or connect one you already own\./g,
     'You already have one. Use your own web address instead whenever you are ready.',

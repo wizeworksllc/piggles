@@ -2,7 +2,7 @@ import type { AppChapter } from '../types';
 
 // The deeper parts of My Site, split out of ../site.ts to keep that file short.
 //
-// Checked against piggles/apps/workbench/lib/surfaces/catalog/builder.ts and the
+// Checked against apps/workbench/lib/surfaces/catalog/builder.ts and the
 // panes behind it: surfaces/studio (publish, history, preview, page settings,
 // record templates, product listings), surfaces/builder (form settings, the
 // submissions inbox, page results, blueprints, site identity) and the account

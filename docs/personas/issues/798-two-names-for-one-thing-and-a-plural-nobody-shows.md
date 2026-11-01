@@ -125,5 +125,5 @@ here so it is visible rather than quietly dropped.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/commerce/product-types-list.tsx`
+- `apps/workbench/surfaces/commerce/product-types-list.tsx`
 - `piggles|sparx/apps/workbench/surfaces/commerce/product-type-detail.tsx`

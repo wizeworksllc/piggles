@@ -59,7 +59,7 @@ colorless ghost is transparent AND theme-correct, which is what was wanted in
 the first place.
 
 Four fewer `color="neutral"` call sites. Counted properly at the end of the
-session rather than carried forward: `piggles/apps` has **451** at HEAD and
+session rather than carried forward: `apps` has **451** at HEAD and
 **433** in the working tree, and the diff removes **18** and adds **0**. The
 "445 → 432" figures quoted earlier in this run were counted over a different
 scope and were wrong; these are `git grep` against HEAD and are reproducible.

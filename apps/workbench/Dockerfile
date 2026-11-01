@@ -1,29 +1,23 @@
 # syntax=docker/dockerfile:1.7
 #
 # @piggles/console — mypiggles.com, the operating console. Standalone Next.js on
-# Node 24 alpine, built from the repo ROOT context:
+# Node 24 alpine, built from the repository root:
 #
-#   docker build -f piggles/apps/workbench/Dockerfile -t piggles/console:tag .
-#
-# ── WHY THIS IS NOT sparx/apps/workbench/Dockerfile WITH A PATH CHANGED ────────────
-#
-# It looks nearly identical to sparx's and it is a separate file on purpose.
-# piggles/CLAUDE.md RULE #0: either product must be deletable tomorrow without
-# affecting the other, and a shared Dockerfile is a shared build — deleting
-# sparx/apps/workbench would delete this image's recipe.
-#
-# The two lists are also already different (this one carries the four
-# `@piggles/*` packages and sparx's does not) and they will drift further as
-# each product's surfaces change. Nothing keeps them honest by eye:
-# scripts/check-dockerfile-deps.mjs verifies EACH file against its OWN app's
-# declared closure, which is why adding a workspace dependency here without
-# re-running it is the one way to break this image.
+#   docker build -f apps/workbench/Dockerfile \
+#     --secret id=github_packages_token,env=GITHUB_PACKAGES_TOKEN \
+#     --secret id=fontawesome_npm_token,env=FONTAWESOME_NPM_TOKEN \
+#     -t piggles-console:tag .
 #
 # The image name is `piggles-console`, not `piggles-workbench`: the directory is
-# `sparx/apps/workbench` because the console is a workbench-shaped app, but nothing a
-# person or an ops runbook sees should use a word this product does not have
-# (RULE #3 — the lexicon calls it the console, and the package is
-# `@piggles/console`).
+# `apps/workbench` because the console is a workbench-shaped app (it was forked
+# from sparx's), but nothing a person or an ops runbook sees should use a word
+# this product does not have (RULE #3: the lexicon calls it the console, and the
+# package is `@piggles/console`).
+#
+# The platform libraries the forked surfaces sit on (api-client, cms-editor,
+# query, the schema packages, the database-free auth client) install from GitHub
+# Packages. None installs the database or an auth server; sparx's
+# check-publishable refuses to publish one that would.
 
 ARG NODE_VERSION=24-alpine
 
@@ -36,105 +30,36 @@ WORKDIR /repo
 FROM base AS builder
 
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json tsconfig.base.json .npmrc ./
-COPY piggles/apps/workbench/package.json piggles/apps/workbench/
+COPY apps/workbench/package.json apps/workbench/
 
-# Piggles' own.
-COPY piggles/packages/auth-handoff/package.json piggles/packages/auth-handoff/
-COPY piggles/packages/brand/package.json piggles/packages/brand/
-COPY piggles/packages/config/package.json piggles/packages/config/
-COPY piggles/packages/mascot/package.json piggles/packages/mascot/
-COPY piggles/packages/studio/package.json piggles/packages/studio/
-COPY piggles/packages/ui/package.json piggles/packages/ui/
+# Piggles' own. Every workspace member the app declares, directly or through
+# another, must be here: the filtered install resolves declarations, and a
+# member left out leaves a dangling link the build cannot resolve.
+COPY packages/auth-handoff/package.json packages/auth-handoff/
+COPY packages/brand/package.json packages/brand/
+COPY packages/config/package.json packages/config/
+COPY packages/mascot/package.json packages/mascot/
+COPY packages/studio/package.json packages/studio/
+COPY packages/ui/package.json packages/ui/
 
-# The platform libraries the ~450 forked surfaces sit on. Brand-blind by policy:
-# none of them may state a sparx value, and the @wizeworksllc/* scope makes that
-# legible in the name.
-#
-# NEITHER `sparx/packages/brand` NOR `sparx/packages/ui` IS IN THIS LIST ANY MORE, and that
-# took two edits rather than one. Dropping them as direct dependencies was easy —
-# the console imported neither. The image still pulled them in regardless, via:
-#
-#     @piggles/console → @wizeworksllc/cms-editor → @wizeworksllc/ui → @sparx/brand
-#
-# So sparx's actual brand package was inside the Piggles image by way of the CMS
-# editor, and "nothing renders from it" is not the test the migration has to
-# pass. The chain turned out to be held up by exactly two things: `cn`, a
-# 26-line tailwind-merge wrapper with no brand in it, and a type from a module
-# manifest written for the removed dashboard that nothing consumed. `cn` moved to
-# @wizeworksllc/silica-corrections (re-exported from @wizeworksllc/ui, so admin was
-# untouched) and the four dead manifests were deleted. Broken 2026-08-16.
-#
-# If either package reappears below, something re-coupled — find the new edge
-# rather than adding the COPY line back.
-COPY wizeworks/packages/api-client/package.json wizeworks/packages/api-client/
-COPY wizeworks/packages/app-kit/package.json wizeworks/packages/app-kit/
-COPY wizeworks/packages/attribution/package.json wizeworks/packages/attribution/
-COPY wizeworks/packages/auth-client-server/package.json wizeworks/packages/auth-client-server/
-# The database-free halves of platform packages (docs/153, Phase 3): the browser
-# auth client and role vocabularies, the module roster, the sequence schemas, and
-# the posting-cadence maths. This image installs no database layer and no auth
-# server; the packages they were split from stay with api-rest.
-COPY wizeworks/packages/auth-client/package.json wizeworks/packages/auth-client/
-COPY wizeworks/packages/email-sequence-schemas/package.json wizeworks/packages/email-sequence-schemas/
-COPY wizeworks/packages/module-roster/package.json wizeworks/packages/module-roster/
-COPY wizeworks/packages/social-cadence/package.json wizeworks/packages/social-cadence/
-COPY wizeworks/packages/brand-core/package.json wizeworks/packages/brand-core/
-COPY wizeworks/packages/automation-schemas/package.json wizeworks/packages/automation-schemas/
-COPY wizeworks/packages/brand-registry/package.json wizeworks/packages/brand-registry/
-COPY wizeworks/packages/builder-schemas/package.json wizeworks/packages/builder-schemas/
-COPY wizeworks/packages/cms-editor/package.json wizeworks/packages/cms-editor/
-COPY wizeworks/packages/commerce-schemas/package.json wizeworks/packages/commerce-schemas/
-COPY wizeworks/packages/crm-schemas/package.json wizeworks/packages/crm-schemas/
-COPY wizeworks/packages/field-schema/package.json wizeworks/packages/field-schema/
-# The address table. Pure data — but the catch-all route resolves paths through
-# it during the SERVER render, so a missing copy fails at boot, not lazily.
-COPY wizeworks/packages/links/package.json wizeworks/packages/links/
-COPY wizeworks/packages/migration/package.json wizeworks/packages/migration/
-COPY wizeworks/packages/query/package.json wizeworks/packages/query/
-COPY wizeworks/packages/silica-catalog/package.json wizeworks/packages/silica-catalog/
-COPY wizeworks/packages/silica-corrections/package.json wizeworks/packages/silica-corrections/
-COPY wizeworks/packages/site-themes/package.json wizeworks/packages/site-themes/
-COPY wizeworks/packages/story-schemas/package.json wizeworks/packages/story-schemas/
-
-# The Font Awesome Pro token reaches pnpm as an env var for one command, read
-# from a BuildKit secret mount. It is never COPYed and never lands in a layer.
+# Both tokens reach pnpm as env vars for this one command, read from BuildKit
+# secret mounts, so neither is COPYed or lands in a layer. Font Awesome falls
+# back to empty, which pnpm still counts as set: an UNSET variable makes pnpm
+# drop the whole .npmrc, registry lines included.
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
     --mount=type=secret,id=fontawesome_npm_token \
+    --mount=type=secret,id=github_packages_token,required=true \
     FONTAWESOME_NPM_TOKEN="$(cat /run/secrets/fontawesome_npm_token 2>/dev/null || true)" \
+    GITHUB_PACKAGES_TOKEN="$(cat /run/secrets/github_packages_token)" \
     pnpm install --frozen-lockfile --filter @piggles/console...
 
-# Source for every workspace dep + the app itself.
-COPY piggles/packages/auth-handoff piggles/packages/auth-handoff
-COPY piggles/packages/brand piggles/packages/brand
-COPY piggles/packages/config piggles/packages/config
-COPY piggles/packages/mascot piggles/packages/mascot
-COPY piggles/packages/studio piggles/packages/studio
-COPY piggles/packages/ui piggles/packages/ui
-COPY wizeworks/packages/api-client wizeworks/packages/api-client
-COPY wizeworks/packages/app-kit wizeworks/packages/app-kit
-COPY wizeworks/packages/attribution wizeworks/packages/attribution
-COPY wizeworks/packages/auth-client-server wizeworks/packages/auth-client-server
-COPY wizeworks/packages/auth-client wizeworks/packages/auth-client
-COPY wizeworks/packages/email-sequence-schemas wizeworks/packages/email-sequence-schemas
-COPY wizeworks/packages/module-roster wizeworks/packages/module-roster
-COPY wizeworks/packages/social-cadence wizeworks/packages/social-cadence
-COPY wizeworks/packages/brand-core wizeworks/packages/brand-core
-COPY wizeworks/packages/automation-schemas wizeworks/packages/automation-schemas
-COPY wizeworks/packages/brand-registry wizeworks/packages/brand-registry
-COPY wizeworks/packages/builder-schemas wizeworks/packages/builder-schemas
-COPY wizeworks/packages/cms-editor wizeworks/packages/cms-editor
-COPY wizeworks/packages/commerce-schemas wizeworks/packages/commerce-schemas
-COPY wizeworks/packages/crm-schemas wizeworks/packages/crm-schemas
-COPY wizeworks/packages/field-schema wizeworks/packages/field-schema
-COPY wizeworks/packages/links wizeworks/packages/links
-COPY wizeworks/packages/migration wizeworks/packages/migration
-COPY wizeworks/packages/query wizeworks/packages/query
-COPY wizeworks/packages/silica-catalog wizeworks/packages/silica-catalog
-COPY wizeworks/packages/silica-corrections wizeworks/packages/silica-corrections
-COPY wizeworks/packages/site-themes wizeworks/packages/site-themes
-COPY wizeworks/packages/story-schemas wizeworks/packages/story-schemas
-COPY piggles/apps/workbench piggles/apps/workbench
-
+COPY packages/auth-handoff packages/auth-handoff
+COPY packages/brand packages/brand
+COPY packages/config packages/config
+COPY packages/mascot packages/mascot
+COPY packages/studio packages/studio
+COPY packages/ui packages/ui
+COPY apps/workbench apps/workbench
 
 ARG APP_VERSION=dev
 ENV NEXT_PUBLIC_APP_VERSION=$APP_VERSION
@@ -148,12 +73,12 @@ ENV NEXT_PUBLIC_POSTHOG_HOST=$NEXT_PUBLIC_POSTHOG_HOST
 # and sets its own cap to match the pod's memory limit, which must never be
 # shadowed by a build-time value.
 #
-# The console carries the SAME surface layer sparx's workbench does (it is a fork
-# of it, by RULE #0), so it hits the same wall: `next build` type-checks the whole
-# thing and the program no longer fits V8's default ~4 GB. It does not fail as a
-# type error — the worker dies with `Ineffective mark-compacts near heap limit`
-# and SIGABRT, which reads as a broken build rather than a box that ran short.
-# Stable server-action ids across builds (SI-2). No secret = Next picks a random key, as before.
+# The console carries the same surface layer sparx's workbench does, so it hits
+# the same wall: `next build` type-checks the whole thing and the program no
+# longer fits V8's default ~4 GB. It does not fail as a type error — the worker
+# dies with `Ineffective mark-compacts near heap limit` and SIGABRT, which reads
+# as a broken build rather than a box that ran short.
+# Stable server-action ids across builds (SI-2). No secret = Next picks a random key.
 RUN --mount=type=secret,id=next_actions_key \
     key="$(cat /run/secrets/next_actions_key 2>/dev/null || true)"; \
     if [ -n "$key" ]; then export NEXT_SERVER_ACTIONS_ENCRYPTION_KEY="$key"; fi; \
@@ -178,9 +103,9 @@ ENV APP_VERSION=$APP_VERSION
 RUN addgroup --system --gid 1001 nodejs \
  && adduser --system --uid 1001 --ingroup nodejs nextjs
 
-COPY --from=builder --chown=nextjs:nodejs /repo/piggles/apps/workbench/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /repo/piggles/apps/workbench/.next/static ./piggles/apps/workbench/.next/static
-COPY --from=builder --chown=nextjs:nodejs /repo/piggles/apps/workbench/public ./piggles/apps/workbench/public
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/workbench/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/workbench/.next/static ./apps/workbench/.next/static
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/workbench/public ./apps/workbench/public
 
 USER nextjs
 
@@ -190,4 +115,4 @@ EXPOSE 3000
 ARG WIZELENS_RELEASE=local
 ENV WIZELENS_RELEASE=$WIZELENS_RELEASE
 
-CMD ["node", "piggles/apps/workbench/server.js"]
+CMD ["node", "apps/workbench/server.js"]

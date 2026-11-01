@@ -53,7 +53,7 @@ fifteen of them.
 
 ## Where it lives
 
-The products list pane in `piggles/apps/workbench`. The capability exists below
+The products list pane in `apps/workbench`. The capability exists below
 it — the API already carries bulk product operations (`bulk_update_product_status`
 is an addressable tool) — so what is missing is the selection UI, not the
 operation.

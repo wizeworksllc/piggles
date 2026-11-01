@@ -6,7 +6,7 @@ import { handoffEntryUrl } from '@piggles/auth-handoff';
 //
 // The platform ships `requireSession()`, and the console cannot use it: it
 // redirects to `/sign-in`, a route that does not exist here and never will. The
-// console has NO sign-in UI at all (piggles/CLAUDE.md: `getpiggles.com` is the
+// console has NO sign-in UI at all (CLAUDE.md: `getpiggles.com` is the
 // auth authority), so an unauthenticated visitor has to leave the domain
 // entirely.
 //

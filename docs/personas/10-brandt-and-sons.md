@@ -28,7 +28,7 @@ Much of that surface is **known not to be built** — STATUS.md is explicit that
 the meters record and nothing reads them yet, and FOLLOW_UPS #1 and #2 are open.
 So this run is not expected to be clean. Its job is to establish **exactly where
 the surface stops**, and — more importantly — that nothing already shipped
-violates the rules in RULE #2 of piggles/CLAUDE.md while the rest is missing:
+violates the rules in RULE #2 of CLAUDE.md while the rest is missing:
 
 - a capacity limit **never stops work in progress** and never degrades what
   exists

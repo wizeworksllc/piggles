@@ -136,7 +136,7 @@ one — it just no longer fires at a business with two stylists in it.
 `services/api-rest/src/routes/v1/staff/{members,views}.ts` (a `bookable` field and a
 `PUT …/bookable`; `bookable` is `null`, not `false`, when Bookings is off — a business
 that has not bought appointments is not a business whose people are "not bookable") ·
-`piggles/apps/workbench/surfaces/staff/*` · `surfaces/scheduling/resources-*.tsx` ·
+`apps/workbench/surfaces/staff/*` · `surfaces/scheduling/resources-*.tsx` ·
 `surfaces/commerce/sold-by-section.tsx`
 
 ### Confirmed on screen

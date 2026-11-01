@@ -72,7 +72,7 @@ cannot tell which one it is looking at — because it CAN tell, from
 
 ## Where it lives
 
-`piggles/apps/workbench/lib/api/write-failure.ts` — `isOffline`, which returned
+`apps/workbench/lib/api/write-failure.ts` — `isOffline`, which returned
 true for `error instanceof TypeError` as well as for `!navigator.onLine`.
 
 ## The fix

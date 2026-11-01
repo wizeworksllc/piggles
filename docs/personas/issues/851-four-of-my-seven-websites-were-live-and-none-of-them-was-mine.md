@@ -181,7 +181,7 @@ prettier clean on every touched file.
 - `wizeworks/apps/site/components/booking/booking-services.tsx` (the public empty state)
 - `wizeworks/packages/builder/src/services/site-service.ts` (a comment quoting a headline that no longer exists)
 - `wizeworks/services/api-rest/src/routes/v1/properties.ts` (`publishedPageCount`)
-- `piggles/apps/workbench/surfaces/studio/publish-words.ts` + `.test.ts`
+- `apps/workbench/surfaces/studio/publish-words.ts` + `.test.ts`
 - `{piggles,sparx}/apps/workbench/surfaces/sites/sites-list.tsx` + `data.ts`
 
 ## The thing to remember

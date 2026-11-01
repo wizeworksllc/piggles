@@ -3,7 +3,7 @@
 **Status:** fixed and proven
 **Severity:** medium
 **Found by:** Devi, on Customers → Email templates
-**Surface:** `piggles|sparx/apps/workbench/surfaces/crm/templates-list.tsx` · `piggles/apps/workbench/lib/console/copy.ts` · `wizeworks/packages/crm/src/services/sales-template-service.ts`
+**Surface:** `piggles|sparx/apps/workbench/surfaces/crm/templates-list.tsx` · `apps/workbench/lib/console/copy.ts` · `wizeworks/packages/crm/src/services/sales-template-service.ts`
 **Filed:** 2026-09-16
 **Family:** [[feedback_a_promise_in_copy_is_a_contract]] · [[feedback_never_present_absence_as_measurement]] · [[feedback_screen_over_a_function_nobody_calls]]
 

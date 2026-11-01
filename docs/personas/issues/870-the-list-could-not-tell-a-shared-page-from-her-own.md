@@ -124,7 +124,7 @@ clean.
 - `wizeworks/services/api-rest/src/routes/v1/content/entries.ts` (the list carries the scope)
 - `wizeworks/services/api-rest/test/integration/entries-lifecycle.test.ts`
 - `{piggles,sparx}/apps/workbench/surfaces/cms/content-sites.ts` (new)
-- `piggles/apps/workbench/surfaces/cms/content-sites.test.ts` (new)
+- `apps/workbench/surfaces/cms/content-sites.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/cms/content-list.tsx` (the column)
 - `{piggles,sparx}/apps/workbench/surfaces/cms/data.ts` (the comment was stale)
 

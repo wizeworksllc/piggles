@@ -96,7 +96,7 @@ Three things the words now get right that the inline version did not:
 - **An unknown countdown is never the calm one**, because "you have plenty of
   time" is a claim about a length we do not have.
 
-The console still never knows a price (piggles/CLAUDE.md RULE #2). Only
+The console still never knows a price (CLAUDE.md RULE #2). Only
 `bill.billing` is read — a phase, a countdown and two dates, with no money in it
 — and every sentence ends at a door to getpiggles.
 

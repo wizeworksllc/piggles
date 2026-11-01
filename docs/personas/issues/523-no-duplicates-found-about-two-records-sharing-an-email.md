@@ -3,7 +3,7 @@
 **Status:** fixed and proven
 **Severity:** minor
 **Found by:** Devi, checking a screen that said everything was fine
-**Surface:** `piggles/apps/workbench/surfaces/crm/duplicates.tsx`
+**Surface:** `apps/workbench/surfaces/crm/duplicates.tsx`
 **Filed:** 2026-09-15
 
 ## What she saw

@@ -140,10 +140,10 @@ Read once on screen before the guard landed, and then from source:
 
 ## Files
 
-- `piggles/apps/account/app/onboarding/page.tsx`
-- `piggles/apps/account/app/onboarding/actions.ts`
-- `piggles/apps/account/lib/onboarding-save.ts`
-- `piggles/apps/account/components/signup-form.tsx`
+- `apps/account/app/onboarding/page.tsx`
+- `apps/account/app/onboarding/actions.ts`
+- `apps/account/lib/onboarding-save.ts`
+- `apps/account/components/signup-form.tsx`
 
 ## Proved red before it was believed
 

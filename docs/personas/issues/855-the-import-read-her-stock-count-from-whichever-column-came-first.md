@@ -113,9 +113,9 @@ ESLint and prettier clean.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/migration/column-guess.ts`
+- `apps/workbench/surfaces/migration/column-guess.ts`
 - `sparx/apps/workbench/surfaces/migration/column-mapper.tsx`
-- `piggles/apps/workbench/surfaces/migration/column-guess.test.ts` (new)
+- `apps/workbench/surfaces/migration/column-guess.test.ts` (new)
 
 ## The thing to remember
 

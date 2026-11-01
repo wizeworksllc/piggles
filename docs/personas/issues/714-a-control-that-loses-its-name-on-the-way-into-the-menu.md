@@ -89,7 +89,7 @@ Spending limits all keep their sentence whichever way the list goes, and this is
 the one whose word is jargon. It now stays.
 
 _And the check that found this was itself a boundary break._ `check:toolbars`
-scans both consoles and was living in `piggles/scripts/`, so a file under
+scans both consoles and was living in `scripts/`, so a file under
 `piggles/` named 21 sparx paths — which is precisely what `check:boundaries`
 exists to stop. It was red. Moved to `scripts/`, where the platform's other
 checks live. Both checks pass.
@@ -98,7 +98,7 @@ checks live. Both checks pass.
 
 - `piggles|sparx/apps/workbench/surfaces/inventory/source-detail.tsx`
 - `piggles|sparx/apps/workbench/surfaces/inventory/sources-list.tsx`
-- `scripts/check-toolbar-primary.mjs` — moved from `piggles/scripts/`, one fewer
+- `scripts/check-toolbar-primary.mjs` — moved from `scripts/`, one fewer
   pinned
 
 ## Proof

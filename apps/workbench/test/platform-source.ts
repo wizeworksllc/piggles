@@ -5,7 +5,7 @@
 // published packages, which carry only what a browser needs.
 //
 // Found, in order: $PLATFORM_DIR, then a checkout beside this repository named
-// `sparx.works` or `sparx`. CI checks the platform out and sets PLATFORM_DIR, so
+// `sparx.works` or `sparx`. GitHub Actions checks the platform out and sets PLATFORM_DIR, so
 // there a missing checkout FAILS. A local run without one skips these tests and
 // says so, rather than passing as though it had compared anything.
 
@@ -43,9 +43,9 @@ function findPlatform(): string | null {
     const dir = join(parent, name);
     if (isPlatform(dir)) return dir;
   }
-  if (process.env.CI) {
+  if (process.env.GITHUB_ACTIONS === 'true') {
     throw new Error(
-      'CI has no platform checkout. Check out wizeworksllc/sparx and set PLATFORM_DIR.'
+      'CI has no platform checkout. Check the platform repository out and set PLATFORM_DIR.'
     );
   }
   return null;
@@ -56,7 +56,7 @@ export const PLATFORM_ROOT = findPlatform();
 
 if (PLATFORM_ROOT === null) {
   console.warn(
-    'platform-source: no wizeworksllc/sparx checkout beside this repository and no ' +
+    'platform-source: no platform checkout beside this repository and no ' +
       'PLATFORM_DIR, so the tests that compare this console with the server are skipped.'
   );
 }

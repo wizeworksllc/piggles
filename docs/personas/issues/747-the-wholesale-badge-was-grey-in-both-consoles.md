@@ -92,7 +92,7 @@ rather than being guessed at. `ALLOWED` is empty today.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/crm/customer-display.ts` — the two names
+- `apps/workbench/surfaces/crm/customer-display.ts` — the two names
 - `sparx/apps/workbench/surfaces/crm/customers-data.ts` — the same two
 - `scripts/check-color-names.mjs` — new
 - `package.json`, `.githooks/pre-push` — wired

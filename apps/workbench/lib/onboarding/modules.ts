@@ -202,7 +202,7 @@ export const SWITCHBOARD_MODULES: SwitchboardModule[] = [
     name: 'Live chat',
     desc: 'A chat box, and who answers it',
     // No marketplace sentence. sparx.market is a sparx PRODUCT, not a Piggles
-    // capability, and the fork inherited the copy naming it — piggles/CLAUDE.md
+    // capability, and the fork inherited the copy naming it — CLAUDE.md
     // RULE #0. Renaming it would offer a listing nobody can sign up for.
     long: 'A chat box on every page, in your own colors. It answers questions about your things and your policies out of what you have already written, and hands you anything it cannot answer itself.',
     feats: [

@@ -175,7 +175,7 @@ fixed date instead of being true only this week.
 ## Files
 
 - `{piggles,sparx}/apps/workbench/surfaces/seo/score-age.ts` (new)
-- `piggles/apps/workbench/surfaces/seo/score-age.test.ts` (new)
+- `apps/workbench/surfaces/seo/score-age.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/seo/audits-list.tsx`
 
 ## The thing to remember

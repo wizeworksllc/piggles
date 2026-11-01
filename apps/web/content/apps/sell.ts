@@ -8,7 +8,7 @@ import type { AppMarketing } from './types';
 //
 // NOTE what is absent and must stay absent: sparx.market and sparx Pay. They are
 // another product's marketplace and another product's gateway, and a Piggles
-// customer cannot sign up for either (piggles/CLAUDE.md, "A sparx PRODUCT is not
+// customer cannot sign up for either (CLAUDE.md, "A sparx PRODUCT is not
 // a Piggles capability"). The console hides both; this file simply never had
 // them.
 //

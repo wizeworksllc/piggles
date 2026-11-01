@@ -23,7 +23,7 @@ above it carries the share button and the account menu. There is no swipe, no
 long press, no gesture:
 
 ```
-$ grep -rn "requestClose" piggles/apps/workbench/components/mobile
+$ grep -rn "requestClose" apps/workbench/components/mobile
 open-sheet.tsx:105:   const closed = await controller.requestClose(paneId);   ← close everything
 ```
 
@@ -116,9 +116,9 @@ case survivable, so this is recorded rather than optimized.
 
 ## Files
 
-- `piggles/apps/workbench/components/mobile/open-sheet.tsx`
-- `piggles/apps/workbench/components/mobile/nav-bar.tsx`
-- `piggles/apps/workbench/components/mobile/app-grid.tsx`
+- `apps/workbench/components/mobile/open-sheet.tsx`
+- `apps/workbench/components/mobile/nav-bar.tsx`
+- `apps/workbench/components/mobile/app-grid.tsx`
 - `sparx/apps/workbench/components/mobile/open-sheet.tsx`
 - `sparx/apps/workbench/components/mobile/nav-bar.tsx`
 

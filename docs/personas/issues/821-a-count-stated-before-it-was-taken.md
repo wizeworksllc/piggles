@@ -117,7 +117,7 @@ Proved red by removing the two attributes from the feedback pane:
 ```
 ✖ counts: 1 toolbar states a count before the read has landed
 
-  piggles/apps/workbench/surfaces/feedback/feedback-list.tsx
+  apps/workbench/surfaces/feedback/feedback-list.tsx
      status prints rows.length, which is [] until the query answers,
      so the bar says zero over a pane that is still loading — and keeps
      saying it if the read fails.
@@ -149,7 +149,7 @@ now, through `productSurfaceTitle`, so a rename in `vocabulary.ts` carries.
 - 36 panes across both consoles
 - `scripts/check-counts-before-known.mjs` — NEW, wired into `package.json` + `.githooks/pre-push`
 - `piggles|sparx/apps/workbench/surfaces/feedback/feedback-list.tsx`
-- `piggles/apps/workbench/components/feedback/{context.ts,compose.tsx,compose-dialog.tsx}`
+- `apps/workbench/components/feedback/{context.ts,compose.tsx,compose-dialog.tsx}`
 
 ## Noted, not fixed
 

@@ -3,7 +3,7 @@
 **Status:** fixed
 **Severity:** major
 **Found by:** P03 · Juniper Row · act 259
-**Surface:** `piggles/scripts/check-screen-names.mjs`, and the 20 sentences it was not reading
+**Surface:** `scripts/check-screen-names.mjs`, and the 20 sentences it was not reading
 **Filed:** 2026-09-19
 **Fixed:** 2026-09-19
 **Confirmed by:** P03, on the screen: the price sheet's last button reads "Retire this special price"
@@ -92,7 +92,7 @@ already says something else:
 
 ## Files
 
-- `piggles/scripts/check-screen-names.mjs` — the newline, the map slice, two rules
+- `scripts/check-screen-names.mjs` — the newline, the map slice, two rules
 - 15 surfaces
 
 ## Proof

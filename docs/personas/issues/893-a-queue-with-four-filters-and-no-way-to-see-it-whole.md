@@ -129,13 +129,13 @@ PO-000004 · Ashcombe Mills     $576.00   Devi Raman   Signed off
 ## Files
 
 - `wizeworks/services/api-rest/src/routes/v1/inventory/po-approvals.ts`
-- `piggles/apps/workbench/surfaces/inventory/po-approvals.tsx`
+- `apps/workbench/surfaces/inventory/po-approvals.tsx`
 - `sparx/apps/workbench/surfaces/inventory/po-approvals.tsx`
-- `piggles/apps/workbench/surfaces/inventory/po-approvals-data.ts`
+- `apps/workbench/surfaces/inventory/po-approvals-data.ts`
 - `sparx/apps/workbench/surfaces/inventory/po-approvals-data.ts`
-- `piggles/apps/workbench/surfaces/inventory/po-approvals-empty.ts`
+- `apps/workbench/surfaces/inventory/po-approvals-empty.ts`
 - `sparx/apps/workbench/surfaces/inventory/po-approvals-empty.ts`
-- `piggles/apps/workbench/surfaces/inventory/po-approvals-empty.test.ts`
+- `apps/workbench/surfaces/inventory/po-approvals-empty.test.ts`
 - `sparx/apps/workbench/surfaces/inventory/po-approvals-empty.test.ts`
 
 ## Also walked and correctly not filed

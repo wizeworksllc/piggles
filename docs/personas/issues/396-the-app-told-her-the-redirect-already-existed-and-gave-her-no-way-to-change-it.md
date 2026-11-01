@@ -59,7 +59,7 @@ warning told her the cheap path was expensive, and offered no other.
 
 - `wizeworks/services/api-rest/src/routes/v1/redirects/index.ts` — had POST,
   POST `/bulk`, DELETE. No PATCH.
-- `piggles/apps/workbench/surfaces/cms/redirects-list.tsx`,
+- `apps/workbench/surfaces/cms/redirects-list.tsx`,
   `redirects-table.tsx`, `redirects-add-dialog.tsx`, `redirects-data.ts` — whose
   own comment asserted "a redirect has no manage surface".
 

@@ -18,7 +18,7 @@ import { GROUP_COPY } from '@/components/marketing/groups';
 //
 // PLAIN, NOT JOKEY. The mascot earns its keep in empty states and success
 // moments; a lost visitor is mildly annoyed, and a pun at that moment reads as
-// the software enjoying itself at their expense (piggles/CLAUDE.md RULE #3).
+// the software enjoying itself at their expense (CLAUDE.md RULE #3).
 
 export default function NotFound() {
   return (

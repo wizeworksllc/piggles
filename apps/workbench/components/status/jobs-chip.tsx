@@ -2,7 +2,7 @@
 
 // Background work in flight, and how far along it is.
 // Lifted out of components/status-bar.tsx, which had grown past the 250-line
-// ceiling (piggles/CLAUDE.md RULE #0.5). The strip itself is now just the strip.
+// ceiling (CLAUDE.md RULE #0.5). The strip itself is now just the strip.
 
 import {
   Button,

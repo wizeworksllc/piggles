@@ -7,7 +7,7 @@
 // workbench's responsive rule).
 //
 // There is deliberately NO header here. Signup-time onboarding belongs to
-// getpiggles.com (piggles/CLAUDE.md, "The three surfaces"), so the console never
+// getpiggles.com (CLAUDE.md, "The three surfaces"), so the console never
 // owns the whole viewport for it and never needs a wordmark bar above it. These
 // flows exist in the console only as REOPENABLE panes — resume a story, redo a
 // step — and a pane already has a toolbar.

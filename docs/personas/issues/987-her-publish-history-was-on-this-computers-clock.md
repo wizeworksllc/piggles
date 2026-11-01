@@ -26,7 +26,7 @@ were left on the old one.
 
 ## Why
 
-`piggles/apps/workbench/surfaces/studio/when.ts` built its two `Intl` formats
+`apps/workbench/surfaces/studio/when.ts` built its two `Intl` formats
 with no `timeZone`, so they used this computer's. `publish-releases.tsx` and
 `history-rows.tsx` used them. sparx's `version-history.tsx` had its own pair the
 same way, and measured "Today" and "Yesterday" against this computer's midnight.

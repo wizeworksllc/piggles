@@ -58,7 +58,7 @@ name, and it has a real job: it has to tell "Your own Stripe" apart from the
 platform's own gateway in a list where both appear. The detail pane then
 interpolated that shelf name into a possessive.
 
-`piggles/apps/workbench/surfaces/commerce/payment-provider-detail.tsx` and its
+`apps/workbench/surfaces/commerce/payment-provider-detail.tsx` and its
 sparx twin are where it was rendered.
 
 ## The fix

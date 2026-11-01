@@ -9,7 +9,7 @@ import { callAccountOperation } from '@wizeworksllc/auth-client-server';
 // talks to `/api/auth/*` on whatever origin it is running on. The console mounts
 // no Better Auth handler and never will — getpiggles.com is the auth authority,
 // and a second thing on a second domain that can mint sessions is exactly what
-// the three-domain split exists to prevent (piggles/CLAUDE.md, "Cross-domain
+// the three-domain split exists to prevent (CLAUDE.md, "Cross-domain
 // auth").
 //
 // So on this origin those calls fell through to the catch-all page route, came

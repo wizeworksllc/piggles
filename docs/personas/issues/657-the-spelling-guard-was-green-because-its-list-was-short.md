@@ -132,4 +132,4 @@ person is unchecked. That is a separate pass.
 - `piggles|sparx/apps/workbench/lib/console/american-spelling.test.ts`
 - 45 surface files across both consoles, plus two launcher catalogs
 - `wizeworks/packages/inventory/src/services/bins.ts`
-- `piggles/apps/workbench/surfaces/{commerce/order-tone,finance/payment-state}.test.ts` and the sparx twin
+- `apps/workbench/surfaces/{commerce/order-tone,finance/payment-state}.test.ts` and the sparx twin

@@ -138,13 +138,13 @@ option is a question nobody asked.
 
 ## Files
 
-- `piggles/apps/workbench/lib/console/vocabulary.ts`
-- `piggles/apps/workbench/lib/surfaces/catalog/builder.ts`
-- `piggles/apps/workbench/surfaces/b2b/{pricing-tiers-list,pricing-tier-detail,accounts-list,account-detail}.tsx`
-- `piggles/apps/workbench/surfaces/b2b/pricing-tiers-data.ts`
+- `apps/workbench/lib/console/vocabulary.ts`
+- `apps/workbench/lib/surfaces/catalog/builder.ts`
+- `apps/workbench/surfaces/b2b/{pricing-tiers-list,pricing-tier-detail,accounts-list,account-detail}.tsx`
+- `apps/workbench/surfaces/b2b/pricing-tiers-data.ts`
 - `piggles|sparx/apps/workbench/surfaces/commerce/product-trade-pricing.tsx`
 - `piggles|sparx/apps/workbench/surfaces/commerce/products-data.ts`
-- `piggles/scripts/check-screen-name-collisions.mjs` — new
+- `scripts/check-screen-name-collisions.mjs` — new
 - `package.json` — `check:screen-name-collisions`
 - `wizeworks/services/api-rest/src/routes/v1/b2b/product-pricing.ts` — the comment that said the write had a home
 

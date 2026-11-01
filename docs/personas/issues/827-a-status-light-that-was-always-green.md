@@ -114,7 +114,7 @@ these", and it already carries the identical lesson one entry up:
 
 Same story, next word. It is on the list now.
 
-**And `check:plain-words` reads only `piggles/apps/workbench/**`.** The seeded
+**And `check:plain-words` reads only `apps/workbench/**`.** The seeded
 instruction library lives in api-rest, so no amount of adding words to the list
 would have caught this one. Measured across both consoles and both shared trees:
 5,564 files, 51 lines still saying it outside a comment — almost all of them env
@@ -133,9 +133,9 @@ One was live and one was a decision:
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/ai/{overview,prompts-list,prompt-editor,tool-policies}.tsx`
+- `apps/workbench/surfaces/ai/{overview,prompts-list,prompt-editor,tool-policies}.tsx`
 - `piggles|sparx/apps/workbench/lib/surfaces/nav.ts`
-- `piggles/packages/config/src/lexicon.ts`
+- `packages/config/src/lexicon.ts`
 - `wizeworks/services/api-rest/src/lib/ai/default-prompts.ts`
 - `wizeworks/packages/db/src/sample-data/engine/ai.ts`
 - `wizeworks/packages/db/prisma/migrations/20270520000000_the_ready_made_instructions_stop_saying_storefront/`

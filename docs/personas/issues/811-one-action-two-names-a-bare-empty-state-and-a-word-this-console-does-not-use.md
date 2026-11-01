@@ -82,4 +82,4 @@ is a term of art for its readers.
 
 - `piggles|sparx/apps/workbench/surfaces/crm/sla-policies.tsx`
 - `piggles|sparx/apps/workbench/surfaces/crm/snippets-list.tsx`
-- `piggles/apps/workbench/surfaces/crm/scoring.tsx`
+- `apps/workbench/surfaces/crm/scoring.tsx`

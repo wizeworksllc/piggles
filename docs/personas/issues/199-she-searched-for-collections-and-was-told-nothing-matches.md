@@ -31,7 +31,7 @@ called what Piggles calls it.
 
 Piggles renames roughly 220 screens on purpose, and it is right to: nobody should
 have to learn "collections", "fitment" or "price lists" to run a shop
-(piggles/CLAUDE.md RULE #3). But renaming is only half the job. **Everyone
+(CLAUDE.md RULE #3). But renaming is only half the job. **Everyone
 arriving from another product arrives with the old vocabulary**, and search is
 the one place the old word costs nothing to accept — the result still reads
 "Groups of products", so she learns the new name at the moment she needs it

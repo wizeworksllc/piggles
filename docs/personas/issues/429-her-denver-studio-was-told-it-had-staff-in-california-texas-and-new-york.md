@@ -67,7 +67,7 @@ collection-only bakery up to deliver worldwide, and Brandon's call there was
 `wizeworks/packages/commerce/src/presets/tax.ts` — all three packs.
 `wizeworks/services/api-rest/src/lib/industry-starters.ts` refers to
 `tax-us-sales` from five starters.
-`piggles/apps/workbench/surfaces/commerce/tax.tsx` and its sparx twin — the row.
+`apps/workbench/surfaces/commerce/tax.tsx` and its sparx twin — the row.
 
 ## The fix
 

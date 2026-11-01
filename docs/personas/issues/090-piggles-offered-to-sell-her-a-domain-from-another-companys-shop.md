@@ -31,7 +31,7 @@ product with a different brand, a different price list and a different signup,
 and a Piggles customer buying from it is buying from a company she has never
 heard of, in a tab she did not expect, on the strength of a Piggles button.
 
-This is named in piggles/CLAUDE.md, under "A sparx PRODUCT is not a Piggles
+This is named in CLAUDE.md, under "A sparx PRODUCT is not a Piggles
 capability", along with the three ways to get it wrong. Two of them apply here:
 
 - **Renaming** it "shop.piggles.com" would be worse than leaving it, because the
@@ -78,7 +78,7 @@ still true for this product:
 **Deleted, not hidden.** `hiddenFeatures` is the right seam for a block inside a
 surface Piggles SHARES with sparx, which is what `commerce.channels.market` and
 `commerce.payments.sparx_pay` are. This file is not shared: the tree split on
-2026-08-14 gave Piggles its own copy of every surface, and piggles/CLAUDE.md is
+2026-08-14 gave Piggles its own copy of every surface, and CLAUDE.md is
 explicit that Piggles' copy is Piggles' — "change it directly rather than adding
 a conditional". A flag whose value is a constant in the only app that reads it is
 ceremony over dead code, so the button and its URL are gone.

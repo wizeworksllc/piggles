@@ -6,7 +6,7 @@ import type { AppChapter } from '../types';
 // the order a business meets them in: the diary, what can be booked, when you
 // are open, what happens around the booking, and how it is going.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/scheduling,
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/scheduling,
 // wizeworks/packages/scheduling and api-rest /v1/public/scheduling*.
 // DELIBERATELY ABSENT: text-message reminders (the ledger has an SMS channel,
 // but no SMS provider is confirmed connectable for Piggles), and any named

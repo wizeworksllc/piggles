@@ -5,7 +5,7 @@ import type { AppChapter } from '../types';
 // about the business rather than about one app. Chapters follow a morning: what
 // needs me, what happened, who am I on paper, and the very first hour.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/home.tsx and
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/home.tsx and
 // home/signals.ts (the seven things Home counts, and the three site offers),
 // lib/console/home-data.ts (real counts only, polled each minute, shared with
 // the side bar), surfaces/pulse (activity feed, Needs your attention, running

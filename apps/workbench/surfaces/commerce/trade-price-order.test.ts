@@ -20,12 +20,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { PLATFORM_ROOT, platformPath } from '../../lib/platform-source';
+import { PLATFORM_ROOT, platformPath } from '../../test/platform-source';
 import { STRENGTH_ORDER_SENTENCE, TRADE_PRICE_STRENGTH } from './trade-price-order';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-/** A file in the platform's source (lib/platform-source.ts). */
+/** A file in the platform's source (test/platform-source.ts). */
 function readPlatform(...parts: string[]): string {
   const path = platformPath(...parts);
   if (!existsSync(path)) {

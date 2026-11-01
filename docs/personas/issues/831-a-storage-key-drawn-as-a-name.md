@@ -121,7 +121,7 @@ chrome at all.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/builder/{blueprint-detail,blueprint-detail-parts,blueprints-list,blueprints-words,form-settings,form-settings-pick,form-settings-fields,form-settings-column}.tsx|ts`
+- `apps/workbench/surfaces/builder/{blueprint-detail,blueprint-detail-parts,blueprints-list,blueprints-words,form-settings,form-settings-pick,form-settings-fields,form-settings-column}.tsx|ts`
 
 ## Noted, not a defect
 

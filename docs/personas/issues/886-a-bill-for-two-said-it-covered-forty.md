@@ -113,11 +113,11 @@ invoices."_ over the row that says 38 on other invoices.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/inventory/supplier-bills-data.ts`
+- `apps/workbench/surfaces/inventory/supplier-bills-data.ts`
 - `sparx/apps/workbench/surfaces/inventory/supplier-bills-data.ts`
-- `piggles/apps/workbench/surfaces/inventory/supplier-bill-detail.tsx`
+- `apps/workbench/surfaces/inventory/supplier-bill-detail.tsx`
 - `sparx/apps/workbench/surfaces/inventory/supplier-bill-detail.tsx`
-- `piggles/apps/workbench/surfaces/inventory/bill-match-words.test.ts` (new)
+- `apps/workbench/surfaces/inventory/bill-match-words.test.ts` (new)
 - `sparx/apps/workbench/surfaces/inventory/bill-match-words.test.ts` (new)
 
 ## The thing to remember

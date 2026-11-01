@@ -47,11 +47,15 @@
 // of writing is printed on every green run, so a rise is visible.
 // [[feedback_a_test_that_cannot_go_red]] [[feedback_structural_checks_go_blind]]
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, relative } from 'node:path';
 
-const PIGGLES = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = resolve(PIGGLES, '..');
+import { PIGGLES, PLATFORM } from './lib/platform-dir.mjs';
+
+/** A path as the report prints it: Piggles' own from here, the platform's marked as sparx's. */
+const shown = (file) =>
+  (file.startsWith(PIGGLES) ? relative(PIGGLES, file) : `sparx: ${relative(PLATFORM, file)}`)
+    .split('\\')
+    .join('/');
 
 /** The same trees `check-plain-words` reads, for the same reason: these are the
  *  ones that hold sentences a person reads. `lib/surfaces` stays out — the
@@ -81,22 +85,25 @@ const CONSOLE_ROOTS = [
  * months; the row was stale, but nothing here would have caught the source
  * either. [[feedback_structural_checks_go_blind]]
  *
- * These are SHARED packages, not one brand's, which is why a check living under
- * `piggles/scripts` reads them: both consoles seed from exactly these files.
+ * These are SHARED packages, not one brand's, which is why a check in the
+ * Piggles repository reads them: both consoles seed from exactly these files.
+ * They live in wizeworksllc/sparx, so they are read from the platform checkout
+ * (scripts/lib/platform-dir.mjs). CI always has one. A local run without one
+ * checks the console half only and says so.
  *
  * A stale ROW is a migration and is not this. This half stops the next one
  * being typed.
  */
-const SEED_ROOTS = [
-  join(REPO, 'wizeworks', 'packages', 'builder-schemas', 'src', 'catalog'),
-  join(REPO, 'wizeworks', 'packages', 'db', 'src', 'sample-data'),
-  join(REPO, 'wizeworks', 'packages', 'db', 'prisma'),
-  join(REPO, 'wizeworks', 'packages', 'crm', 'src', 'services'),
-  join(REPO, 'wizeworks', 'packages', 'legal-templates', 'src'),
-  join(REPO, 'wizeworks', 'packages', 'modules', 'src'),
-  join(REPO, 'wizeworks', 'packages', 'silica-catalog', 'src'),
-  join(REPO, 'wizeworks', 'packages', 'email', 'src', 'templates'),
-  join(REPO, 'wizeworks', 'services', 'api-rest', 'src', 'lib', 'ai'),
+const SEED_ROOTS = PLATFORM === null ? [] : [
+  join(PLATFORM, 'wizeworks', 'packages', 'builder-schemas', 'src', 'catalog'),
+  join(PLATFORM, 'wizeworks', 'packages', 'db', 'src', 'sample-data'),
+  join(PLATFORM, 'wizeworks', 'packages', 'db', 'prisma'),
+  join(PLATFORM, 'wizeworks', 'packages', 'crm', 'src', 'services'),
+  join(PLATFORM, 'wizeworks', 'packages', 'legal-templates', 'src'),
+  join(PLATFORM, 'wizeworks', 'packages', 'modules', 'src'),
+  join(PLATFORM, 'wizeworks', 'packages', 'silica-catalog', 'src'),
+  join(PLATFORM, 'wizeworks', 'packages', 'email', 'src', 'templates'),
+  join(PLATFORM, 'wizeworks', 'services', 'api-rest', 'src', 'lib', 'ai'),
 ];
 
 const SCAN_ROOTS = [...CONSOLE_ROOTS, ...SEED_ROOTS];
@@ -202,7 +209,7 @@ function scan(roots) {
         sentences += 1;
         const kind = offendingDash(text);
         if (!kind) continue;
-        found.push({ file: relative(REPO, file).split('\\').join('/'), kind, text });
+        found.push({ file: shown(file), kind, text });
       }
     }
   }
@@ -217,7 +224,14 @@ const sentences = consoleHalf.sentences + seedHalf.sentences;
 // The denominator, asserted, for EACH half. One half resolving to nothing while
 // the other stays healthy is the failure this guards against, and a combined
 // total would hide it.
-if (consoleHalf.sentences === 0 || seedHalf.sentences === 0) {
+if (PLATFORM === null) {
+  console.warn(
+    'check:em-dashes: the seed half is skipped. No wizeworksllc/sparx checkout beside ' +
+      'this repository and no PLATFORM_DIR. CI reads it against a fresh checkout.'
+  );
+}
+
+if (consoleHalf.sentences === 0 || (PLATFORM !== null && seedHalf.sentences === 0)) {
   console.error(
     `check:em-dashes — console half: ${String(consoleHalf.sentences)} sentence(s) in ` +
       `${String(consoleHalf.files)} file(s); seed half: ${String(seedHalf.sentences)} ` +

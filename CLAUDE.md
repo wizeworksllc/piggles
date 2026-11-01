@@ -15,7 +15,7 @@ working. That is the test, and it is the whole rule — and since the tree move 
 is **proven** rather than asserted: `pnpm check:deletability` walks Piggles'
 real dependency closure and fails if anything in it lives under `sparx/`.
 
-`piggles/apps/workbench` therefore contains its **own copy** of everything it
+`apps/workbench` therefore contains its **own copy** of everything it
 renders — the surfaces, the dock plumbing, the controller, the registry, the
 API routes. It imports nothing from `sparx/apps/workbench`, there is no `@workbench/*`
 alias, and no path in `piggles/` climbs out into `sparx/`.
@@ -68,7 +68,7 @@ plan, its phases and the running checklist are in
 ### Why this was not always the rule, and what it cost
 
 The console was originally built to MOUNT `sparx/apps/workbench` through a tsconfig
-alias — 84 imports, with `piggles/CLAUDE.md` telling you to "mount them, never
+alias — 84 imports, with `CLAUDE.md` telling you to "mount them, never
 fork them". It looked like the disciplined choice and it was the expensive one:
 
 - Every Piggles wording change had to be made in sparx's tree, behind a seam,
@@ -215,11 +215,11 @@ states, onboarding and success moments, not in the nav.
 
 ## The three surfaces
 
-| Domain            | App                      | What it is                                            |
-| ----------------- | ------------------------ | ----------------------------------------------------- |
-| `meetpiggles.com` | `piggles/apps/web`       | discover and understand                               |
-| `getpiggles.com`  | `piggles/apps/account`   | authenticate, sign up, onboard, provision, **pay us** |
-| `mypiggles.com`   | `piggles/apps/workbench` | operate the business                                  |
+| Domain            | App              | What it is                                            |
+| ----------------- | ---------------- | ----------------------------------------------------- |
+| `meetpiggles.com` | `apps/web`       | discover and understand                               |
+| `getpiggles.com`  | `apps/account`   | authenticate, sign up, onboard, provision, **pay us** |
+| `mypiggles.com`   | `apps/workbench` | operate the business                                  |
 
 The `getpiggles` / `mypiggles` split is deliberate and load-bearing: **the money
 a customer pays WizeWorks** and **the money a customer's own customers pay them**

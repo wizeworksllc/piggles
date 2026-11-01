@@ -2,7 +2,7 @@
 
 // The account's own state, at the bottom of the rail.
 //
-// The console never knows a PRICE (piggles/CLAUDE.md RULE #2) — this says which
+// The console never knows a PRICE (CLAUDE.md RULE #2) — this says which
 // phase the account is in and hands off to getpiggles.com, which owns every
 // question it raises and is the only place allowed to answer them with numbers.
 
@@ -17,7 +17,7 @@ import { useLifecycle } from '@/lib/billing/lifecycle';
  *
  * Account management — the plan, the renewal date, payment methods, invoices,
  * capacity — belongs to getpiggles.com and never appears here
- * (piggles/CLAUDE.md, "The three surfaces"). This used to sit in the rail
+ * (CLAUDE.md, "The three surfaces"). This used to sit in the rail
  * permanently saying "Business plan · Renews 12 Jul", which is exactly that: a
  * standing account-management fixture in the operating workspace.
  *

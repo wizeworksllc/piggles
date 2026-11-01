@@ -37,7 +37,7 @@ One of those stops a business's stock feed. None of them says so.
 
 ## Measured
 
-2026-09-18, across `sparx/apps/workbench` and `piggles/apps/workbench`:
+2026-09-18, across `sparx/apps/workbench` and `apps/workbench`:
 
 |                                               |        |
 | :-------------------------------------------- | -----: |

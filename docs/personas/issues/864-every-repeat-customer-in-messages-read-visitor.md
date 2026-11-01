@@ -176,7 +176,7 @@ chat+crm+commerce 34 / 358; sparx 30 / 299. ESLint and prettier clean.
 - `{piggles,sparx}/apps/workbench/surfaces/chat/data.ts`
 - `{piggles,sparx}/apps/workbench/surfaces/chat/thread.tsx`
 - `{piggles,sparx}/apps/workbench/surfaces/chat/who-line.ts` (new)
-- `piggles/apps/workbench/surfaces/chat/who-line.test.ts` (new)
+- `apps/workbench/surfaces/chat/who-line.test.ts` (new)
 
 ## The thing to remember
 

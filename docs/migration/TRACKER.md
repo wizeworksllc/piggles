@@ -55,7 +55,7 @@ A4.9 is for.
 B3.1←A1.4, B3.4←A1.3) all cleared when A1 and A2 landed.
 
 **The `docker build` is done, and it earned its place on this list.**
-`piggles/apps/account` builds clean (460MB) — all 73 COPY stages, 762 packages
+`apps/account` builds clean (460MB) — all 73 COPY stages, 762 packages
 resolved against the lockfile, and the Next build through to a running image.
 
 **It caught a bug nothing else could.** `@wizeworksllc/usage` re-exported from
@@ -103,7 +103,7 @@ completeness, never the base, and it cannot tell that a COPY source has ceased t
 exist.
 
 **Verified end to end.** `sparx-base`, `api-rest`, `event-worker`, the migration
-runner and `piggles/apps/account` all build, and each was then RUN to confirm its
+runner and `apps/account` all build, and each was then RUN to confirm its
 `WORKDIR` exists and its entrypoint file is there — because a green build says
 nothing about whether a container starts somewhere real:
 
@@ -143,7 +143,7 @@ refuses to write while such a leak is present, and everything else ratchets. It
 caught two real leftovers the moment it existed — `next.config.mjs` was still
 transpiling both packages after the deps were dropped.
 
-**The baseline is `piggles/docs/migration/sparx-usage-baseline.json`, and it went
+**The baseline is `docs/migration/sparx-usage-baseline.json`, and it went
 UP once, on purpose.** 420 → 432, all of it Track B building capability that did
 not exist: `@wizeworksllc/auth` +7 (the MCP consent screen and `/accept-invite`, which
 are Better Auth flows and cannot be anything else), `@wizeworksllc/app-kit` +2 (the two
@@ -166,7 +166,7 @@ caught this exact work, which is the evidence it functions.
 | A1.3 | `onboarding-layout.tsx` — **deleted `OnboardingHeader`**, which held the sparx wordmark AND signed out to a `/sign-in` that does not exist in the console. Only the gate rendered it. `OnboardingLayout` (reachable) stays and now imports nothing sparx                                                 | No `@sparx/brand` import; the reopenable wizard/story panes still work            | ✅    |
 | A1.4 | `lib/tour/*` — **DELETED** (8 files + `driver.js`). Zero references anywhere; `surfaces/first-run.tsx` already replaced the first-run tour. Module tour offers have no Piggles equivalent — recorded, not silently dropped                                                                               | Files gone, dep gone, `data-tour` anchors left in place for a future Piggles tour | ✅    |
 | A1.5 | Moved `silica-gaps.css` + `toast.css` into the new `@wizeworksllc/silica-corrections`; re-pointed all six apps. `toast.css`'s one brand statement (`box-shadow: none`) became `--toast-elevation`, defaulting to the current rendering for both brands                                                   | Piggles `globals.css` imports no `@sparx/*`; neither brand's toasts changed       | ✅    |
-| A1.6 | Dropped `@wizeworksllc/ui` **and `@sparx/brand`** — both declared, both imported zero times                                                                                                                                                                                                              | Neither appears in `piggles/apps/workbench/package.json`                          | ✅    |
+| A1.6 | Dropped `@wizeworksllc/ui` **and `@sparx/brand`** — both declared, both imported zero times                                                                                                                                                                                                              | Neither appears in `apps/workbench/package.json`                                  | ✅    |
 | A1.7 | Phase gate                                                                                                                                                                                                                                                                                               | `grep -rE "@sparx/(brand\|ui)" piggles/` returns comments only                    | ✅    |
 
 ## A2 · De-sparx the shared packages
@@ -455,12 +455,12 @@ roots go missing.
 
 ## A5 · Prove it
 
-| ID   | Step                                                                                                                                  | Exit test                                                     | State |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----- |
-| A5.1 | `scripts/check-deletability.mjs` — **a dependency-CLOSURE proof, not a build.** See below                                             | Runs green; goes red under an injected transitive leak        | ✅    |
-| A5.2 | The destructive version — `--build`: throwaway worktree, sparx paths deleted, install, build                                          | `pnpm check:deletability:build` runs the real thing on demand | ✅    |
-| A5.3 | CI + pre-push, beside `check:boundaries`                                                                                              | Blocks a push that reintroduces a sparx-owned dependency      | ✅    |
-| A5.4 | Correct piggles/CLAUDE.md — delete _"What is ALLOWED, deliberately: `@sparx/_` package imports"\* and the paragraph under "The guard" | No binding file still grants the allowance                    | ✅    |
+| ID   | Step                                                                                                                          | Exit test                                                     | State |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----- |
+| A5.1 | `scripts/check-deletability.mjs` — **a dependency-CLOSURE proof, not a build.** See below                                     | Runs green; goes red under an injected transitive leak        | ✅    |
+| A5.2 | The destructive version — `--build`: throwaway worktree, sparx paths deleted, install, build                                  | `pnpm check:deletability:build` runs the real thing on demand | ✅    |
+| A5.3 | CI + pre-push, beside `check:boundaries`                                                                                      | Blocks a push that reintroduces a sparx-owned dependency      | ✅    |
+| A5.4 | Correct CLAUDE.md — delete _"What is ALLOWED, deliberately: `@sparx/_` package imports"\* and the paragraph under "The guard" | No binding file still grants the allowance                    | ✅    |
 
 **A5.1 is a closure walk rather than the planned install-and-build, and that is
 the stronger check, not the cheaper one.**
@@ -530,7 +530,7 @@ too many. The wire discriminators were renamed on both sides
 
 ## B2 · Absent capabilities
 
-**Correction to the plan: all three of these belong in `piggles/apps/account`,
+**Correction to the plan: all three of these belong in `apps/account`,
 not the console.** The plan put them in `sparx/apps/workbench` because that is where
 sparx has them — and sparx can, because its workbench mounts Better Auth. The
 Piggles console mounts none, has no `/sign-in`, and never will. Discovery
@@ -736,7 +736,7 @@ whether one is 94 lines and the other 283.
 
 ### B6.2 — the guide, and why it is not a port
 
-`piggles/apps/workbench/lib/tour/` — same two tiers, same persistence contract,
+`apps/workbench/lib/tour/` — same two tiers, same persistence contract,
 **a different delivery**, because a console whose premise is "the operator decides
 what occupies the screen" cannot explain itself by taking the screen away.
 

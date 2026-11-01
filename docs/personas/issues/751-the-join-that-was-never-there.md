@@ -105,8 +105,8 @@ happens later, the guard's list empties and nothing else changes.
 - `scripts/check-shadowed-relations.mjs` — new
 - `package.json`, `.githooks/pre-push` — wired
 - `piggles|sparx/apps/workbench/surfaces/commerce/order-types.ts` | `data.ts` — the type
-- `piggles/apps/workbench/surfaces/commerce/order-detail-parties.tsx`, `sparx/…/order-detail.tsx`
-- `piggles/apps/workbench/surfaces/b2b/wholesale-order-row.ts` — reads `b2bAccount` ([750](750-the-business-column-on-wholesale-orders-named-the-person.md))
+- `apps/workbench/surfaces/commerce/order-detail-parties.tsx`, `sparx/…/order-detail.tsx`
+- `apps/workbench/surfaces/b2b/wholesale-order-row.ts` — reads `b2bAccount` ([750](750-the-business-column-on-wholesale-orders-named-the-person.md))
 
 ## Proof
 

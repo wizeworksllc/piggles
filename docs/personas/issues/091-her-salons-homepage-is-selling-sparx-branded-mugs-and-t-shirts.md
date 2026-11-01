@@ -75,7 +75,7 @@ name on it. Nia should have got Rowan. She got sparx.
 
 ## Why it matters
 
-This is the sparx-product leak that piggles/CLAUDE.md is about, and it is the
+This is the sparx-product leak that CLAUDE.md is about, and it is the
 worst instance found so far, because every other one has been inside the console
 where only the owner sees it. This one is **on the customer's side of the
 glass**, with prices on it, on a page she has been told is hers.
@@ -108,7 +108,7 @@ which is sign-up: before onboarding has been answered, so the gate ("this
 property carries no install yet") is always open and sparx always wins the race.
 
 Onboarding then installs the pick on top —
-[piggles/apps/account/lib/furnish.ts](../../../apps/account/lib/furnish.ts) sends
+[apps/account/lib/furnish.ts](../../../apps/account/lib/furnish.ts) sends
 `sparx-salon-editorial`, which is why her `/book` page is a real salon page. But
 the golden install has already published a homepage and created six products, and
 nothing takes them away.
@@ -144,7 +144,7 @@ async function goldenBlueprintKeyFor(tenantId: string): Promise<string> {
 
 **Brand-blind by construction.** It reads the registry and never reads the
 brand's name, so there is no `if (brand === 'piggles')` and a third brand needs
-no change here (piggles/CLAUDE.md RULE #0). The literal is gone.
+no change here (CLAUDE.md RULE #0). The literal is gone.
 
 **The fallback is still `sparx`**, which keeps every existing deployment exactly
 as it behaves today — and that is also why the setting is not optional in
@@ -165,7 +165,7 @@ selling sparx mugs.
 Because the console never asked. Piggles' own onboarding carried:
 
 ```ts
-// piggles/apps/workbench/surfaces/onboarding/wizard/step-blueprint.tsx
+// apps/workbench/surfaces/onboarding/wizard/step-blueprint.tsx
 /** The platform's default starting point — the golden sparx template. */
 export const GOLDEN_BLUEPRINT_KEY = 'sparx';
 ```

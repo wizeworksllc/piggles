@@ -128,9 +128,9 @@ green. Typecheck 0 on both. ESLint and prettier clean.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/inventory/receipt-detail.tsx`
+- `apps/workbench/surfaces/inventory/receipt-detail.tsx`
 - `sparx/apps/workbench/surfaces/inventory/receipt-detail.tsx`
-- `piggles/apps/workbench/surfaces/inventory/receipt-has-no-invoice-column.test.ts` (new)
+- `apps/workbench/surfaces/inventory/receipt-has-no-invoice-column.test.ts` (new)
 - `sparx/apps/workbench/surfaces/inventory/receipt-has-no-invoice-column.test.ts` (new)
 
 ## Measured

@@ -57,7 +57,7 @@ blocked, and no money moves. It is the wrong word in the wrong place.
 
 ## Where it lives
 
-[piggles/apps/workbench/surfaces/business-details-columns.tsx](../../../../piggles/apps/workbench/surfaces/business-details-columns.tsx)
+[apps/workbench/surfaces/business-details-columns.tsx](../../../../piggles/apps/workbench/surfaces/business-details-columns.tsx)
 line 36:
 
 ```tsx
@@ -78,8 +78,8 @@ which is two boundary crossings in one sentence in a Piggles file, and somebody
 lifted its first noun into the field.
 
 **Checked for siblings.** Every other mention of `WizeWorks` under
-`piggles/apps/workbench` and `piggles/packages` is a code comment, and every
-mention under `piggles/apps/web` is the real legal entity where it belongs — the
+`apps/workbench` and `packages` is a code comment, and every
+mention under `apps/web` is the real legal entity where it belongs — the
 terms, the data-processing agreement, and the footer's `© WizeWorks LLC`. This
 placeholder is the only one that renders as chrome on a tenant's own screen.
 

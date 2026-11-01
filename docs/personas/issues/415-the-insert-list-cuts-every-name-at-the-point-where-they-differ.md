@@ -51,7 +51,7 @@ for the second line; this issue is the geometry.
 
 ## The fix
 
-**`piggles/packages/studio/src/react/palette/palette.tsx`** — the name gets the
+**`packages/studio/src/react/palette/palette.tsx`** — the name gets the
 whole row. The group moves to the second line, where it **leads** the sentence:
 
 ```

@@ -9,7 +9,7 @@
 // The chrome itself lives in ./desktop-shell.tsx and ./compact-console.tsx. What
 // makes this a different PRODUCT is here and in those two; what makes it the
 // same PLATFORM — the dock, the controller, the registry, the launcher — is
-// mounted and never forked (piggles/CLAUDE.md RULE #0).
+// mounted and never forked (CLAUDE.md RULE #0).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { mintWindowId, openBus } from '@/lib/bus';

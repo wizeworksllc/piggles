@@ -67,7 +67,7 @@ mean different things and render the same grey are wrong, not safe._
 
 ## Where it lives
 
-Everywhere; `grep -rn 'color="neutral"' piggles/apps/workbench --include=*.tsx`
+Everywhere; `grep -rn 'color="neutral"' apps/workbench --include=*.tsx`
 is the census.
 
 ## The fix

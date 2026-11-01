@@ -48,7 +48,7 @@ knew the rule; `addressOf` restated it and got it wrong.
 
 ## Where it lives
 
-`piggles/apps/workbench/surfaces/studio/page-address.ts` — `addressOf`, which now
+`apps/workbench/surfaces/studio/page-address.ts` — `addressOf`, which now
 defers to `routeOf` rather than reading `page.slug` itself.
 
 ## The fix

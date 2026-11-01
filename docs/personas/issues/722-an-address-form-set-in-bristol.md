@@ -69,10 +69,10 @@ The country box itself became a picker in [721](721-type-de-for-germany.md), so
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/inventory/location-address.tsx`
+- `apps/workbench/surfaces/inventory/location-address.tsx`
 - `sparx/apps/workbench/surfaces/inventory/location-detail.tsx`
-- `piggles/apps/workbench/surfaces/scheduling/location-address.tsx`
-- `piggles/apps/workbench/surfaces/scheduling/location-form.tsx`
+- `apps/workbench/surfaces/scheduling/location-address.tsx`
+- `apps/workbench/surfaces/scheduling/location-form.tsx`
 - `sparx/apps/workbench/surfaces/scheduling/location-detail.tsx`
 
 ## Proof

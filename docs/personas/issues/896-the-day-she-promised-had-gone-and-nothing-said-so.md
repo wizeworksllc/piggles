@@ -166,10 +166,10 @@ six piggles copy checks pass.
 
 ## Files
 
-- `piggles/apps/workbench/lib/console/days.ts`
-- `piggles/apps/workbench/surfaces/commerce/orders-table.tsx`
-- `piggles/apps/workbench/surfaces/commerce/order-detail-due-day.tsx`
-- `piggles/apps/workbench/lib/console/due-day-signal.test.ts` (new)
+- `apps/workbench/lib/console/days.ts`
+- `apps/workbench/surfaces/commerce/orders-table.tsx`
+- `apps/workbench/surfaces/commerce/order-detail-due-day.tsx`
+- `apps/workbench/lib/console/due-day-signal.test.ts` (new)
 
 ## Also checked and correctly not filed
 

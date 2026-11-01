@@ -51,7 +51,7 @@ import { DocumentFigure } from '@/components/marketing/hero/document-figure';
 //   • Cookies — sparx/apps/web/app/cookies, derived from the code.
 //   • Usage metering — wizeworks/packages/usage, RollupTenantDailyUsage.
 //
-// EXCLUDED ON PURPOSE: sparx.market. piggles/CLAUDE.md RULE #0 — a sparx PRODUCT
+// EXCLUDED ON PURPOSE: sparx.market. CLAUDE.md RULE #0 — a sparx PRODUCT
 // is not a Piggles capability. A Piggles customer cannot list on it, so naming
 // it would document a data flow they do not have.
 //
@@ -127,7 +127,7 @@ const NEVER = [
 // written for where Piggles is GOING rather than only where it is today —
 // the whole sparx connector surface is coming across, quickly.
 //
-// ONE DELIBERATE OMISSION: sparx.market. piggles/CLAUDE.md RULE #0 — a sparx
+// ONE DELIBERATE OMISSION: sparx.market. CLAUDE.md RULE #0 — a sparx
 // PRODUCT is not a Piggles capability, and it must be excluded rather than
 // renamed. A Piggles customer cannot list on it, so naming it here would
 // document a data flow that does not exist for them.

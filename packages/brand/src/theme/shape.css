@@ -70,7 +70,7 @@
    *
    * The obvious move is `size="xl"` on every control. It is wrong twice over.
    * It cannot reach the ~500 SHARED workbench surfaces, which Piggles mounts
-   * and must never fork (piggles/CLAUDE.md RULE #0) — so the console would be
+   * and must never fork (CLAUDE.md RULE #0) — so the console would be
    * comfortable in the chrome Piggles wrote and stock everywhere the actual work
    * happens. And it is the call-site patch RULE #1 exists to stop: a decision
    * repeated in a thousand places is a decision nobody can revise.

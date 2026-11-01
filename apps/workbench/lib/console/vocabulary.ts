@@ -11,7 +11,7 @@
 //     Pricing · Price lists · In progress · Carts · Checkout sessions
 //
 // Every one of those is a category name. Two of them — "collections" and price
-// books — are named in piggles/CLAUDE.md RULE #3 as terms a person must never be
+// books — are named in CLAUDE.md RULE #3 as terms a person must never be
 // made to learn. And two SECTIONS carried the other product's name outright:
 // "What sparx does" and "What you pay sparx", sitting in the navigation.
 //
@@ -19,7 +19,7 @@
 //
 // A screen's name is the shortest copy in the product and the most-read, so it
 // gets the same treatment as a sentence: WRITTEN, never substituted. The
-// generating question is piggles/CLAUDE.md RULE #3 — sparx names things by
+// generating question is CLAUDE.md RULE #3 — sparx names things by
 // category, Piggles names them by what you are doing. "Fitment" is a category;
 // "What fits what" is the job. A shop owner does not have a catalog, they have
 // the things they sell.

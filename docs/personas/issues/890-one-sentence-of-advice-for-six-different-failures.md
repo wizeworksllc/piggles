@@ -117,7 +117,7 @@ as it does today for a supplier whose code is null.
 
 ## Files changed so far
 
-- `piggles/apps/workbench/surfaces/dropship/dropship-data.ts`
+- `apps/workbench/surfaces/dropship/dropship-data.ts`
 - `sparx/apps/workbench/surfaces/dropship/dropship-data.ts`
 
 ## The thing to remember

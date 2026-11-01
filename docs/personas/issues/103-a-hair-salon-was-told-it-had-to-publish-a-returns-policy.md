@@ -29,7 +29,7 @@ does not run.
 
 **On Piggles this could never come right by itself.** sparx charges per active
 module, so "required once the shop is on" means something there. Piggles ships
-every app switched on for everybody and does not price them (piggles/CLAUDE.md
+every app switched on for everybody and does not price them (CLAUDE.md
 RULE #2) — so `commerce.enabled` is true for a hair salon, a bookkeeper and a
 choir, and "0 of 4" was the permanent state of every Piggles business that does
 not sell.

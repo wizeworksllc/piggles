@@ -160,7 +160,7 @@ Both are row 584's surface and will be measured there.
 
 ## Files
 
-- `piggles/apps/workbench/components/all-apps-dialog.tsx`
+- `apps/workbench/components/all-apps-dialog.tsx`
 
 The compact console reuses this same dialog rather than reimplementing it, so
 all three fixes land on the phone and the desktop at once.

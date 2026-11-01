@@ -105,9 +105,9 @@ one.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/staff/{timesheets,schedule,people,time-off,certifications}.tsx`
-- `piggles/apps/workbench/surfaces/staff/format.ts`
-- `piggles/apps/workbench/surfaces/scheduling/{reports,calendar-connections,series-list,series-detail,waitlist-list}.tsx`
+- `apps/workbench/surfaces/staff/{timesheets,schedule,people,time-off,certifications}.tsx`
+- `apps/workbench/surfaces/staff/format.ts`
+- `apps/workbench/surfaces/scheduling/{reports,calendar-connections,series-list,series-detail,waitlist-list}.tsx`
 
 ## The thing to remember
 

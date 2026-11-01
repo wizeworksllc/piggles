@@ -5,7 +5,7 @@
 //
 // The point of this package is that brand differences are DATA. A shared surface
 // or a Piggles shell component reads from here; it never branches on brand
-// (piggles/CLAUDE.md RULE #0). If you find yourself writing
+// (CLAUDE.md RULE #0). If you find yourself writing
 // `brand === 'piggles' ? … : …` anywhere, the value belongs in this package.
 //
 // What is NOT here, deliberately:

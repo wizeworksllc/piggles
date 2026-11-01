@@ -3,7 +3,7 @@
 **Status:** fixed and proven
 **Severity:** critical
 **Found by:** Devi, recording $12.50 of buttons at ten at night
-**Surface:** `lib/today.ts` (new), `surfaces/finance/*`, `surfaces/scheduling/availability-settings.tsx`, both trees, plus `piggles/apps/web` legal tool
+**Surface:** `lib/today.ts` (new), `surfaces/finance/*`, `surfaces/scheduling/availability-settings.tsx`, both trees, plus `apps/web` legal tool
 **Filed:** 2026-09-15
 **Follows:** [525](525-you-lost-minus-1410-dollars.md)
 
@@ -135,7 +135,7 @@ two ends of one date range are read off one clock by construction:
 | `period.ts`'s `to` bound                  | already right, now shared |
 | the marketing legal tool's effective date | the UTC calendar day      |
 
-The legal tool lives in `piggles/apps/web` and shares no package with the
+The legal tool lives in `apps/web` and shares no package with the
 console, so it carries its own four-line copy with a comment pointing here. That
 is the honest cost of the app boundary; inventing a dependency for it would be
 worse.

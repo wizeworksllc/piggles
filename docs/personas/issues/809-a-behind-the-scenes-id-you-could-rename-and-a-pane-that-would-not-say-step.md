@@ -106,5 +106,5 @@ company detail, and several more), so it shows at rest. Both consoles.
 ## Files
 
 - `piggles|sparx/apps/workbench/surfaces/crm/pipeline-detail.tsx`
-- `piggles/apps/workbench/surfaces/crm/pipelines-list.tsx`
-- `piggles/apps/workbench/lib/console/vocabulary.ts`
+- `apps/workbench/surfaces/crm/pipelines-list.tsx`
+- `apps/workbench/lib/console/vocabulary.ts`

@@ -111,8 +111,8 @@ column, the preview still on screen in the From cell.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/builder/form-submissions-table.tsx`
-- `piggles/apps/workbench/surfaces/builder/form-submissions-list.tsx`
+- `apps/workbench/surfaces/builder/form-submissions-table.tsx`
+- `apps/workbench/surfaces/builder/form-submissions-list.tsx`
 - `sparx/apps/workbench/surfaces/builder/form-submissions-list.tsx`
 
 ## The thing to remember

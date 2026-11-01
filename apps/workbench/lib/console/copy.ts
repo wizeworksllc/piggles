@@ -23,7 +23,7 @@
 //
 // ── HOW TO WRITE ONE ────────────────────────────────────────────────────────
 //
-// piggles/CLAUDE.md RULE #3 is the contract; in practice, four habits:
+// CLAUDE.md RULE #3 is the contract; in practice, four habits:
 //
 //   • Say "you" and "we". sparx describes a system; Piggles talks to a person.
 //   • No category words. Never CRM, CMS, module, credential, provider, endpoint.
@@ -87,7 +87,7 @@ export const PIGGLES_COPY: Readonly<Record<string, string>> = {
   //
   // "Your sparx bill" → what you pay us. Get Piggles is where the money a
   // customer pays WizeWorks lives, and naming it keeps the two kinds of money
-  // apart (piggles/CLAUDE.md — the getpiggles/mypiggles split).
+  // apart (CLAUDE.md — the getpiggles/mypiggles split).
   'finance.bill.title': 'What you pay us',
   'finance.bill.addCard':
     'Opens Get Piggles in a new tab so you can add your card on their secure page. Got a discount code? You can enter it there too.',
@@ -220,7 +220,7 @@ export const PIGGLES_COPY: Readonly<Record<string, string>> = {
   // THE ONE THAT WAS FACTUALLY WRONG, not merely off-voice. sparx's version says
   // pricing is "priced only on the modules they keep switched on" — that is
   // sparx's model. Piggles has ONE flat plan with everything in it and no module
-  // pricing at all (piggles/CLAUDE.md RULE #2), so a partner repeating the sparx
+  // pricing at all (CLAUDE.md RULE #2), so a partner repeating the sparx
   // sentence would be misselling. This is why brand copy cannot be a name swap:
   // the substituted sentence would have been grammatical, on-brand, and false.
   'partner.pitch.pricing':
@@ -736,7 +736,7 @@ export const PIGGLES_COPY: Readonly<Record<string, string>> = {
   // ── My Team ──────────────────────────────────────────────────────────────
   //
   // Money, employment and payroll: plain and calm, no lightness anywhere near
-  // them (piggles/CLAUDE.md RULE #3).
+  // them (CLAUDE.md RULE #3).
   'staff.certs.empty':
     'Nothing recorded yet. If this person needs a license, ticket or certificate to do their job, add it here and we will warn you before it runs out.',
   'staff.employmentType.note':

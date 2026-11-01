@@ -70,7 +70,7 @@ props?: HostComponentProp[];
 
 **There was no Host panel.** Nothing in either console read `props` at all —
 `hostCoreGroups()` in
-[piggles/apps/workbench/lib/studio/catalog-scope.ts](../../../apps/workbench/lib/studio/catalog-scope.ts)
+[apps/workbench/lib/studio/catalog-scope.ts](../../../apps/workbench/lib/studio/catalog-scope.ts)
 maps each core into the palette by `label`, `icon`, `hint` and `make`, and drops
 the prop list on the floor. The Inspector's own extension point was wired to the
 document and nothing else:
@@ -100,7 +100,7 @@ never be set is a block that can only ever show nothing.
 ## The fix
 
 **A Host panel, drawn from the props the cores already declare** —
-[piggles/apps/workbench/surfaces/studio/host-settings-panel.tsx](../../../apps/workbench/surfaces/studio/host-settings-panel.tsx),
+[apps/workbench/surfaces/studio/host-settings-panel.tsx](../../../apps/workbench/surfaces/studio/host-settings-panel.tsx),
 returned from `inspectorPanels` for any selected host node:
 
 ```ts

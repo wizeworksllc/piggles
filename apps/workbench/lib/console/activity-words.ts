@@ -61,7 +61,7 @@ const ACTIVITY_WORDS: Readonly<Record<string, string>> = {
 
   // ── Groups of products, kinds of product ──────────────────────────────────
   //
-  // piggles/CLAUDE.md RULE #3 names "collections" as a term nobody should be
+  // CLAUDE.md RULE #3 names "collections" as a term nobody should be
   // made to learn.
   'commerce.collection.created': 'Group of products created',
   'commerce.collection.updated': 'Group of products updated',

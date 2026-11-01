@@ -135,14 +135,14 @@ than half-done.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/b2b/orders-list.tsx` — the way in
-- `piggles/apps/workbench/lib/surfaces/catalog/b2b.ts` — the `+` and its words
-- `piggles/apps/workbench/lib/surfaces/catalog/commerce-orders.ts` — the tab's two names
-- `piggles/apps/workbench/surfaces/commerce/sale-taking.ts` — new, what the box opens with
-- `piggles/apps/workbench/surfaces/commerce/sale-taking.test.ts` — new
-- `piggles/apps/workbench/surfaces/commerce/sale-detail.tsx`, `sale-payment.tsx`
+- `apps/workbench/surfaces/b2b/orders-list.tsx` — the way in
+- `apps/workbench/lib/surfaces/catalog/b2b.ts` — the `+` and its words
+- `apps/workbench/lib/surfaces/catalog/commerce-orders.ts` — the tab's two names
+- `apps/workbench/surfaces/commerce/sale-taking.ts` — new, what the box opens with
+- `apps/workbench/surfaces/commerce/sale-taking.test.ts` — new
+- `apps/workbench/surfaces/commerce/sale-detail.tsx`, `sale-payment.tsx`
 - `piggles|sparx/apps/workbench/lib/surfaces/registry.ts` — `createParams`
-- `piggles/apps/workbench/components/app-panel.tsx`, `sparx/…/components/module-panel.tsx`
+- `apps/workbench/components/app-panel.tsx`, `sparx/…/components/module-panel.tsx`
 
 ## Proof
 

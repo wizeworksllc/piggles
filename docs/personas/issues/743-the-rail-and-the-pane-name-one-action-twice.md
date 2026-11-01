@@ -101,11 +101,11 @@ this bug. [[feedback_absent_behaves_like_fine]]
 
 ## Files
 
-- `piggles/apps/workbench/lib/console/vocabulary.ts` — `PIGGLES_CREATE_LABELS`
-- `piggles/apps/workbench/lib/surfaces/registry.ts` — `resolveCreateLabel`, `createParams`
+- `apps/workbench/lib/console/vocabulary.ts` — `PIGGLES_CREATE_LABELS`
+- `apps/workbench/lib/surfaces/registry.ts` — `resolveCreateLabel`, `createParams`
 - `sparx/apps/workbench/lib/surfaces/registry.ts` — `createParams`
-- `piggles/apps/workbench/components/panel/nav-row.tsx` — its only reader
-- `piggles/apps/workbench/components/app-panel.tsx`, `sparx/…/components/module-panel.tsx` — the `+`'s params
+- `apps/workbench/components/panel/nav-row.tsx` — its only reader
+- `apps/workbench/components/app-panel.tsx`, `sparx/…/components/module-panel.tsx` — the `+`'s params
 - the eleven list panes above
 
 ## The fix (act 323)

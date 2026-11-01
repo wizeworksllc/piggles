@@ -48,7 +48,7 @@ list that adopts the helper tomorrow.
 
 ## Where it lives
 
-`piggles/apps/workbench/surfaces/studio/row-open.ts` — `rowOpenProps`, used by
+`apps/workbench/surfaces/studio/row-open.ts` — `rowOpenProps`, used by
 `page-row.tsx` and `email-row.tsx`. It checked the KEY and never the target.
 
 ## The fix

@@ -73,7 +73,7 @@ piggles/images/mascot/01/     delivered batch — an INPUT, never imported
         │  pnpm --filter @piggles/mascot ingest
         ▼
 src/catalog.ts                GENERATED — typed poses + true intrinsic sizes
-piggles/apps/*/public/mascot/ GENERATED — trimmed WebP, one copy per app
+apps/*/public/mascot/ GENERATED — trimmed WebP, one copy per app
 ```
 
 Both outputs are generated and committed. Review the diff; never hand-edit them.

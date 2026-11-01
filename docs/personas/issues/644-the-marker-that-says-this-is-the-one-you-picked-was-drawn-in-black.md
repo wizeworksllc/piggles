@@ -166,7 +166,7 @@ Proved red by deleting one line from one block:
 
 ```
 check:silica-colors FAILED — colors registered but not declared.
-  piggles/apps/workbench/app/globals.css  (1 of 39)
+  apps/workbench/app/globals.css  (1 of 39)
     add to its @theme inline block:  --color-module: var(--color-module);
 ```
 

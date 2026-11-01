@@ -85,7 +85,7 @@ to unpick when the component is fixed.
 
 ## Files
 
-- 19 surfaces across `piggles/apps/workbench` and `sparx/apps/workbench`
+- 19 surfaces across `apps/workbench` and `sparx/apps/workbench`
 - `scripts/check-field-names.mjs` — new
 - `package.json`, `.githooks/pre-push` — wired
 

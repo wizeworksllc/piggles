@@ -22,7 +22,7 @@ Legend: `[ ]` open · `[~]` in progress · `[x]` shipped · `[!]` blocked (say w
 | Screenshots, at 3–6 each   | ~350 – 700 surfaces                                         |
 | Image files                | ~700 – 1,400 (desktop light + dark always; mobile per shot) |
 
-Counted, not estimated. Run from `piggles/docs/marketing/`:
+Counted, not estimated. Run from `docs/marketing/`:
 
 ```
 grep -c '^- \[ \] \*\*' ARTICLES.md                      # articles

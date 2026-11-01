@@ -3,7 +3,7 @@ import { MONEY_CHAPTERS } from './chapters/money';
 
 // NOTE what Money deliberately does not cover: what you pay WizeWorks. Platform
 // billing lives on getpiggles.com and never in the operating console
-// (piggles/CLAUDE.md, "The three surfaces"), so this page is about the money in
+// (CLAUDE.md, "The three surfaces"), so this page is about the money in
 // the reader's business and never about ours.
 //
 // Four `does` bullets were corrected on 2026-09-30 (see chapters/money.ts for

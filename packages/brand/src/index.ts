@@ -3,7 +3,7 @@
 // Visual identity ONLY: theme names, the registered color list, and the app →
 // group taxonomy the palette is built on. Terminology ("App", not "module";
 // "Business", not "tenant") is a separate adapter and does not belong here — see
-// piggles/CLAUDE.md.
+// CLAUDE.md.
 //
 // The palette itself lives in the sibling ./theme.css, imported by each Piggles
 // app's globals.css (`@import '@piggles/brand/theme.css'`, after

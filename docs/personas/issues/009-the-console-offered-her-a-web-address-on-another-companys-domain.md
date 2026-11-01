@@ -51,7 +51,7 @@ shows `<your-name>.sparx.zone` as the address it is about to give you.
 
 ## Why it matters
 
-piggles/CLAUDE.md is explicit that a sparx product is not a Piggles capability,
+CLAUDE.md is explicit that a sparx product is not a Piggles capability,
 and that renaming is the worst of the three ways to get it wrong because it makes
 a false sentence read as a correct one. This is the same family and slightly
 worse: it is not even renamed, it is the other brand's domain shown to a customer
@@ -64,7 +64,7 @@ pointed at it in production.
 ## Where it lives
 
 Listed above. The suffix has been a brand token since Piggles existed —
-`PRODUCT.tenantSites.suffix` in `piggles/packages/config/src/product.ts`, with a
+`PRODUCT.tenantSites.suffix` in `packages/config/src/product.ts`, with a
 note explaining exactly why it is a separate registrable domain — and these
 surfaces were copied from sparx's workbench during the 2026-08-14 detachment with
 the literal still in them.

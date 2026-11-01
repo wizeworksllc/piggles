@@ -65,7 +65,7 @@ Filed `minor` rather than major, plainly: the job CAN be finished by keyboard, a
 
 ## Where it lives
 
-[piggles/apps/workbench/components/desktop-shell.tsx](../../../../piggles/apps/workbench/components/desktop-shell.tsx)
+[apps/workbench/components/desktop-shell.tsx](../../../../piggles/apps/workbench/components/desktop-shell.tsx)
 — the shell's order is rail, then dock (whose tab strip precedes pane content), with
 nothing in front of either.
 

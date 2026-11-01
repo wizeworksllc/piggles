@@ -169,9 +169,9 @@ stacks to one column with no sideways scroll: `scrollWidth` equals
 
 ## Files
 
-- `piggles/packages/config/src/app-index.ts`
-- `piggles/scripts/check-app-count.mjs` (new), `package.json`, `.githooks/pre-push`
-- 24 files across `piggles/apps/web`, `piggles/apps/account` and the console's OG image
+- `packages/config/src/app-index.ts`
+- `scripts/check-app-count.mjs` (new), `package.json`, `.githooks/pre-push`
+- 24 files across `apps/web`, `apps/account` and the console's OG image
 
 ## The thing to remember
 

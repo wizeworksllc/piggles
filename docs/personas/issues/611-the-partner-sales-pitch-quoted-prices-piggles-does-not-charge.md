@@ -23,7 +23,7 @@ still sparx's:
 
 That is not merely the wrong name. **Piggles does not sell modules and has no
 per-module price.** It is one flat monthly price with every app included
-(`piggles/CLAUDE.md` RULE #2). A partner reading that paragraph aloud is
+(`CLAUDE.md` RULE #2). A partner reading that paragraph aloud is
 promising a client a way of paying that does not exist, on the screen we gave
 them to sell with.
 

@@ -11,7 +11,7 @@
 // advertised `https://mypiggles.com/api/auth/mcp/authorize`, and the console
 // mounts NO Better Auth handler at all: getpiggles.com is the auth authority and
 // the console deliberately has no sign-in, no OAuth callback and no way to mint a
-// session (piggles/CLAUDE.md, "The three surfaces"). Every advertised endpoint
+// session (CLAUDE.md, "The three surfaces"). Every advertised endpoint
 // would have been a 404.
 //
 // So the authorization server is this app's origin, the one place in Piggles
@@ -28,7 +28,7 @@
 // access to their own business. Discovery happens before any token exists —
 // there is no tenant to read a brand from — so the fix was a HOSTNAME:
 // `mcp.mypiggles.com` maps to the Piggles brand and api-mcp answers with this
-// origin. See docs/07 §5 and piggles/STATUS.md.
+// origin. See docs/07 §5 and STATUS.md.
 //
 // Better Auth mounts its handler under /api/auth, so the root /.well-known
 // documents have to be served here. api-rest builds them, against this brand's

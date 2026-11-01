@@ -26,7 +26,7 @@ is in the site layout and applies to every route.
 
 ## Why it matters
 
-This is the sparx-product leak that piggles/CLAUDE.md RULE #0 exists to stop, and
+This is the sparx-product leak that CLAUDE.md RULE #0 exists to stop, and
 it is on the **customer's** side of the glass — the worst place for it. Every
 earlier instance found in this run
 ([090](090-piggles-offered-to-sell-her-a-domain-from-another-companys-shop.md),

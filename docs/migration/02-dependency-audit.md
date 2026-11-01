@@ -28,14 +28,14 @@ The 34 are the migration surface. The 6,564 are the codemod's job.
 ## Declared dependencies, by consumer
 
 ```
-piggles/apps/workbench     api-client app-kit attribution auth automation-schemas
+apps/workbench     api-client app-kit attribution auth automation-schemas
                            brand builder-schemas cms-editor commerce-schemas
                            crm-schemas db email-sequences links migration query
                            silica-catalog site-themes social story-schemas ui
-piggles/apps/account       auth db events
-piggles/packages/auth-handoff   auth db
-piggles/apps/web           (none)
-piggles/packages/{brand,config,mascot}   (none)
+apps/account       auth db events
+packages/auth-handoff   auth db
+apps/web           (none)
+packages/{brand,config,mascot}   (none)
 ```
 
 Pulled in only transitively (13): `api-core blueprints cms-schemas email
@@ -107,7 +107,7 @@ Both belong in the shared tree. They live in `@sparx/brand` for the historical
 reason that workbench imports no `@wizeworksllc/ui` CSS.
 
 **`@wizeworksllc/ui`** — sparx-specific compositions over silicaui. Declared as a
-dependency of `piggles/apps/workbench` and imported **zero times**. Dead edge;
+dependency of `apps/workbench` and imported **zero times**. Dead edge;
 drop it.
 
 ### Class 3 — brand-blind code with a sparx value hardcoded (2 packages)
@@ -133,10 +133,10 @@ all sit at the repo root as peers of `piggles/`.
 Four places hardcode those paths and break on a move:
 
 1. **[pnpm-workspace.yaml](../../../pnpm-workspace.yaml)** — globs `apps/*`,
-   `packages/*`, `services/*`, `piggles/apps/*`, `piggles/packages/*`.
+   `packages/*`, `services/*`, `apps/*`, `packages/*`.
 2. **[Dockerfile.base:72-105](../../../Dockerfile.base)** — copies `packages` and
    `services` wholesale, and `pnpm install --filter "@wizeworksllc/db..."`.
-3. **[piggles/apps/workbench/Dockerfile:54+](../../apps/workbench/Dockerfile)** —
+3. **[apps/workbench/Dockerfile:54+](../../apps/workbench/Dockerfile)** —
    enumerates **34 `packages/*/package.json` COPY lines by hand**, one per
    transitive dependency. Already a maintenance hazard; a rename invalidates
    every line.

@@ -183,7 +183,7 @@ screen downstream can tell "collected" from "we lost the address".
 `apps/site/lib/{checkout-client,customer-client}.ts` ·
 `apps/site/components/checkout/{checkout-flow,contact-step,collection-step,delivery-step,rate-choices,saved-addresses,use-address-book,checkout-chrome}.tsx` ·
 `apps/site/app/account/(authed)/orders/[orderId]/page.tsx` ·
-`piggles/apps/workbench/surfaces/commerce/order-detail*.tsx`
+`apps/workbench/surfaces/commerce/order-detail*.tsx`
 
 ### Not confirmed yet
 

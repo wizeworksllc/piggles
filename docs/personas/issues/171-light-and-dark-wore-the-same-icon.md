@@ -51,7 +51,7 @@ the sun beside **Dark** is not merely uninformative, it is the wrong picture.
 
 ## Where it lives
 
-[piggles/packages/ui/src/appearance-menu.tsx](../../../packages/ui/src/appearance-menu.tsx)
+[packages/ui/src/appearance-menu.tsx](../../../packages/ui/src/appearance-menu.tsx)
 
 One helper, `glyphFor`, served both the trigger and the rows. For the TRIGGER it
 is correct and deliberate — the file's own header explains it at length: the

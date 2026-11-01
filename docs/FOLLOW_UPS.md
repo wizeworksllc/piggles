@@ -37,7 +37,7 @@ resolved items stops being read.
 bus via `publishPlatformEvent`, which feeds the internal CRM board.
 
 The Piggles account app's onboarding publishes only the first. The reasoning is
-in `piggles/apps/account/lib/activate-modules.ts`: the platform bus records
+in `apps/account/lib/activate-modules.ts`: the platform bus records
 COMMERCIAL activity, and under Piggles a module going on is not commercial —
 there is one flat plan and nothing has been bought.
 
@@ -58,7 +58,7 @@ moved.
 
 **Kind:** decision · **Bites when:** the first Piggles Dockerfile is written
 
-`piggles/apps/workbench/package.json` mirrors `sparx/apps/workbench`'s dependency
+`apps/workbench/package.json` mirrors `sparx/apps/workbench`'s dependency
 list — `dockview`, `@dnd-kit/*`, `driver.js`, `qrcode`, `socket.io-client`,
 `geist` and the schema packages — even though the console's own 24 files import
 almost none of them directly. They arrive through the shared surfaces it mounts.
@@ -95,7 +95,7 @@ Google" button unconditionally, so on a deployment without those variables it
 offers an entry that can only error — on the screen where somebody is least able
 to tell a broken product from their own mistake.
 
-`sparx/**` is off limits to this workstream (piggles/CLAUDE.md RULE #0: never
+`sparx/**` is off limits to this workstream (CLAUDE.md RULE #0: never
 read, never edit), so this is recorded rather than fixed, and recorded as
 inherited from the previous note rather than re-verified.
 

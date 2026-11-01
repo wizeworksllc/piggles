@@ -81,7 +81,7 @@ navigator, the pane chrome, and per-document save/preview/publish.
 
 ## The package
 
-`piggles/packages/studio`, published as **`@piggles/studio`** — shared platform, per root
+`packages/studio`, published as **`@piggles/studio`** — shared platform, per root
 CLAUDE.md's ownership table, so sparx can adopt it later. Piggles is the only
 consumer at first; sparx's workbench stays on `<Builder>` untouched.
 

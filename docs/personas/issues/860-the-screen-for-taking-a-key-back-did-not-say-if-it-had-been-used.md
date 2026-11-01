@@ -130,7 +130,7 @@ pattern for this at 5+ existing call sites (`business-details-fields.tsx`,
 ## Files
 
 - `{piggles,sparx}/apps/workbench/surfaces/partner/partner-seen-line.ts` (new, the words)
-- `piggles/apps/workbench/surfaces/partner/partner-seen-line.test.ts` (new)
+- `apps/workbench/surfaces/partner/partner-seen-line.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/partner/partner-access-data.ts` (`lastActiveAt` declared)
 - `{piggles,sparx}/apps/workbench/surfaces/partner/partner-access.tsx`
 

@@ -1,6 +1,6 @@
 import type { ComparePage } from './types';
 
-// Facts about Shopify: piggles/docs/marketing/COMPETITORS-2026-09-30.md §Shopify.
+// Facts about Shopify: docs/marketing/COMPETITORS-2026-09-30.md §Shopify.
 
 export const SHOPIFY: ComparePage = {
   slug: 'shopify',

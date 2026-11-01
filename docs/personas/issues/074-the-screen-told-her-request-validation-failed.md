@@ -49,7 +49,7 @@ likely to be read by a person having a bad afternoon.
 
 - [surfaces/commerce/data.ts](../../../apps/workbench/surfaces/commerce/data.ts) `orderErrorMessage` — fixed
 - **81 more copies of the same helper**, one per data module:
-  `grep -rn "status >= 400 && error.status < 500" piggles/apps/workbench/surfaces` returns 82.
+  `grep -rn "status >= 400 && error.status < 500" apps/workbench/surfaces` returns 82.
 
 ## The fix
 

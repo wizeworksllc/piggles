@@ -54,7 +54,7 @@ half-saved.
 
 ## Where it lives
 
-`piggles/apps/workbench/components/write-failure-reporter.tsx`. It suppresses its
+`apps/workbench/components/write-failure-reporter.tsx`. It suppresses its
 toast when the mutation has an `onError` — on the hook, or passed to `mutate()`.
 It has no way to see a THIRD form: a surface that renders `mutation.error` in an
 Alert. That is a render, and a mutation-cache watcher cannot see a render, so

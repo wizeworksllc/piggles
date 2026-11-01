@@ -123,7 +123,7 @@ Two things follow that are worth writing down:
   is the honest version of it."_ That is why `/products` shows only Price and
   Availability while `/category/knitwear` (1 of 1, agreeing) shows Size and Color. The
   guard is correct; the index is behind.
-- **`piggles/docs/personas/CLAUDE.md` is stale on this.** It says
+- **`docs/personas/CLAUDE.md` is stale on this.** It says
   `SPARX_DEV_WORKER_ROUTES` is unset and to record everything downstream as not-checked.
   It IS set, and it routes `product.*`, `search.entity.changed` and
   `search.reindex.requested` to the indexer. `email.send` is genuinely not in the routed

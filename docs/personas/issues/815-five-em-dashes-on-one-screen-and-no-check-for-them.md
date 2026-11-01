@@ -168,11 +168,11 @@ which is the guard working).
 
 ## Files
 
-- `piggles/scripts/check-em-dashes.mjs` — NEW, wired into `package.json` + `.githooks/pre-push`
+- `scripts/check-em-dashes.mjs` — NEW, wired into `package.json` + `.githooks/pre-push`
 - `wizeworks/packages/crm/src/services/report-builtins.ts`
 - `wizeworks/packages/crm/src/services/report-builtins-read-plainly.test.ts` — NEW, 5 tests
 - `wizeworks/packages/db/prisma/migrations/20270518000000_…/migration.sql` — NEW
 - `wizeworks/packages/db/prisma/migrations/20270517000000_…/migration.sql` — the tenant loop
 - `piggles|sparx/apps/workbench/surfaces/crm/reports-library.tsx`
 - `piggles|sparx/apps/workbench/surfaces/crm/report-builder-data.ts` — `BUCKET_NOUN`
-- `piggles/apps/workbench/surfaces/commerce/{order-detail-address-form,subscriptions-list}.tsx`
+- `apps/workbench/surfaces/commerce/{order-detail-address-form,subscriptions-list}.tsx`

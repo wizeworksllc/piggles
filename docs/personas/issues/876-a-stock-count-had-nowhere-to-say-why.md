@@ -205,8 +205,8 @@ this change and still does: the give-cell floor is 224px and the Counted box is
 ## Files
 
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/count-why.ts` (new, identical)
-- `piggles/apps/workbench/surfaces/inventory/count-why.test.ts` (new)
-- `piggles/apps/workbench/surfaces/inventory/{count-lines,count-session}.tsx`,
+- `apps/workbench/surfaces/inventory/count-why.test.ts` (new)
+- `apps/workbench/surfaces/inventory/{count-lines,count-session}.tsx`,
   `{count-actions,counts-data}.ts`
 - `sparx/apps/workbench/surfaces/inventory/{count-detail.tsx,counts-data.ts}`
 - `wizeworks/packages/inventory/src/services/count-note.ts` (new) + its test

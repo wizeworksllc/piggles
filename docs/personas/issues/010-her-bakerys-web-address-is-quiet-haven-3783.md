@@ -77,14 +77,14 @@ design (RULE #1 — simplification comes from hierarchy and defaults, not from
 capability). The placeholder was correct; the step that was meant to replace it
 does not exist here, so it never got replaced.
 
-`piggles/apps/account/app/onboarding/actions.ts` renamed the tenant and the
+`apps/account/app/onboarding/actions.ts` renamed the tenant and the
 primary property in one transaction — with a careful comment about not leaving a
 business "sending real receipts under a name nobody chose" — and did not touch
 the slug, which is the same mistake one field over.
 
 ## The fix
 
-New `piggles/apps/account/lib/business-slug.ts`, called from the same transaction
+New `apps/account/lib/business-slug.ts`, called from the same transaction
 as the two renames, so the name and the address land together or not at all.
 
 - `slugifyBusinessName` — `&` becomes **and**, not nothing: "Thistle & Rye" is

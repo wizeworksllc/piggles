@@ -36,7 +36,7 @@ page that rocks sideways is the specific thing that reads as unfinished.
 
 ## Where it lives
 
-[piggles/apps/web/components/marketing/home.tsx](../../../apps/web/components/marketing/home.tsx),
+[apps/web/components/marketing/home.tsx](../../../apps/web/components/marketing/home.tsx),
 `Whatever()` — the trade wall and its sticky column.
 
 The chain, measured rather than guessed:

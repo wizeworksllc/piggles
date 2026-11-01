@@ -19,7 +19,7 @@ import { text } from '@/lib/form';
 // the owner user, the owner membership, the legal acceptance record, the trial
 // clock and the welcome email. Piggles must not reimplement any of that — a
 // second signup path is how the two products drift into having different ideas
-// of what an account is (piggles/CLAUDE.md RULE #0).
+// of what an account is (CLAUDE.md RULE #0).
 //
 // Piggles declares exactly two things the platform cannot infer:
 //

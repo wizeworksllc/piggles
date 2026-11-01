@@ -39,11 +39,17 @@
 // 219 of 368, under a guard that had been printing green.
 // [[feedback_structural_checks_go_blind]]
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const REPO = resolve(HERE, '..', '..');
+import { PIGGLES, requirePlatform } from './lib/platform-dir.mjs';
+
+const PLATFORM = requirePlatform('check:toolbar-names');
+
+/** Each console's workbench: Piggles' here, sparx's in the platform checkout. */
+const WORKBENCH = {
+  piggles: join(PIGGLES, 'apps', 'workbench'),
+  sparx: join(PLATFORM, 'sparx', 'apps', 'workbench'),
+};
 
 /** Fail loudly rather than scanning nothing — [[feedback_structural_checks_go_blind]]. */
 function mustExist(path, what) {
@@ -139,10 +145,7 @@ let computed = 0;
 let names = 0;
 
 for (const console_ of CONSOLES) {
-  const root = mustExist(
-    join(REPO, console_.brand, 'apps', 'workbench'),
-    `the ${console_.brand} workbench`
-  );
+  const root = mustExist(WORKBENCH[console_.brand], `the ${console_.brand} workbench`);
   const paneName = renamedNames(root, console_.vocabulary, console_.minNames);
   const { fileForKey, titleForKey } = catalogOf(root, console_.minTitles);
   names += paneName.size > 0 ? paneName.size : titleForKey.size;
@@ -180,7 +183,7 @@ for (const console_ of CONSOLES) {
     checked += 1;
     if (!want.includes(m[1])) {
       failures.push({
-        path: path.replace(REPO, '').split('\\').join('/'),
+        path: `${console_.brand}: ${path.replace(root, '').split('\\').join('/')}`,
         name,
         is: m[1],
         want: want[0],

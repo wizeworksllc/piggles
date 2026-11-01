@@ -36,7 +36,7 @@ understanding, are the two she is least likely to click.
 
 Piggles' whole terminology rule is that things are named by what you are doing
 with them, never by category and never by our word for them
-(piggles/CLAUDE.md RULE #3). `site.map` is our word for it, unedited.
+(CLAUDE.md RULE #3). `site.map` is our word for it, unedited.
 
 ## How to reproduce
 

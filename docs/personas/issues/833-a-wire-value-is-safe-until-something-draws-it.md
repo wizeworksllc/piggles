@@ -123,8 +123,8 @@ regex. [[feedback_codemod_diff_your_own_sweep]]
 - `piggles|sparx/apps/workbench/surfaces/inventory/{demand-data,consignment-settlements,consignment-settlement-detail}.ts|tsx`
 - `piggles|sparx/apps/workbench/surfaces/sites/sites-list.tsx`
 - `piggles|sparx/apps/workbench/surfaces/domains/domain-detail.tsx`
-- `piggles/apps/workbench/surfaces/finance/payout-detail.tsx`
-- `piggles/apps/workbench/components/pane-empty.tsx`
+- `apps/workbench/surfaces/finance/payout-detail.tsx`
+- `apps/workbench/components/pane-empty.tsx`
 
 ## The thing to remember
 

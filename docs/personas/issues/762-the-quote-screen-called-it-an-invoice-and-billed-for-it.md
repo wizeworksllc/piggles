@@ -92,12 +92,12 @@ to hold a job is a real thing that a real amount of money was paid for.
 
 - `wizeworks/packages/crm-schemas/src/builtins/invoicing.ts` — `isPriceOfferWorkflow`, `billingDocumentNoun`
 - `wizeworks/packages/crm-schemas/src/builtins/index.ts` — exported
-- `piggles/apps/workbench/surfaces/invoicing/document-words.ts`, `sparx/…` — new, the console's phrasing over that rule
-- `piggles/apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — resolves the kind once
-- `piggles/apps/workbench/surfaces/invoicing/bill-to.tsx`, `sparx/…` — the four sentences and the date field
-- `piggles/apps/workbench/surfaces/invoicing/payments.tsx`, `sparx/…` — Deposits
-- `piggles/apps/workbench/surfaces/invoicing/save.ts`, `sparx/…` — the date routing, the messages
-- `piggles/apps/workbench/surfaces/invoicing/types.ts`, `sparx/…` — `validUntil`
+- `apps/workbench/surfaces/invoicing/document-words.ts`, `sparx/…` — new, the console's phrasing over that rule
+- `apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — resolves the kind once
+- `apps/workbench/surfaces/invoicing/bill-to.tsx`, `sparx/…` — the four sentences and the date field
+- `apps/workbench/surfaces/invoicing/payments.tsx`, `sparx/…` — Deposits
+- `apps/workbench/surfaces/invoicing/save.ts`, `sparx/…` — the date routing, the messages
+- `apps/workbench/surfaces/invoicing/types.ts`, `sparx/…` — `validUntil`
 - `scripts/check-price-offers.mjs`, `package.json`, `.githooks/pre-push` — the guard
 
 ## Proof

@@ -78,7 +78,7 @@ Both now hold their whole message in the key, and in the fallback.
 
 ## The guard
 
-`piggles/scripts/check-copy-key-sentences.mjs` (new, wired into `package.json`
+`scripts/check-copy-key-sentences.mjs` (new, wired into `package.json`
 and `.githooks/pre-push`) flags any `productCopy(…)` followed by bare prose. A
 JSX element after the call is fine — a link, a badge, a name in bold. Only
 prose is flagged, because prose is the thing an override duplicates.
@@ -87,7 +87,7 @@ prose is flagged, because prose is the thing an override duplicates.
 
 ```
 ✗ check:copy-key-sentences — a copy key holds half a sentence
-  piggles/apps/workbench/surfaces/crm/mailboxes-list.tsx:266
+  apps/workbench/surfaces/crm/mailboxes-list.tsx:266
     prose after the key: "one right now."
 1 of 175 productCopy call(s) are followed by prose a brand override would duplicate.
 ```
@@ -99,10 +99,10 @@ cannot go blind [[feedback_structural_checks_go_blind]].
 ## Files
 
 - `piggles|sparx/apps/workbench/surfaces/crm/crm-settings.tsx`
-- `piggles/apps/workbench/surfaces/crm/mailboxes-list.tsx`
-- `piggles/apps/workbench/surfaces/ai/prompt-editor.tsx`
-- `piggles/apps/workbench/lib/console/copy.ts`
-- `piggles/scripts/check-copy-key-sentences.mjs` — NEW
+- `apps/workbench/surfaces/crm/mailboxes-list.tsx`
+- `apps/workbench/surfaces/ai/prompt-editor.tsx`
+- `apps/workbench/lib/console/copy.ts`
+- `scripts/check-copy-key-sentences.mjs` — NEW
 - `package.json`, `.githooks/pre-push`
 
 ## Checked, and true

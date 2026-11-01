@@ -108,7 +108,7 @@ reason, and it is written down in the test above it.
 
 - `piggles|sparx/apps/workbench/surfaces/chat/data.ts` — `senderLabel` takes the viewer
 - `piggles|sparx/apps/workbench/surfaces/chat/thread.tsx`
-- `piggles/apps/workbench/lib/console/home-counts.ts` + `.test.ts`
+- `apps/workbench/lib/console/home-counts.ts` + `.test.ts`
 - `wizeworks/services/api-rest/src/lib/chat/conversation-service.ts` — `unreadOnly`
 - `wizeworks/services/api-rest/src/routes/v1/chat/conversations.ts` — `?unread=`
 

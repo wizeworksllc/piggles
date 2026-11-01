@@ -102,7 +102,7 @@ the guard now fails on both rather than printing green over them.
 
 ## Files
 
-- `piggles/scripts/check-toolbar-names.mjs` (new)
+- `scripts/check-toolbar-names.mjs` (new)
 - `package.json` — `check:toolbar-names`
-- 66 files under `piggles/apps/workbench/surfaces/`, one line each
+- 66 files under `apps/workbench/surfaces/`, one line each
 - `piggles|sparx/apps/workbench/surfaces/commerce/fitment-list.tsx`

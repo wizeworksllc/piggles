@@ -1,7 +1,7 @@
 'use client';
 
 // What the lifecycle phase MEANS, in words, for both the rail card and the band (a phone has no rail).
-// The console never knows a PRICE (piggles/CLAUDE.md RULE #2): `BillingPhaseView` carries dates and
+// The console never knows a PRICE (CLAUDE.md RULE #2): `BillingPhaseView` carries dates and
 // a countdown, no money, and every sentence ends at a door to getpiggles.com.
 
 import { useBill, type BillingPhaseView } from '../../surfaces/finance/bill-data';

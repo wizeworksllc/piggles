@@ -38,7 +38,7 @@ page herself. It is a dead end, not a wrong turn.
 
 ## The fix
 
-**`piggles/apps/workbench/surfaces/builder/saved-piece-detail.tsx`** — the row is
+**`apps/workbench/surfaces/builder/saved-piece-detail.tsx`** — the row is
 a button that opens what it names. `builder.page` for a page, `builder.layout` for
 a layout, with the same modifier contract as every list in the app: plain opens a
 tab, Shift docks it alongside, Alt tears it into its own window. The card's own

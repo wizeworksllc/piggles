@@ -4,7 +4,7 @@
 //
 // ── WHY A SEAM WHEN THE APP OWNS ITS OWN SURFACES ───────────────────────────
 //
-// This app owns its ~500 surfaces outright (piggles/CLAUDE.md RULE #0), so in
+// This app owns its ~500 surfaces outright (CLAUDE.md RULE #0), so in
 // principle every one of them could simply be edited to say "Piggles". The seam
 // survives the fork anyway, because the problem it solves is not ownership:
 //

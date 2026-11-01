@@ -68,7 +68,7 @@ it was one wrong noun repeated three times.
 **Say whose side it is on, say there is nothing to do, and hand her the screen
 that works.**
 
-`piggles/apps/workbench/surfaces/seo/search-console.tsx` and its sparx twin:
+`apps/workbench/surfaces/seo/search-console.tsx` and its sparx twin:
 
 > **Not ready here yet**
 > This one is on our side, not yours. Nothing in your account, your plan or your

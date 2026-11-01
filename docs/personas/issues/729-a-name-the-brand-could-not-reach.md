@@ -84,12 +84,12 @@ against the shipped vocabulary rather than a fixture.
 
 ## Files
 
-- `piggles/apps/workbench/lib/surfaces/registry.ts` — `resolveTitle`, `resolveCreateLabel`
-- `piggles/apps/workbench/lib/product.ts` — the `createLabels` seam
-- `piggles/apps/workbench/lib/console/vocabulary.ts` — 7 titles, 6 create labels, the rule
-- `piggles/apps/workbench/lib/console/product.tsx`, `components/panel/nav-row.tsx`
-- `piggles/apps/workbench/lib/surfaces/brand-renames-a-function-title.test.ts` — new
-- `piggles/apps/workbench/surfaces/commerce/price-lists-list.tsx` — the sentence that defined the old word
+- `apps/workbench/lib/surfaces/registry.ts` — `resolveTitle`, `resolveCreateLabel`
+- `apps/workbench/lib/product.ts` — the `createLabels` seam
+- `apps/workbench/lib/console/vocabulary.ts` — 7 titles, 6 create labels, the rule
+- `apps/workbench/lib/console/product.tsx`, `components/panel/nav-row.tsx`
+- `apps/workbench/lib/surfaces/brand-renames-a-function-title.test.ts` — new
+- `apps/workbench/surfaces/commerce/price-lists-list.tsx` — the sentence that defined the old word
 
 ## Proof
 

@@ -62,7 +62,7 @@ phone.
 
 ## Where it lives
 
-[piggles/apps/web/components/marketing/site-header.tsx](../../../apps/web/components/marketing/site-header.tsx)
+[apps/web/components/marketing/site-header.tsx](../../../apps/web/components/marketing/site-header.tsx)
 
 The bar's right-hand zone holds four controls, and at 360px they need more room
 than the row has:

@@ -65,29 +65,30 @@
 // rather than passing in silence. [[feedback_structural_checks_go_blind]]
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+import { PIGGLES, requirePlatform } from './lib/platform-dir.mjs';
+
+const PLATFORM = requirePlatform('check:screen-name-collisions');
 
 /** The two consoles. Piggles renames the shared screens; sparx does not, so its
  *  vocabulary file is absent and its catalog titles stand as written. */
 const CONSOLES = [
   {
     name: 'piggles',
-    workbench: join(REPO, 'piggles', 'apps', 'workbench'),
+    workbench: join(PIGGLES, 'apps', 'workbench'),
     vocabulary: 'lib/console/vocabulary.ts',
     hiddenFrom: 'lib/console/hidden.ts',
     // Piggles groups by APP, and one app fronts several modules.
-    headings: { file: join(REPO, 'piggles', 'packages', 'config', 'src', 'apps.ts') },
+    headings: { file: join(PIGGLES, 'packages', 'config', 'src', 'apps.ts') },
   },
   {
     name: 'sparx',
-    workbench: join(REPO, 'sparx', 'apps', 'workbench'),
+    workbench: join(PLATFORM, 'sparx', 'apps', 'workbench'),
     vocabulary: null,
     hiddenFrom: null,
     // sparx groups by MODULE, one heading each.
-    headings: { file: join(REPO, 'sparx', 'apps', 'workbench', 'lib', 'surfaces', 'nav.ts') },
+    headings: { file: join(PLATFORM, 'sparx', 'apps', 'workbench', 'lib', 'surfaces', 'nav.ts') },
   },
 ];
 

@@ -26,7 +26,7 @@ to leave getpiggles.com is to enter the business you were trying not to be in.
 
 ## What should have happened
 
-The account app is the auth authority — piggles/CLAUDE.md: _"getpiggles.com is
+The account app is the auth authority — CLAUDE.md: _"getpiggles.com is
 the auth authority and mypiggles.com has no sign-in UI at all."_ The screen that
 owns signing IN owns signing OUT. Naming the signed-in address and then offering
 no way to change it is the gap.
@@ -47,7 +47,7 @@ looks for by reflex, and its absence reads as "this page is not finished".
 
 ## Where it lives
 
-`piggles/apps/account/app/account/page.tsx` — the header row at the top of
+`apps/account/app/account/page.tsx` — the header row at the top of
 `<main>`, beside `AppearanceControl` and the `/handoff` anchor.
 
 The console's route already does the work properly

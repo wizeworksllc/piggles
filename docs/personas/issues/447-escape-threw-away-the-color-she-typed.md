@@ -67,7 +67,7 @@ next person finds it.
 ### Where the code changed
 
 - `{piggles,sparx}/apps/workbench/components/swatch-picker.tsx` (new)
-- `piggles/apps/workbench/surfaces/commerce/product-options-value-row.tsx`
+- `apps/workbench/surfaces/commerce/product-options-value-row.tsx`
 - `sparx/apps/workbench/surfaces/commerce/product-options.tsx`
 
 ## Confirmed by

@@ -52,7 +52,7 @@ seq 25997  subject=sparx.email.send  type=email.send  to=p03.devi@piggles.test  
 email-worker  | pending: 0 | ack_floor: 25997 | delivered: 25997
 ```
 
-Published, delivered, acknowledged. `piggles/apps/account/.env` carries
+Published, delivered, acknowledged. `apps/account/.env` carries
 `EVENT_BROKER=nats`, so the whole path runs.
 
 **And `.env` is gitignored.** The file that tells the next person what to set is
@@ -102,7 +102,7 @@ never given it.
 
 **2. Put the broker in the example, so it does not happen at all.**
 
-`piggles/apps/account/.env.example` now carries `EVENT_BROKER`, with the failure
+`apps/account/.env.example` now carries `EVENT_BROKER`, with the failure
 written down beside it — the same treatment `api-rest`'s example already gives
 the same variable, for the same reason.
 

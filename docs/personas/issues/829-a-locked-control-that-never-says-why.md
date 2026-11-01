@@ -129,7 +129,7 @@ filtered number alone would claim the others do not exist.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/funnels/{campaigns,campaign,campaign-setup,campaign-report,stage-editor,stage-row}.tsx`
+- `apps/workbench/surfaces/funnels/{campaigns,campaign,campaign-setup,campaign-report,stage-editor,stage-row}.tsx`
 
 ## The thing to remember
 

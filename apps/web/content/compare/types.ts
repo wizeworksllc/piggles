@@ -2,7 +2,7 @@ import type { PigglesAppId } from '@piggles/config';
 
 // The shape of one /compare/<slug> page. One file per competitor; `./index.ts`
 // assembles them. Every fact about the competitor comes from
-// piggles/docs/marketing/COMPETITORS-2026-09-30.md, which names the page it was
+// docs/marketing/COMPETITORS-2026-09-30.md, which names the page it was
 // read from. Every fact about Piggles comes from ./areas.ts, which is checked
 // against the code.
 //

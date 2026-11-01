@@ -97,7 +97,7 @@ Two details:
 The file crossed 250 lines with the change, so the "who fits this requirement"
 helpers (`parseSkills`, `whoFits`, `inWords`, `FitLine`) moved to
 [service-fit-line.tsx](../../../apps/workbench/surfaces/scheduling/service-fit-line.tsx)
-— one file, one responsibility (piggles/CLAUDE.md RULE #0.5).
+— one file, one responsibility (CLAUDE.md RULE #0.5).
 
 ## Confirmed by
 

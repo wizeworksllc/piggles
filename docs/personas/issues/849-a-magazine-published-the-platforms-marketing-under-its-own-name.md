@@ -167,10 +167,10 @@ console    surfaces/builder/blueprints-untouched.test.ts 11 · the words
 - `wizeworks/services/api-rest/src/lib/blueprint-updater.ts` (`reportUntouched`)
 - `wizeworks/services/api-rest/src/routes/v1/blueprints/index.ts` (the new read)
 - `wizeworks/services/api-rest/test/integration/blueprint-untouched.test.ts` (new)
-- `piggles/apps/workbench/surfaces/builder/blueprints-untouched.ts` (new)
-- `piggles/apps/workbench/surfaces/builder/blueprints-untouched.test.ts` (new)
-- `piggles/apps/workbench/surfaces/home/still-the-example.tsx` (new)
-- `piggles/apps/workbench/surfaces/home.tsx`
+- `apps/workbench/surfaces/builder/blueprints-untouched.ts` (new)
+- `apps/workbench/surfaces/builder/blueprints-untouched.test.ts` (new)
+- `apps/workbench/surfaces/home/still-the-example.tsx` (new)
+- `apps/workbench/surfaces/home.tsx`
 
 ## The other half, in 851
 

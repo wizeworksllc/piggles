@@ -9,7 +9,7 @@
 
 ## What happened
 
-`piggles/apps/workbench` has a test seat, and its own config explains why an app
+`apps/workbench` has a test seat, and its own config explains why an app
 earns one: the console decides what a person READS, and every one of those rules
 is a pure function whose failure is invisible to typecheck, lint and the eye.
 Three shipped that way before the seat existed, and a fourth would have deleted a

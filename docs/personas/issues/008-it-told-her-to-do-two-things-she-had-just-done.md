@@ -22,7 +22,7 @@ lists four things left to do. Two of them she did during signup:
 
 And the two words on those rows are **CMS** and **Builder**. "CMS" is in
 `BANNED_IN_PRODUCT_COPY` in `@piggles/config` — the enforceable half of
-piggles/CLAUDE.md RULE #3 — and "Builder" is sparx's name for the screen this
+CLAUDE.md RULE #3 — and "Builder" is sparx's name for the screen this
 console calls **My Site**.
 
 A third row is false in a smaller way: **"Set your site address — Purchase a
@@ -87,7 +87,7 @@ told the same two things.
 ## The fix
 
 **The words — in Piggles, not in the shared service.** New
-`piggles/apps/workbench/lib/onboarding/piggles-words.ts`, applied in
+`apps/workbench/lib/onboarding/piggles-words.ts`, applied in
 `useOnboardingProgress`. Editing api-rest's strings would re-word sparx's
 checklist too, and sparx's customers really do say CMS and Builder — those are its
 product names. One service, two vocabularies, so the translation belongs on the

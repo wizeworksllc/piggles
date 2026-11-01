@@ -54,7 +54,7 @@ never once have succeeded.
 
 ## Why the console has no auth handler (and why that is right)
 
-Deliberate, and written down in `piggles/apps/account/app/api/auth/[...all]/route.ts`:
+Deliberate, and written down in `apps/account/app/api/auth/[...all]/route.ts`:
 
 > THIS IS THE ONLY PLACE IN PIGGLES THAT MOUNTS IT. getpiggles.com is the auth
 > authority; mypiggles.com deliberately does not mount a handler and has no
@@ -154,7 +154,7 @@ As Devi, clicking:
 - Create new backup codes → ten fresh ones, "Your previous codes no longer work."
 - Download → `piggles-backup-codes.txt`, headed `Piggles backup codes`, blank line,
   then the codes.
-- Sign-in is not stranded: `piggles/apps/account/components/sign-in-form.tsx`
+- Sign-in is not stranded: `apps/account/components/sign-in-form.tsx`
   handles `twoFactorRedirect` and calls `verifyTotp` / `verifyBackupCode`, on the
   origin that does mount the handler.
 

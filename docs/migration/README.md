@@ -11,7 +11,7 @@ does not: `piggles/` declares 21 `@sparx/*` dependencies (34 with the transitive
 closure), renders sparx's mascot and wordmark on screen, and every link the
 platform mails a Piggles customer points at `app.sparx.works`.
 
-**Track B — console completeness.** `piggles/apps/workbench` was forked from
+**Track B — console completeness.** `apps/workbench` was forked from
 `sparx/apps/workbench` on 2026-08-14. Nineteen files came across as copies that nothing
 mounts, four OAuth callback routes did not come across at all, and the surfaces
 that link to them 404 today.

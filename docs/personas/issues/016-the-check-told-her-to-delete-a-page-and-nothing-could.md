@@ -63,7 +63,7 @@ cannot delete is one you cannot reason about at all.
 
 ## Where it lives
 
-`piggles/apps/workbench/surfaces/studio/pages-list.tsx` — the row rendered a name, a
+`apps/workbench/surfaces/studio/pages-list.tsx` — the row rendered a name, a
 status badge and "Open alongside", and `lib/studio/page-data.ts` had create, read,
 save and publish, but no delete. Nothing was broken; the call was simply never
 written. The API, the audit log and the confirm-dialog pattern were all already in

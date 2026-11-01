@@ -34,7 +34,7 @@
 // no reason to expect. The failure is invisible at the width anyone develops at.
 // Enforced by scripts/check-toolbar-primary.mjs, in the pre-push guard.
 // It scans BOTH consoles. It did not until 2026-09-19 — it computed its scan
-// root from its own location inside piggles/scripts, so this line was a claim
+// root from its own location inside scripts, so this line was a claim
 // rather than a fact for one of the two files that carries it.
 //
 // `activeControls` is what keeps the collapse honest — see PaneToolbarOverflow.

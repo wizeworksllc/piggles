@@ -7,7 +7,7 @@
 import { useEffect, type CSSProperties } from 'react';
 import { useStaleBuildRecovery } from '@wizeworksllc/app-kit';
 
-// @piggles/brand light ramp, as in piggles/apps/workbench/app/global-error.tsx.
+// @piggles/brand light ramp, as in apps/workbench/app/global-error.tsx.
 const INK = '#202631';
 const INK_SOFT = '#52454f';
 const SURFACE = '#f7f8fa';

@@ -26,7 +26,7 @@ export type { AppMarketing, AppChapter, AppClaim } from './types';
  * Was a single 561-line module. It is a directory because the copy grew — the
  * pages carry chapters now, so the largest apps read as something proportionate
  * to what they front rather than six bullets each (see `AppChapter` in
- * ./types.ts) — and because piggles/CLAUDE.md RULE #0.5 caps a file at 250 lines.
+ * ./types.ts) — and because CLAUDE.md RULE #0.5 caps a file at 250 lines.
  *
  * Keyed by `PigglesAppId`, so adding an app to the registry without writing its
  * page is a type error rather than a blank screen.

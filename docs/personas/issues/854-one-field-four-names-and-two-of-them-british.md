@@ -109,11 +109,11 @@ workbenches and the piggles marketing site. Guards `american-spelling`,
 - `wizeworks/packages/migration/src/canonical.ts` (4 labels)
 - `wizeworks/packages/crm/src/services/customer-input-check.ts` (the CSV error message)
 - `{piggles,sparx}/apps/workbench/surfaces/migration/column-guess.ts` · `column-mapper.tsx` (the aliases)
-- `piggles/apps/workbench/surfaces/migration/column-guess.test.ts` (new)
-- `piggles/apps/workbench/surfaces/inventory/location-address.tsx`
+- `apps/workbench/surfaces/migration/column-guess.test.ts` (new)
+- `apps/workbench/surfaces/inventory/location-address.tsx`
 - `sparx/apps/workbench/surfaces/inventory/location-detail.tsx`
-- `piggles/apps/web/components/marketing/tools/digital-card-tool.tsx`
-- `piggles/apps/web/components/marketing/tools/structured-data-tool.tsx`
+- `apps/web/components/marketing/tools/digital-card-tool.tsx`
+- `apps/web/components/marketing/tools/structured-data-tool.tsx`
 
 ## The thing to remember
 

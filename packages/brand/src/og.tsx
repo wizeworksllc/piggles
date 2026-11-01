@@ -153,7 +153,7 @@ const encoded = new Map<string, string>();
  *      own directory, so `public/` is right there.
  *   2. The container, if a card is ever served at request time instead. The
  *      Dockerfiles set `WORKDIR /app` and copy public/ to
- *      `piggles/apps/<app>/public` — `outputFileTracingRoot` is the repo root, so
+ *      `apps/<app>/public` — `outputFileTracingRoot` is the repo root, so
  *      the standalone tree keeps the repo's shape and so does this path.
  *
  *  Only (1) happens today. (2) is four lines that stop a future `force-dynamic`

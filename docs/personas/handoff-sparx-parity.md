@@ -13,7 +13,7 @@ Issue numbers refer to [personas/issues/](issues/).
 You are working in `G:\code\@wizeworks\sparx.works`, a pnpm monorepo holding two
 consoles built on the same product shape:
 
-- `piggles/apps/workbench` — the Piggles console (a small-business product)
+- `apps/workbench` — the Piggles console (a small-business product)
 - `sparx/apps/workbench` — the sparx workbench
 
 They share `wizeworks/` (API, packages, database). Roughly 300 acts of
@@ -243,12 +243,12 @@ how it reports.
 ```bash
 # typecheck, ONE AT A TIME
 cd sparx/apps/workbench   && NODE_OPTIONS="--max-old-space-size=6144" npx tsc --noEmit -p tsconfig.json
-cd piggles/apps/workbench && NODE_OPTIONS="--max-old-space-size=6144" npx tsc --noEmit -p tsconfig.json
+cd apps/workbench && NODE_OPTIONS="--max-old-space-size=6144" npx tsc --noEmit -p tsconfig.json
 cd wizeworks/services/api-rest && NODE_OPTIONS="--max-old-space-size=6144" npx tsc --noEmit -p tsconfig.json
 
 # tests (baseline at handoff: piggles 151 files / 1441, sparx 117 / 1114)
 cd sparx/apps/workbench   && CI=true npx vitest run
-cd piggles/apps/workbench && CI=true npx vitest run
+cd apps/workbench && CI=true npx vitest run
 
 # lint PER PACKAGE, on the files you touched
 cd sparx/apps/workbench && npx eslint surfaces/path/to/file.ts

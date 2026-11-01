@@ -84,9 +84,9 @@ The line puts it right the moment it is added, and the picker still does not.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/commerce/sale-sellable-search.ts` — new
-- `piggles/apps/workbench/surfaces/commerce/sale-sellable-search.test.ts` — new
-- `piggles/apps/workbench/surfaces/commerce/sale-lines.tsx` — the box
+- `apps/workbench/surfaces/commerce/sale-sellable-search.ts` — new
+- `apps/workbench/surfaces/commerce/sale-sellable-search.test.ts` — new
+- `apps/workbench/surfaces/commerce/sale-lines.tsx` — the box
 
 ## Not in sparx
 

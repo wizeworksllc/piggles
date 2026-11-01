@@ -3,7 +3,7 @@
 **Status:** fixed and proven
 **Severity:** high
 **Found by:** a rollup sweep across the whole platform's orders
-**Surface:** `piggles/apps/workbench/surfaces/commerce/order-tone.ts`, `sparx/.../commerce/data.ts`
+**Surface:** `apps/workbench/surfaces/commerce/order-tone.ts`, `sparx/.../commerce/data.ts`
 **Filed:** 2026-09-16
 **Follows:** [292](issues) — the same sentence, fixed for the SHOPPER and left for the shop
 **Family:** [532](issues/532-paid-in-green-on-a-payment-where-every-penny-went-back.md) — the same thing one level down
@@ -99,5 +99,5 @@ must still claim it when money genuinely is.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/commerce/order-tone.ts` + `order-tone.test.ts`
+- `apps/workbench/surfaces/commerce/order-tone.ts` + `order-tone.test.ts`
 - `sparx/apps/workbench/surfaces/commerce/data.ts` + `order-payment-state.test.ts` (new)

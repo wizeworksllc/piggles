@@ -80,9 +80,9 @@ asks the same question, so it moved beside the type it reads.
 - `wizeworks/packages/commerce/src/services/return-service.ts` — `productId` /
   `variantId` on each return line
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/returns-{types,data}.ts` — the type
-- `piggles/apps/workbench/surfaces/commerce/variant-picker.tsx` — `preferProductId`,
+- `apps/workbench/surfaces/commerce/variant-picker.tsx` — `preferProductId`,
   `stock`, `StockNote`
-- `piggles/apps/workbench/surfaces/commerce/return-exchange-modal.tsx` — passes both
+- `apps/workbench/surfaces/commerce/return-exchange-modal.tsx` — passes both
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/products-data.ts` — `sellable`
   moved here, `stockNoteKind` added; `useProductStock` no longer fires on an empty id
 - Tests: `{piggles,sparx}/apps/workbench/surfaces/commerce/products-data.test.ts` (6 each)

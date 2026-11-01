@@ -33,11 +33,18 @@
 // only flags bare PROSE, which is the thing an override silently duplicates.
 
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join, dirname, resolve, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, relative } from 'node:path';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const REPO = resolve(HERE, '..', '..');
+import { PIGGLES, requirePlatform } from './lib/platform-dir.mjs';
+
+const PLATFORM = requirePlatform('check:copy-key-sentences');
+
+/** A path as the report prints it: Piggles' own from here, sparx's marked as sparx's. */
+const shown = (path) =>
+  (path.startsWith(PIGGLES)
+    ? relative(PIGGLES, path)
+    : `sparx: ${relative(PLATFORM, path)}`
+  ).replaceAll('\\', '/');
 
 /** Fail loudly rather than scanning nothing — [[feedback_structural_checks_go_blind]]. */
 function mustExist(path, what) {
@@ -49,8 +56,8 @@ function mustExist(path, what) {
 }
 
 const ROOTS = [
-  mustExist(join(REPO, 'piggles', 'apps', 'workbench'), 'the Piggles workbench'),
-  mustExist(join(REPO, 'sparx', 'apps', 'workbench'), 'the sparx workbench'),
+  mustExist(join(PIGGLES, 'apps', 'workbench'), 'the Piggles workbench'),
+  mustExist(join(PLATFORM, 'sparx', 'apps', 'workbench'), 'the sparx workbench'),
 ];
 
 const SKIP = new Set(['node_modules', '.next', 'dist', '.turbo', 'coverage']);
@@ -90,7 +97,7 @@ for (const root of ROOTS) {
         const prose = tail !== '' ? tail : next;
         const at = tail !== '' ? j + 1 : j + 2;
         if (prose !== '' && PROSE.test(prose)) {
-          failures.push({ path: relative(REPO, path).replaceAll('\\', '/'), at, prose });
+          failures.push({ path: shown(path), at, prose });
         }
         break;
       }

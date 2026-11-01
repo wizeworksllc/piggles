@@ -5,7 +5,7 @@
 vocabulary off a shop owner's screen. It read 1,337 files and passed, with nine
 banned words live on the screens it had just read
 **Found by:** P03 · act 319, while fixing issue 898
-**Surface:** `piggles/scripts/check-plain-words.mjs`, and the nine screens it
+**Surface:** `scripts/check-plain-words.mjs`, and the nine screens it
 could not see
 **Filed:** 2026-09-30
 **Fixed:** 2026-09-30
@@ -72,7 +72,7 @@ With all three closed, twelve findings on screens the check had just read:
   [API]         inventory/source-detail.tsx    "X-API-Key"
 ```
 
-"Collection" and "module" are the first two words `piggles/CLAUDE.md` RULE #3
+"Collection" and "module" are the first two words `CLAUDE.md` RULE #3
 names as terms a person must never be made to learn.
 
 Two are worth calling out on their own:
@@ -147,8 +147,8 @@ files / 1642 tests. Typecheck 0.
 
 ## Files
 
-- `piggles/scripts/check-plain-words.mjs`
-- `piggles/packages/config/src/lexicon.ts`
+- `scripts/check-plain-words.mjs`
+- `packages/config/src/lexicon.ts`
 - the seven surfaces listed above
 
 ## The thing to remember

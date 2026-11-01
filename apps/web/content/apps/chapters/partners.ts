@@ -5,7 +5,7 @@ import type { AppChapter } from '../types';
 // in, what it actually cost, the supplier record itself, and the goods you
 // never physically touch.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/inventory (the
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/inventory (the
 // purchase order, sign-off, dispatch note, bill, return, consignment, scorecard
 // and stock source panes), surfaces/dropship, and @wizeworksllc/dropship's vendor
 // catalog and pricing rule.

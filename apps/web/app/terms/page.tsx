@@ -17,7 +17,7 @@ import { APP_COUNT_WORD } from '@piggles/config';
 // and where the two could disagree, the other page wins:
 //
 //   • $99/month · 1 business · 1 location · 1 site · 3 users · 14 days free
-//     with no card — piggles/CLAUDE.md RULE #2 and sparx/apps/web/app/pricing.
+//     with no card — CLAUDE.md RULE #2 and sparx/apps/web/app/pricing.
 //   • A capacity limit never stops work in progress and never degrades what
 //     exists — RULE #2 again, and BILLING_RULES.md.
 //   • Export anything, any time; deletion after a short window — sparx/apps/web/app/trust.

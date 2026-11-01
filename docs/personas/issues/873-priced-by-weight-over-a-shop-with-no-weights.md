@@ -204,7 +204,7 @@ Tests: piggles workbench 153 files / 1464, sparx 129 / 1200, commerce 24 / 241.
 - `wizeworks/packages/commerce/src/services/shipping-service.ts` —
   `LiveRateReadiness` gained the two counts and the assumption
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/weight-readiness.ts` (new)
-- `piggles/apps/workbench/surfaces/commerce/weight-readiness.test.ts` (new)
+- `apps/workbench/surfaces/commerce/weight-readiness.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/shipping-data.ts`
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/shipping.tsx`
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/shipping-rate-editor.tsx`

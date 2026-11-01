@@ -1,6 +1,6 @@
 // The Piggles lexicon — the vocabulary adapter.
 //
-// Canonical source: piggles/docs/initial/config/terminology.yaml and
+// Canonical source: docs/initial/config/terminology.yaml and
 // docs/product/TERMINOLOGY.md. This is the typed form of it.
 //
 // THE GENERATING RULE: sparx names things by CATEGORY, Piggles names them by
@@ -9,7 +9,7 @@
 // rather than inventing a synonym for the category word.
 //
 // This exists so that vocabulary is DATA, not a brand conditional in a component
-// (piggles/CLAUDE.md RULE #0). Nothing in a surface should ever read
+// (CLAUDE.md RULE #0). Nothing in a surface should ever read
 // `brand === 'piggles' ? 'Customers' : 'CRM'`.
 
 /** Every concept the product has two names for. Keys are the platform's
@@ -149,7 +149,7 @@ export const CONTEXTUAL_TERMS = {
 /** Words that must never reach a customer outside an explicitly advanced or
  *  developer context (docs, API reference, the SEO satellites).
  *
- *  This is the enforceable half of piggles/CLAUDE.md RULE #3 — a copy review can
+ *  This is the enforceable half of CLAUDE.md RULE #3 — a copy review can
  *  grep for these. The SEO satellite sites are the deliberate exception: their
  *  whole job is ranking for the category vocabulary and translating it. */
 export const BANNED_IN_PRODUCT_COPY = [

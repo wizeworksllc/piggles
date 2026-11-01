@@ -71,7 +71,7 @@ PRODUCT on a surface Piggles does not have:
 | sparx Pay ×4             | `commerce.payments.sparx_pay` is a hidden feature |
 | the sparx marketplace ×4 | `commerce.channels.market` is a hidden feature    |
 
-piggles/CLAUDE.md is explicit that those are **excluded rather than renamed** —
+CLAUDE.md is explicit that those are **excluded rather than renamed** —
 "Piggles Pay" is a product nobody can sign up for, which is worse than the leak.
 So eleven is the honest resting state, and the ratchet is now 38 tighter than it
 was.
@@ -99,7 +99,7 @@ piggles/: 11` again.
 ## Still not seen
 
 The guard reads string literals, so **prose written as JSX text is still
-invisible to it**. A rough scan of `piggles/apps` finds around 80 more mentions
+invisible to it**. A rough scan of `apps` finds around 80 more mentions
 outside string literals; most are identifiers and comments rather than sentences,
 but nothing has separated them. That is the next piece of this, and it is the
 reason the count jumped in the first place.

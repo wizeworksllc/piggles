@@ -144,6 +144,6 @@ sentences.
 - `piggles|sparx/apps/workbench/surfaces/inventory/data.ts`
 - `piggles|sparx/apps/workbench/surfaces/inventory/provenance-data.ts`
 - `piggles|sparx/apps/workbench/surfaces/inventory/provenance.tsx`
-- `piggles/apps/workbench/surfaces/inventory/stock-list-table.tsx`
+- `apps/workbench/surfaces/inventory/stock-list-table.tsx`
 - `sparx/apps/workbench/surfaces/inventory/stock-list.tsx` (sparx keeps the same
   badge inline rather than in a table component — nearly missed)

@@ -128,9 +128,9 @@ Worth recording, because it is a lot for one small screen:
 ## Files
 
 - `wizeworks/packages/auth/src/server.ts`
-- `piggles/apps/account/components/password-reset-forms.tsx`
-- `piggles/apps/account/app/forgot-password/page.tsx`
-- `piggles/apps/account/app/reset-password/page.tsx`
+- `apps/account/components/password-reset-forms.tsx`
+- `apps/account/app/forgot-password/page.tsx`
+- `apps/account/app/reset-password/page.tsx`
 
 ## The happy path was not driven, and why
 

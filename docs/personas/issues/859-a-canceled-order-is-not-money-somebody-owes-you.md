@@ -184,7 +184,7 @@ clean.
 - `wizeworks/services/api-rest/src/routes/v1/orders.ts` (`?owing=true`)
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/orders-list-filters.ts` · `.test.ts`
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/orders-list.tsx`
-- `piggles/apps/workbench/surfaces/commerce/order-queries.ts` · `sparx/…/commerce/data.ts`
+- `apps/workbench/surfaces/commerce/order-queries.ts` · `sparx/…/commerce/data.ts`
 - `{piggles,sparx}/apps/workbench/surfaces/b2b/orders-data.ts` · `orders-list.tsx`
 
 ## The thing to remember

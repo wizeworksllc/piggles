@@ -26,7 +26,7 @@ const MARKETPLACE_SOURCE: Record<string, string> = {
   google_shopping: 'Google Shopping',
   pinterest: 'Pinterest',
   // WizeWorks' own marketplace is a sparx product and Piggles does not offer it
-  // (piggles/CLAUDE.md — exclude, never rename). No Piggles business can produce
+  // (CLAUDE.md — exclude, never rename). No Piggles business can produce
   // this value; the entry exists so the fallback cannot print the raw slug and
   // name another company's product at a Piggles customer.
   sparx_market: productCopy('finance.channel.sparxMarket', 'sparx Market'),

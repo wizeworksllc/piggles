@@ -22,7 +22,7 @@ import { CompareJsonLd } from '@/components/marketing/compare/compare-jsonld';
 // need side by side, how each bill is shaped, moving over, the verdict both
 // ways, the questions, and where the facts came from.
 //
-// Competitor facts: piggles/docs/marketing/COMPETITORS-2026-09-30.md.
+// Competitor facts: docs/marketing/COMPETITORS-2026-09-30.md.
 
 export function generateStaticParams() {
   return COMPARISONS.map((c) => ({ slug: c.slug }));

@@ -3,7 +3,7 @@
 **Status:** fixed and proven
 **Severity:** major
 **Found by:** Devi, working in Sell on a laptop-height window
-**Surface:** `piggles/apps/workbench/components/app-rail.tsx` and `sparx/apps/workbench/components/rail.tsx`
+**Surface:** `apps/workbench/components/app-rail.tsx` and `sparx/apps/workbench/components/rail.tsx`
 **Filed:** 2026-09-15
 
 ## What is wrong

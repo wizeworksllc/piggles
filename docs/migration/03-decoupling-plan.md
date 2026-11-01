@@ -177,7 +177,7 @@ sold it. Both are argued in wizeworks/CLAUDE.md; do not re-litigate.
 
 Then update, in one commit each: `pnpm-workspace.yaml`, `Dockerfile.base`, the
 34 hand-enumerated `COPY` lines in
-[piggles/apps/workbench/Dockerfile](../../apps/workbench/Dockerfile) (**replace
+[apps/workbench/Dockerfile](../../apps/workbench/Dockerfile) (**replace
 with a glob — the enumeration is why this hurts**), `release.yml` path filters and
 image matrix, `turbo.json`, `eslint.config.js` ignores, `.prettierignore`,
 `.githooks/pre-push`, and every `scripts/check-*.mjs`.
@@ -197,14 +197,14 @@ cd ../deletability
 rm -rf sparx/
 pnpm install
 pnpm --filter '@piggles/*' typecheck && pnpm --filter '@piggles/*' build
-docker build -f piggles/apps/workbench/Dockerfile -t piggles-console:test .
+docker build -f apps/workbench/Dockerfile -t piggles-console:test .
 ```
 
 Ship it as `scripts/check-deletability.mjs` and a CI job. Run it on `main`, not on
 every PR — it is a full install.
 
 Then delete this line from the old isolation check's rationale and from
-piggles/CLAUDE.md: _"What is ALLOWED, deliberately: `@sparx/_` package imports."\*
+CLAUDE.md: _"What is ALLOWED, deliberately: `@sparx/_` package imports."\*
 It is no longer true, and a stale allowance in a binding file is how the next
 coupling arrives.
 

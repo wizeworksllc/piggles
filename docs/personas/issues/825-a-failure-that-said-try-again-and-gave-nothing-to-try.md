@@ -63,7 +63,7 @@ already doing four files away.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/dropship/{suppliers-list,products-list,orders-list}.tsx`
+- `apps/workbench/surfaces/dropship/{suppliers-list,products-list,orders-list}.tsx`
 
 ## Noted
 

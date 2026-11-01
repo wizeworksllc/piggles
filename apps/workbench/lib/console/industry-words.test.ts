@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PLATFORM_ROOT, platformPath } from '../platform-source';
+import { PLATFORM_ROOT, platformPath } from '../../test/platform-source';
 import { REWRITTEN_INDUSTRIES, industryDescription } from './industry-words';
 
 // A REWRITE FOR A LINE OF WORK NOBODY OFFERS REWRITES NOTHING.
@@ -11,7 +11,7 @@ import { REWRITTEN_INDUSTRIES, industryDescription } from './industry-words';
 // goes on showing the platform's. The same trap `vocabulary.ts` warns about in
 // its own header. [[feedback_absent_behaves_like_fine]]
 
-// The starters live in the platform's api-rest (lib/platform-source.ts).
+// The starters live in the platform's api-rest (test/platform-source.ts).
 const STARTERS =
   PLATFORM_ROOT === null
     ? null

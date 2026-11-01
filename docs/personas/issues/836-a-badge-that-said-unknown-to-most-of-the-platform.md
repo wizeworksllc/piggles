@@ -185,9 +185,9 @@ the browser's own validation even where the wording is not associated.
 
 ## Files
 
-- `piggles/apps/account/lib/plan-state.ts` (new)
-- `piggles/apps/account/app/account/page.tsx`
-- `piggles/apps/account/components/{signup-form,password-reset-forms}.tsx`
+- `apps/account/lib/plan-state.ts` (new)
+- `apps/account/app/account/page.tsx`
+- `apps/account/components/{signup-form,password-reset-forms}.tsx`
 - `wizeworks/packages/usage/src/{index,report}.ts`
 
 ## Not pinned by a test, and why

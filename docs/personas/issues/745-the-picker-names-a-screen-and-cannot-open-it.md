@@ -85,7 +85,7 @@ catch a replacement that lands wrong.
 - `piggles|sparx/apps/workbench/components/search-picker.tsx` — `nothingFoundAction`
 - `piggles|sparx/apps/workbench/surfaces/invoicing/customer-picker.tsx` — `onAddNew`
 - `piggles|sparx/apps/workbench/surfaces/b2b/account-detail.tsx` — the first caller
-- `piggles/apps/workbench/surfaces/crm/customer-display.ts` — `splitTypedName`
+- `apps/workbench/surfaces/crm/customer-display.ts` — `splitTypedName`
 - `sparx/apps/workbench/surfaces/crm/customers-data.ts` — the same, where sparx keeps `customerName`
 - `piggles|sparx/apps/workbench/surfaces/crm/customer-detail.tsx` — the seeded draft
 - `piggles|sparx/apps/workbench/surfaces/crm/split-typed-name.test.ts` — new

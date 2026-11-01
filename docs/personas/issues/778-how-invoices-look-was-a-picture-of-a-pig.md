@@ -181,7 +181,7 @@ above, plus a removed block kind and a dropped `class` on save.
 - `piggles|sparx/apps/workbench/surfaces/invoicing/template-editor.tsx` (new)
 - `piggles|sparx/apps/workbench/surfaces/invoicing/template-preview.tsx` (new)
 - `piggles|sparx/apps/workbench/lib/surfaces/catalog/invoicing.ts`
-- `piggles/apps/workbench/lib/console/vocabulary.ts`
+- `apps/workbench/lib/console/vocabulary.ts`
 
 ## Gap to 10
 

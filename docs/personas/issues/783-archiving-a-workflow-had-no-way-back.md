@@ -86,4 +86,4 @@ workflow that does not exist says so. Replacing `{ archivedAt: null }` with
 - `wizeworks/packages/crm/test/integration/workflow-restore.test.ts` (new)
 - `piggles|sparx/apps/workbench/surfaces/invoicing/workflow-data.ts`
 - `piggles|sparx/apps/workbench/surfaces/invoicing/workflow-editor.tsx`
-- `piggles/apps/workbench/surfaces/invoicing/workflow-editor-toolbar.tsx`
+- `apps/workbench/surfaces/invoicing/workflow-editor-toolbar.tsx`

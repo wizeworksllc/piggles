@@ -158,8 +158,8 @@ At 360px the badge and the button wrap under the amount and date with no overflo
 ## Files
 
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/payment-undo.ts` (new, identical)
-- `piggles/apps/workbench/surfaces/commerce/payment-undo.test.ts` (new)
-- `piggles/apps/workbench/surfaces/commerce/{order-actions.ts,order-detail-actions.ts,order-detail-money.tsx,order-detail-body.tsx}`
+- `apps/workbench/surfaces/commerce/payment-undo.test.ts` (new)
+- `apps/workbench/surfaces/commerce/{order-actions.ts,order-detail-actions.ts,order-detail-money.tsx,order-detail-body.tsx}`
 - `sparx/apps/workbench/surfaces/commerce/{data.ts,order-detail.tsx}`
 
 ## The thing to remember

@@ -3,7 +3,7 @@
 **Status:** fixed and proven
 **Severity:** high
 **Found by:** Devi, checking what she needs to order
-**Surface:** `piggles/apps/workbench/surfaces/inventory/stock-list-empty.tsx`, `sparx/.../stock-list.tsx`
+**Surface:** `apps/workbench/surfaces/inventory/stock-list-empty.tsx`, `sparx/.../stock-list.tsx`
 **Filed:** 2026-09-16
 **Family:** [534](issues/534-two-tabs-told-her-opposite-things-and-both-were-false.md) — the same shape, on a different screen
 
@@ -77,5 +77,5 @@ a query.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/inventory/stock-list-empty.tsx`
+- `apps/workbench/surfaces/inventory/stock-list-empty.tsx`
 - `sparx/apps/workbench/surfaces/inventory/stock-list.tsx`

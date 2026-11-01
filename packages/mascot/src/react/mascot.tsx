@@ -52,7 +52,7 @@ import { mascotForApp, resolveIntent, type MascotIntent } from '../intents';
 // source text. A template like `w-[${n}px]` produces a class nothing generates,
 // and the mascot silently falls back to `max-w-full` and fills whatever column
 // she is in. That is not hypothetical; it is what shipped for an hour. (An inline
-// `style` would dodge it and is banned — piggles/CLAUDE.md.)
+// `style` would dodge it and is banned — CLAUDE.md.)
 //
 // So the width is quantised onto the ladder below, every rung of it written out
 // so Tailwind emits all of them. The rungs are 8px apart where the mascot

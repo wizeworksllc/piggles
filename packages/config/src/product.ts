@@ -93,7 +93,7 @@ function originOf(surface: 'account' | 'marketing'): string {
 
 /** The capacity meters. Present so the console can name one at the point of
  *  friction — NOT so it can price one. Expansion pricing belongs to the account
- *  service, and the console never knows a price (piggles/CLAUDE.md RULE #2).
+ *  service, and the console never knows a price (CLAUDE.md RULE #2).
  *
  *  `kind` matters: stocks never degrade what already exists, flows carry real
  *  marginal cost and abuse exposure, units are discrete and self-evidently

@@ -108,7 +108,7 @@ clean.
 
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/integrity-data.ts` (the row badge)
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/uncounted-words.ts` (new, the band's four sentences)
-- `piggles/apps/workbench/surfaces/inventory/uncounted-words.test.ts` (new)
+- `apps/workbench/surfaces/inventory/uncounted-words.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/stock-uncounted-band.tsx`
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/integrity-verdicts.test.ts`
 

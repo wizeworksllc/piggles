@@ -36,7 +36,7 @@ The difference was unreachable.
 
 ```text
 $ rg useOpenPreorder
-piggles/apps/workbench/surfaces/inventory/demand-data.ts:319:export function useOpenPreorder(
+apps/workbench/surfaces/inventory/demand-data.ts:319:export function useOpenPreorder(
 sparx/apps/workbench/surfaces/inventory/demand-data.ts:319:export function useOpenPreorder(
 ```
 

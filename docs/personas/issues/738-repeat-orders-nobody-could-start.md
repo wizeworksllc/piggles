@@ -190,8 +190,8 @@ question in the middle of it, not a copy fix, so it is its own issue:
 - `piggles|sparx/apps/workbench/surfaces/commerce/product-scope.tsx`
 - `piggles|sparx/apps/workbench/surfaces/commerce/product-{channels,configurator,dropship,fitment,reviews,stock,trade-pricing,translations}.tsx`
 - `piggles|sparx/apps/workbench/lib/surfaces/catalog/commerce-orders.ts`
-- `piggles/apps/workbench/lib/console/vocabulary.ts`
-- `piggles/apps/workbench/surfaces/automations/recipes-catalog.ts`
+- `apps/workbench/lib/console/vocabulary.ts`
+- `apps/workbench/surfaces/automations/recipes-catalog.ts`
 
 ## Proof
 

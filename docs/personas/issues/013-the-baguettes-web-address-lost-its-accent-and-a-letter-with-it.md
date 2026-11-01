@@ -59,7 +59,7 @@ would read out to a supplier.
 ## Where it lives
 
 The console's own copy of the rule, in
-`piggles/apps/workbench/surfaces/commerce/products-data.ts`:
+`apps/workbench/surfaces/commerce/products-data.ts`:
 
 ```ts
 export function slugifyHandle(value: string): string {
@@ -87,7 +87,7 @@ same way.
 
 ## The fix
 
-One helper, `piggles/apps/workbench/lib/slugify.ts`, matching the server's rule
+One helper, `apps/workbench/lib/slugify.ts`, matching the server's rule
 exactly — NFKD, then strip the combining diacritical block, then the alphabet:
 
 ```ts

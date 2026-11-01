@@ -104,9 +104,9 @@ The last three are Devi's own custom properties, and they read fine.
 
 - `wizeworks/packages/crm/src/services/report-compiler.ts`
 - `wizeworks/packages/crm/src/services/report-fields-have-one-name-each.test.ts` — NEW, 3 tests
-- `piggles/apps/workbench/surfaces/crm/report-field-words.ts` — NEW
-- `piggles/apps/workbench/surfaces/crm/report-field-words.test.ts` — NEW, 6 tests
-- `piggles/apps/workbench/surfaces/crm/report-builder-data.ts`
+- `apps/workbench/surfaces/crm/report-field-words.ts` — NEW
+- `apps/workbench/surfaces/crm/report-field-words.test.ts` — NEW, 6 tests
+- `apps/workbench/surfaces/crm/report-builder-data.ts`
 
 ## Noted, not fixed
 

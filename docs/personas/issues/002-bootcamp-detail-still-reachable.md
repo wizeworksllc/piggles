@@ -12,12 +12,12 @@ opens nothing, while `/inventory/suppliers` (a real Piggles screen) still opens
 ## What happened
 
 The whole of sparx's reseller programme is excluded from Piggles through
-`hiddenSurfaces` in `piggles/apps/workbench/lib/console/product.tsx` — referrals,
+`hiddenSurfaces` in `apps/workbench/lib/console/product.tsx` — referrals,
 clients, commissions, tier, resources, profile, and **`partner.bootcamps`**, the
 bootcamps list.
 
 `partner.bootcamp.detail` is not in that list. It is registered in
-`piggles/apps/workbench/lib/surfaces/catalog/partner.ts` with `listed: false`,
+`apps/workbench/lib/surfaces/catalog/partner.ts` with `listed: false`,
 which keeps it out of the launcher — and out of the launcher is not out of the
 product. An unlisted surface is still reachable by:
 
@@ -54,15 +54,15 @@ stayed deep-linkable and rendered a full "Set up sparx Pay" form. The lesson
 written down then was **"hiding a row and leaving its screen open is a door that
 is only closed from the front."** The same door is open one module over.
 
-It is also the rule in piggles/CLAUDE.md that has the sharpest wording — a sparx
+It is also the rule in CLAUDE.md that has the sharpest wording — a sparx
 PRODUCT is not a Piggles capability, and the default is exclude. A Piggles
 customer looking at a bootcamp management screen is a support ticket.
 
 ## Where it lives
 
-- `piggles/apps/workbench/lib/console/product.tsx` — `hiddenSurfaces`, missing
+- `apps/workbench/lib/console/product.tsx` — `hiddenSurfaces`, missing
   the key
-- `piggles/apps/workbench/lib/surfaces/catalog/partner.ts` — the definition, and
+- `apps/workbench/lib/surfaces/catalog/partner.ts` — the definition, and
   the `createSurface` on the hidden list that points at it
 
 Worth checking in the same pass: whether any **other** hidden surface has an
@@ -108,6 +108,6 @@ in `@piggles/config`.
 
 ## Where the fix lives
 
-- `piggles/apps/workbench/lib/surfaces/registry.ts` — `getSurface`, `listedSurfaces`
-- `piggles/apps/workbench/lib/product.ts` — `productHidesSurface`, namespace form
-- `piggles/apps/workbench/lib/console/product.tsx` — `partner.*`
+- `apps/workbench/lib/surfaces/registry.ts` — `getSurface`, `listedSurfaces`
+- `apps/workbench/lib/product.ts` — `productHidesSurface`, namespace form
+- `apps/workbench/lib/console/product.tsx` — `partner.*`

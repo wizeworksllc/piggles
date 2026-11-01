@@ -3,7 +3,7 @@
 **Status:** fixed and proven on screen
 **Severity:** medium
 **Found by:** Devi, on My Site → Publish
-**Surface:** `piggles/apps/workbench/surfaces/studio/publish-{words,pane,releases}.tsx` · `piggles|sparx/apps/workbench/surfaces/builder/blueprints-*`
+**Surface:** `apps/workbench/surfaces/studio/publish-{words,pane,releases}.tsx` · `piggles|sparx/apps/workbench/surfaces/builder/blueprints-*`
 **Filed:** 2026-09-16
 **Follows:** [579](579-told-anyone-can-read-pages-my-site-is-not-serving.md)
 **Family:** [[feedback_a_promise_in_copy_is_a_contract]] · [[feedback_a_fix_leaves_its_neighbour_behind]]

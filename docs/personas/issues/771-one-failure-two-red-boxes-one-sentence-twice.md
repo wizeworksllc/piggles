@@ -88,8 +88,8 @@ body says why and what to do.
 ## Files
 
 - `wizeworks/packages/query/src/mutation.ts`, `mutation.test.ts`
-- `piggles/apps/workbench/lib/api/write-failure.ts`, `write-failure.test.ts`, `sparx/…`
-- `piggles/apps/workbench/surfaces/inventory/pick-list-detail.tsx`, `surfaces/studio/publish-gaps.tsx`, `theme-actions.tsx`, `theme-library.tsx`, `sparx/apps/workbench/surfaces/inventory/pick-list-detail.tsx`
+- `apps/workbench/lib/api/write-failure.ts`, `write-failure.test.ts`, `sparx/…`
+- `apps/workbench/surfaces/inventory/pick-list-detail.tsx`, `surfaces/studio/publish-gaps.tsx`, `theme-actions.tsx`, `theme-library.tsx`, `sparx/apps/workbench/surfaces/inventory/pick-list-detail.tsx`
 
 ## Proof
 

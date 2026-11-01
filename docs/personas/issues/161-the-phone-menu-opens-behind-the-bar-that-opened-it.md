@@ -48,7 +48,7 @@ whole time.
 
 ## Where it lives
 
-[piggles/apps/web/components/marketing/site-header.tsx](../../../apps/web/components/marketing/site-header.tsx)
+[apps/web/components/marketing/site-header.tsx](../../../apps/web/components/marketing/site-header.tsx)
 
 silica puts its overlay layer at 40 — measured on the open panel,
 `.drawer-backdrop` and `.drawer-popup` both compute to `z-index: 40`. The header

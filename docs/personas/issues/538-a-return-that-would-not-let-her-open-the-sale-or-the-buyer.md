@@ -69,5 +69,5 @@ there.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/commerce/return-detail.tsx`, `return-detail-record.tsx`
+- `apps/workbench/surfaces/commerce/return-detail.tsx`, `return-detail-record.tsx`
 - `sparx/apps/workbench/surfaces/commerce/return-detail.tsx`

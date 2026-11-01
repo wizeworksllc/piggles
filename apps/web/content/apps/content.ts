@@ -1,7 +1,7 @@
 import type { AppMarketing } from './types';
 
 // Content fronts the `cms` module. Checked against
-// piggles/apps/workbench/surfaces/cms and lib/surfaces/catalog/cms.ts.
+// apps/workbench/surfaces/cms and lib/surfaces/catalog/cms.ts.
 //
 // The translations bullet was rewritten: the Translations screen translates
 // PRODUCT wording (name, description, search listing) and flags a language as

@@ -19,7 +19,7 @@ header carries a rule in capitals:
 > goes in `primary` and nowhere else. `controls` RELOCATES, and a Save moved into
 > a popover is the one control they came to press, hidden behind a tap they have
 > no reason to expect. **The failure is invisible at the width anyone develops at.**
-> Enforced by `piggles/scripts/check-toolbar-primary.mjs`, in the pre-push guard.
+> Enforced by `scripts/check-toolbar-primary.mjs`, in the pre-push guard.
 
 That paragraph appears, word for word, in **both** consoles' copies of the file.
 
@@ -35,7 +35,7 @@ const SURFACES = join(
 );
 ```
 
-It lives in `piggles/scripts/`. So it could only ever see `piggles/apps/workbench`.
+It lives in `scripts/`. So it could only ever see `apps/workbench`.
 `sparx/apps/workbench/components/pane-toolbar.tsx` says it is enforced by a
 script that cannot see it.
 

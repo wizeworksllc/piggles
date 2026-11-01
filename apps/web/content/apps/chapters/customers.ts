@@ -4,7 +4,7 @@ import type { AppChapter } from '../types';
 // people, winning work, support, setting up and reporting. The chapters follow
 // what a person is trying to do with the record, not the nav.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/crm (customer
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/crm (customer
 // profile and its tabs, companies, segments and hand-picked lists, duplicates
 // and the matching settings, deals, scoring, requests and response times,
 // templates, saved paragraphs, mailboxes, phone systems, record types, reports,

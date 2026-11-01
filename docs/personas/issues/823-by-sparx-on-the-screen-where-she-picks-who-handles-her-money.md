@@ -83,7 +83,7 @@ integration on the shelf today is one we published.
 `check:brand` was failing at the start of this act, on one string:
 
 ```
-piggles/apps/workbench/surfaces/finance/subscription.tsx
+apps/workbench/surfaces/finance/subscription.tsx
   Your sparx bill controls
 ```
 
@@ -137,8 +137,8 @@ file passes both.** It reads:
 - `wizeworks/packages/integration-framework/src/integration.ts`
 - `wizeworks/services/api-rest/src/routes/v1/integrations/index.ts` — `firstParty`
 - `piggles|sparx/apps/workbench/surfaces/integrations/{integrations-list.tsx,data.ts,integration-detail.tsx}`
-- `piggles/apps/workbench/surfaces/finance/subscription.tsx`, `lib/console/vocabulary.ts`
-- `piggles/scripts/check-toolbar-names.mjs` — counts the labels it cannot read
+- `apps/workbench/surfaces/finance/subscription.tsx`, `lib/console/vocabulary.ts`
+- `scripts/check-toolbar-names.mjs` — counts the labels it cannot read
 - `scripts/{platform-brand-debt,foreign-brand-debt}.txt` — one banked string gone
 
 ## Noted, not fixed

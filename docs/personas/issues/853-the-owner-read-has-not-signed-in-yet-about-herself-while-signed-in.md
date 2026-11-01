@@ -229,7 +229,7 @@ console. Tests: piggles workbench 141 files / 1322, auth 3 / 19. Guards:
 - `wizeworks/packages/auth/src/sign-in-step.ts` (new, which endpoint is only a password)
 - `wizeworks/packages/auth/src/sign-in-step.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/team/signed-in-line.ts` (new, the rule)
-- `piggles/apps/workbench/surfaces/team/signed-in-line.test.ts` (new)
+- `apps/workbench/surfaces/team/signed-in-line.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/team/member.tsx`
 - `wizeworks/apps/admin/app/(console)/sparx/users/_components/users-table.tsx`
 - `wizeworks/apps/admin/app/(console)/sparx/users/[id]/page.tsx`

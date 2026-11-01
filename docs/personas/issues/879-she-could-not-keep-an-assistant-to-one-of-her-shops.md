@@ -186,17 +186,17 @@ missing was a switch.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/team/member.tsx`
+- `apps/workbench/surfaces/team/member.tsx`
 - `sparx/apps/workbench/surfaces/team/member.tsx`
-- `piggles/apps/workbench/surfaces/team/index.tsx`
+- `apps/workbench/surfaces/team/index.tsx`
 - `sparx/apps/workbench/surfaces/team/index.tsx`
-- `piggles/apps/workbench/surfaces/team/reach.ts` (new)
+- `apps/workbench/surfaces/team/reach.ts` (new)
 - `sparx/apps/workbench/surfaces/team/reach.ts` (new)
-- `piggles/apps/workbench/surfaces/team/reach.test.ts` (new)
+- `apps/workbench/surfaces/team/reach.test.ts` (new)
 - `sparx/apps/workbench/surfaces/team/reach.test.ts` (new)
-- `piggles/apps/workbench/surfaces/team/roles.ts`
+- `apps/workbench/surfaces/team/roles.ts`
 - `sparx/apps/workbench/surfaces/team/roles.ts`
-- `piggles/apps/workbench/lib/api/team.ts`
+- `apps/workbench/lib/api/team.ts`
 - `sparx/apps/workbench/lib/api/team.ts`
 - `wizeworks/packages/auth/package.json`
 

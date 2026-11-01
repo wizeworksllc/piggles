@@ -64,9 +64,12 @@ const read = (p) => readFileSync(join(WORKBENCH, p), 'utf8');
 // narrowable by C" on a screen this console titles "What fits what" — five uses
 // of the banned word on one pane, with this guard reporting clean, because it
 // only ever read files under `apps/workbench`.
+//
+// Those shared packages are the PUBLISHED ones this console installs, so they
+// are read from the console's own node_modules: exactly the version a Piggles
+// screen renders, with no platform checkout needed.
 const PIGGLES = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const readRepo = (p) => readFileSync(join(REPO, p), 'utf8');
+const readInstalled = (p) => readFileSync(join(WORKBENCH, 'node_modules', p), 'utf8');
 
 /**
  * BANNED_IN_PRODUCT_COPY, READ FROM @piggles/config, plus the brand name itself —
@@ -338,7 +341,7 @@ const HIDDEN_FEATURE_COPY = [
 /**
  * Words a person MUST meet, because somebody else's screen says them.
  *
- * piggles/CLAUDE.md bans jargon and the audience note allows the one exception:
+ * CLAUDE.md bans jargon and the audience note allows the one exception:
  * a term that is unavoidable gets DEFINED INLINE. These are the three that are.
  * A key is called an API key on the page you copy it from; a signing secret is
  * called that in the gateway's own dashboard; and the automation that calls an
@@ -490,7 +493,7 @@ const CATALOGS = [
     lists: [],
   },
   {
-    // Outside the console — see `readRepo` above. The anchor proves the array is
+    // Outside the console — see `readInstalled` above. The anchor proves the array is
     // still there; the strings are read from the whole file, because each
     // dictionary is its own `const` above it and only the array knows their
     // names.
@@ -500,8 +503,8 @@ const CATALOGS = [
     // levels deep — and scanning those would flag "Ford" as a foreign brand and
     // get the whole check switched off. Two spaces is the dictionary's own
     // fields and nothing below them.
-    repo: true,
-    file: 'wizeworks/packages/commerce-schemas/src/fitment-dictionaries.ts',
+    installed: true,
+    file: '@wizeworksllc/commerce-schemas/src/fitment-dictionaries.ts',
     anchor: 'FITMENT_DICTIONARIES',
     indent: 2,
     fields: ['name', 'description'],
@@ -524,8 +527,8 @@ function declaration(src, file, anchor) {
 }
 
 const catalogStrings = [];
-for (const { file, anchor, fields, lists, repo, indent } of CATALOGS) {
-  const src = repo ? readRepo(file) : read(file);
+for (const { file, anchor, fields, lists, installed, indent } of CATALOGS) {
+  const src = installed ? readInstalled(file) : read(file);
   // `indent` scans the WHOLE file at one depth; without it, the declaration.
   const body = indent ? (declaration(src, file, anchor), src) : declaration(src, file, anchor);
   const depth = indent ? String.raw`^ {${String(indent)}}` : String.raw`^\s*`;

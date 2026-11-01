@@ -92,11 +92,11 @@ a helpful button was promised. [[feedback_a_promise_in_copy_is_a_contract]]
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/commerce/order-detail-address-form.tsx` — NEW
+- `apps/workbench/surfaces/commerce/order-detail-address-form.tsx` — NEW
 - `sparx/apps/workbench/surfaces/commerce/order-address-form.tsx` — NEW
-- `piggles/apps/workbench/surfaces/commerce/order-detail-parties.tsx` — the section
+- `apps/workbench/surfaces/commerce/order-detail-parties.tsx` — the section
 - `sparx/apps/workbench/surfaces/commerce/order-detail.tsx` — the section
-- `piggles/apps/workbench/surfaces/commerce/order-actions.ts` — `useSetOrderAddresses`
+- `apps/workbench/surfaces/commerce/order-actions.ts` — `useSetOrderAddresses`
 - `sparx/apps/workbench/surfaces/commerce/data.ts` — `useSetOrderAddresses`
 
 ## Proof

@@ -52,7 +52,7 @@ was labelled in a language she does not read.
 
 ## The cause
 
-`rowLabel` in `piggles/packages/studio/src/react/navigator/layer-tree.ts` ended
+`rowLabel` in `packages/studio/src/react/navigator/layer-tree.ts` ended
 with a bare fallback:
 
 ```ts

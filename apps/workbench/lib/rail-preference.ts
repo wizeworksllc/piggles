@@ -14,7 +14,7 @@
 // tell a real preference from an absent one.
 //
 // So the rail keeps its own key. The rail IS shell, and the shell is the half
-// Piggles owns outright (piggles/CLAUDE.md RULE #0) — a preference about it is
+// Piggles owns outright (CLAUDE.md RULE #0) — a preference about it is
 // Piggles' to store. The two keys never disagree because nothing else reads this
 // one, and the console simply stops consulting the shared flag for this.
 //

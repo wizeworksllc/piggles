@@ -84,6 +84,6 @@ leaving the placeholder the owner still needs to see.
 
 ## Where the fix lives
 
-- `piggles/apps/workbench/lib/studio/preview-data.ts` — `SiteIdentityPreview`
-- `piggles/apps/workbench/lib/studio/site-data.ts` — `PublicTenantChrome.contact`,
+- `apps/workbench/lib/studio/preview-data.ts` — `SiteIdentityPreview`
+- `apps/workbench/lib/studio/site-data.ts` — `PublicTenantChrome.contact`,
   `telHref`, `orNull`

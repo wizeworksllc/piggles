@@ -14,7 +14,7 @@
 // What must never go in here is a REPLACEMENT — re-registering a platform key
 // with a Piggles component. That is a fork wearing a registry entry: the two
 // implementations drift, every fix has to be made twice, and the second one is
-// always found late (piggles/CLAUDE.md RULE #0). If a shared surface is wrong
+// always found late (CLAUDE.md RULE #0). If a shared surface is wrong
 // for Piggles, the fix is a prop, a token, or a registry field — upstream, where
 // sparx gets it too.
 //

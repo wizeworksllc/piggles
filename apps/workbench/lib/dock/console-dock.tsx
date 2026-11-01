@@ -2,7 +2,7 @@
 
 // The Piggles console's dock — its own, not sparx's.
 //
-// The PANELS are shared and must never be forked (piggles/CLAUDE.md RULE #0):
+// The PANELS are shared and must never be forked (CLAUDE.md RULE #0):
 // every surface, the controller that resolves them, the descriptor format and
 // the layout persistence are platform, imported below untouched. A Piggles copy
 // of any of them would mean two consoles losing people's arrangements in two

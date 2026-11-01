@@ -136,9 +136,9 @@ dash, beside the Wholesale badge that was the only clue she had one.
 
 - `wizeworks/packages/crm/src/services/customer-service.ts`
 - `wizeworks/packages/crm/test/integration/customer-keeps-its-business.test.ts` (new)
-- `piggles/apps/workbench/surfaces/crm/customers-list.tsx`
+- `apps/workbench/surfaces/crm/customers-list.tsx`
 - `sparx/apps/workbench/surfaces/crm/customers-list.tsx`
-- `piggles/apps/workbench/surfaces/crm/customers-data.ts`
+- `apps/workbench/surfaces/crm/customers-data.ts`
 - `sparx/apps/workbench/surfaces/crm/customers-data.ts`
 
 ## Measured and correctly NOT filed

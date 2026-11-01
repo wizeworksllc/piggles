@@ -75,13 +75,13 @@ there. That is the next job, not this one.
 ## Files
 
 - `piggles|sparx/apps/workbench/surfaces/team/index.tsx` — Invite is `primary`
-- `piggles/apps/workbench/surfaces/analytics/{dashboards-list,dashboard-view}.tsx`
-- `piggles/apps/workbench/surfaces/industry/industry.tsx`
-- `piggles/apps/workbench/surfaces/ai-connections/ai-connections.tsx`
-- `piggles/apps/workbench/surfaces/notifications/notifications.tsx`
-- `piggles/apps/workbench/surfaces/team/member.tsx`
+- `apps/workbench/surfaces/analytics/{dashboards-list,dashboard-view}.tsx`
+- `apps/workbench/surfaces/industry/industry.tsx`
+- `apps/workbench/surfaces/ai-connections/ai-connections.tsx`
+- `apps/workbench/surfaces/notifications/notifications.tsx`
+- `apps/workbench/surfaces/team/member.tsx`
 - `piggles|sparx/apps/workbench/surfaces/link-unresolved.tsx`
-- `piggles/apps/workbench/lib/console/copy.ts`
+- `apps/workbench/lib/console/copy.ts`
 
 ## The JSX comment, again
 

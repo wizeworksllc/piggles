@@ -168,9 +168,9 @@ worked is unchanged by the refactor.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/staff/data.ts` (the sixth outcome and its two dates)
+- `apps/workbench/surfaces/staff/data.ts` (the sixth outcome and its two dates)
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/sold-by-message.ts` (new, the sentences)
-- `piggles/apps/workbench/surfaces/commerce/sold-by-message.test.ts` (new)
+- `apps/workbench/surfaces/commerce/sold-by-message.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/sold-by-section.tsx`
 
 ESLint found the leftover of the move in both consoles: the `CommissionOutcome`

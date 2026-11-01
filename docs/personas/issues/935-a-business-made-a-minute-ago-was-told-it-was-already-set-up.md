@@ -56,7 +56,7 @@ Then she typed "set up" in the search box.
 - Searching "set up" puts Get set up near the top.
 - A screen this console can never use is not offered (the rule for
   `finance.subscription`, which lives on getpiggles for the same reason:
-  piggles/CLAUDE.md, "The three surfaces").
+  CLAUDE.md, "The three surfaces").
 - A business that arrives with practice records can search them.
 - A dead tab says so in her words and offers the one thing to do: close it.
 

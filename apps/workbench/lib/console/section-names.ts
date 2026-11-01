@@ -67,7 +67,7 @@ export const PIGGLES_SECTIONS: Readonly<Record<string, string>> = {
 
   // No entry for 'What you pay sparx'. Its one surface is hidden — what a
   // Piggles business pays WizeWorks lives on getpiggles.com and never in the
-  // console (piggles/CLAUDE.md RULE #2), so the heading has nothing under it and
+  // console (CLAUDE.md RULE #2), so the heading has nothing under it and
   // never renders. Renaming it would be inventing a screen.
 };
 

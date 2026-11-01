@@ -232,9 +232,9 @@ should say so.
 
 ## Files
 
-- `piggles/apps/workbench/components/shortcut-keys.tsx` (new)
-- `piggles/apps/workbench/components/{launcher,launcher-rows,topbar,empty-workspace}.tsx`
-- `piggles/apps/workbench/components/launcher-search-words.ts` + its test
+- `apps/workbench/components/shortcut-keys.tsx` (new)
+- `apps/workbench/components/{launcher,launcher-rows,topbar,empty-workspace}.tsx`
+- `apps/workbench/components/launcher-search-words.ts` + its test
 - `sparx/apps/workbench/components/shortcut-keys.tsx` (new)
 - `sparx/apps/workbench/components/{launcher,launcher-rows,toolbar,empty-workspace}.tsx`
 - `sparx/apps/workbench/components/launcher-search-words.ts` + its test

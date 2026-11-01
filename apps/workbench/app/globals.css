@@ -1,7 +1,7 @@
 /* mypiggles.com — the Piggles console.
  *
  * The stylesheet for a shell that Piggles owns wrapped around surfaces it does
- * not (piggles/CLAUDE.md RULE #0). That split is the whole shape of this file:
+ * not (CLAUDE.md RULE #0). That split is the whole shape of this file:
  *
  *   • The BRAND half is Piggles' — the theme import, the registered color
  *     roles, the heading face, the canvas.
@@ -370,7 +370,7 @@ h6 {
  * back into this stylesheet.
  *
  * What IS left here is skin: color, radius, borders. That is the correct split,
- * and it is why nothing in lib/dock was forked (piggles/CLAUDE.md RULE #0).
+ * and it is why nothing in lib/dock was forked (CLAUDE.md RULE #0).
  *
  * ── WHY EVERY SELECTOR CARRIES TWO CLASSES ──────────────────────────────────
  *
@@ -444,7 +444,7 @@ h6 {
  * Button) carry theirs. A dock window is chrome, not a silica component, so it
  * takes the utility directly.
  *
- * Root's no-shadow rule is superseded for Piggles (piggles/CLAUDE.md) — lifted
+ * Root's no-shadow rule is superseded for Piggles (CLAUDE.md) — lifted
  * and soft IS the brand, and the console mockup showed shadowed windows.
  *
  * Two earlier passes at this block were both wrong: flat, with a comment

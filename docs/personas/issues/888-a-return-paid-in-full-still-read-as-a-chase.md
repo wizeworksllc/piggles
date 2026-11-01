@@ -143,13 +143,13 @@ paid in full`, and the pane's first card reads **"You asked for $18.00"** beside
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/inventory/supplier-returns-data.ts`
+- `apps/workbench/surfaces/inventory/supplier-returns-data.ts`
 - `sparx/apps/workbench/surfaces/inventory/supplier-returns-data.ts`
-- `piggles/apps/workbench/surfaces/inventory/supplier-returns-list.tsx`
+- `apps/workbench/surfaces/inventory/supplier-returns-list.tsx`
 - `sparx/apps/workbench/surfaces/inventory/supplier-returns-list.tsx`
-- `piggles/apps/workbench/surfaces/inventory/supplier-return-detail.tsx`
+- `apps/workbench/surfaces/inventory/supplier-return-detail.tsx`
 - `sparx/apps/workbench/surfaces/inventory/supplier-return-detail.tsx`
-- `piggles/apps/workbench/surfaces/inventory/return-settled.test.ts` (new)
+- `apps/workbench/surfaces/inventory/return-settled.test.ts` (new)
 - `sparx/apps/workbench/surfaces/inventory/return-settled.test.ts` (new)
 
 ## Measured

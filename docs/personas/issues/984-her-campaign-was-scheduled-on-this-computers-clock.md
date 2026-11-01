@@ -55,7 +55,7 @@ imports it from there. Two helpers were added:
 - `futureInstant(local, zone, now)`: what the box says, read on the business's
   clock, and only when that moment is still to come.
 
-Piggles (`piggles/apps/workbench/surfaces/email/`):
+Piggles (`apps/workbench/surfaces/email/`):
 
 - `broadcast-draft.ts`: `soonLocalValue(clock)` uses `wallClockFromNow`;
   `formatWhen` is gone. `ComposeBodyProps` carries `scheduledIso`, `clock` and

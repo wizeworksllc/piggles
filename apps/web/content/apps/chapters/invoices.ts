@@ -5,7 +5,7 @@ import type { AppChapter } from '../types';
 // stages, priced lines, payments, signatures, sending. The chapters follow the
 // life of one document rather than the screens.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/invoicing,
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/invoicing,
 // api-rest /v1/invoicing/*, crm-schemas builtins/invoicing.ts and the
 // automation-actions invoicing seeds. DELIBERATELY ABSENT, because none of them
 // exists in this app today: credit notes, customer statements and write-offs

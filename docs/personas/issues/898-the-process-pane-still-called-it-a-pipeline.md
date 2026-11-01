@@ -130,11 +130,11 @@ vocabulary entry turns `check:nav-vocabulary` red.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/crm/pipeline-detail.tsx`
-- `piggles/apps/workbench/surfaces/crm/deal-detail.tsx`
-- `piggles/apps/workbench/surfaces/crm/deals-list.tsx`
-- `piggles/apps/workbench/lib/console/vocabulary.ts`
-- `piggles/packages/config/src/lexicon.ts`
+- `apps/workbench/surfaces/crm/pipeline-detail.tsx`
+- `apps/workbench/surfaces/crm/deal-detail.tsx`
+- `apps/workbench/surfaces/crm/deals-list.tsx`
+- `apps/workbench/lib/console/vocabulary.ts`
+- `packages/config/src/lexicon.ts`
 
 ## Also checked and correctly not filed
 

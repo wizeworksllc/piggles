@@ -29,7 +29,7 @@ The screen uses the word its own name uses.
 ## Why it matters
 
 "Collections" is not an incidental leak. It is one of the seven words
-[piggles/CLAUDE.md](../../../CLAUDE.md) RULE #3 names explicitly:
+[CLAUDE.md](../../../CLAUDE.md) RULE #3 names explicitly:
 
 > Never make a user understand CMS, CRM, headless, MDI, RBAC, **collections**,
 > price books, or GraphQL outside an explicitly advanced or developer context.
@@ -76,7 +76,7 @@ thing and no shop owner reads them.
 
 ### Three design faults fixed in passing
 
-Touching the files brings [piggles/CLAUDE.md](../../../CLAUDE.md) RULE #0.5 and
+Touching the files brings [CLAUDE.md](../../../CLAUDE.md) RULE #0.5 and
 root RULE #4 with them:
 
 1. **`color="neutral"` in four places.** The Hand-picked badge rendered grey

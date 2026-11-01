@@ -137,7 +137,7 @@ Files:
 - `wizeworks/packages/commerce/src/presets/fitment-chip-words.test.ts` (new)
 - `wizeworks/packages/modules/src/presets.ts` — the type's doc comment carried
   the arrow as its worked example, which is how the shape spread
-- `piggles/apps/workbench/surfaces/commerce/fitment-dictionary-picker.tsx`
+- `apps/workbench/surfaces/commerce/fitment-dictionary-picker.tsx`
 - `sparx/apps/workbench/surfaces/commerce/fitment-dictionary-picker.tsx`
 
 ## Proved red

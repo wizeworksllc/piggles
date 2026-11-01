@@ -15,7 +15,20 @@
     "typecheck": "turbo run typecheck --concurrency=1",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
-    "clean": "turbo run clean && rm -rf node_modules"
+    "clean": "turbo run clean && rm -rf node_modules",
+    "check": "node scripts/run-checks.mjs",
+    "check:platform": "node scripts/platform-checks.mjs",
+    "check:app-count": "node scripts/check-app-count.mjs",
+    "check:piggles-apps": "node scripts/check-apps.mjs",
+    "check:copy-key-sentences": "node scripts/check-copy-key-sentences.mjs",
+    "check:em-dashes": "node scripts/check-em-dashes.mjs",
+    "check:piggles-nav": "node scripts/check-nav-vocabulary.mjs",
+    "check:piggles-plain-words": "node scripts/check-plain-words.mjs",
+    "check:screen-name-collisions": "node scripts/check-screen-name-collisions.mjs",
+    "check:screen-names": "node scripts/check-screen-names.mjs",
+    "check:piggles-theme": "node scripts/check-theme-opacity.mjs",
+    "check:toolbar-names": "node scripts/check-toolbar-names.mjs",
+    "provision:piggles-stripe": "node scripts/provision-stripe.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

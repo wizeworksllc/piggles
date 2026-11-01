@@ -125,8 +125,8 @@ stands until you say otherwise."_
 - `wizeworks/services/api-rest/src/lib/invoice-mail.ts` — the workflow, the noun, the deadline
 - `wizeworks/packages/email/src/templates/invoice-sent.tsx` — `priceOffer`, `validUntil`
 - `wizeworks/packages/email/src/templates/invoice-sent.test.tsx` — three new tests
-- `piggles/apps/workbench/surfaces/invoicing/lifecycle.tsx`, `sparx/…` — the send copy
-- `piggles/apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — passes the noun
+- `apps/workbench/surfaces/invoicing/lifecycle.tsx`, `sparx/…` — the send copy
+- `apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — passes the noun
 
 ## Proof
 

@@ -233,14 +233,14 @@ rotting. [[feedback_structural_checks_go_blind]]
 - `wizeworks/services/api-rest/src/lib/activity-language.ts` — 18 overrides → 148
 - `wizeworks/services/api-rest/src/lib/activity-reads-plainly.test.ts` — NEW, 7 tests
 - `wizeworks/services/api-rest/src/routes/internal/operator-feedback.ts`
-- `piggles/apps/workbench/lib/console/activity-words.ts` — NEW
-- `piggles/apps/workbench/lib/console/activity-words.test.ts` — NEW, 5 tests
-- `piggles/apps/workbench/lib/api/activity.ts` — the one boundary
-- `piggles/apps/workbench/lib/console/copy.ts`
-- `piggles/apps/workbench/surfaces/pulse/{activity-feed,needs-you,job-card}.tsx`
-- `piggles/apps/workbench/surfaces/commerce/{product-tabs,product-add-fields,product-pricing,products-data}.tsx`
-- `piggles/apps/workbench/surfaces/commerce/product-options-words.ts`
-- `piggles/apps/workbench/surfaces/commerce/product-variants/use-variants-tab.ts`
+- `apps/workbench/lib/console/activity-words.ts` — NEW
+- `apps/workbench/lib/console/activity-words.test.ts` — NEW, 5 tests
+- `apps/workbench/lib/api/activity.ts` — the one boundary
+- `apps/workbench/lib/console/copy.ts`
+- `apps/workbench/surfaces/pulse/{activity-feed,needs-you,job-card}.tsx`
+- `apps/workbench/surfaces/commerce/{product-tabs,product-add-fields,product-pricing,products-data}.tsx`
+- `apps/workbench/surfaces/commerce/product-options-words.ts`
+- `apps/workbench/surfaces/commerce/product-variants/use-variants-tab.ts`
 - `wizeworks/packages/db/prisma/migrations/20270519000000_a_notice_that_names_the_wrong_brand_or_no_product_at_all/`
 
 ## Noted, not fixed

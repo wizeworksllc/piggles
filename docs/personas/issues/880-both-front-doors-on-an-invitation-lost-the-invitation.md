@@ -116,7 +116,7 @@ are left as they are; they now work.
 
 ## Proved
 
-**8 tests** in `piggles/packages/auth-handoff/src/return-path.test.ts`, each
+**8 tests** in `packages/auth-handoff/src/return-path.test.ts`, each
 rule proved red by breaking it:
 
 ```
@@ -160,21 +160,21 @@ real files**, and then green. [[feedback_american_spelling]]
 
 ## Files
 
-- `piggles/packages/auth-handoff/src/origins.ts`
-- `piggles/packages/auth-handoff/src/index.ts`
-- `piggles/packages/auth-handoff/src/return-path.test.ts` (new)
-- `piggles/apps/account/app/sign-in/page.tsx`
-- `piggles/apps/account/app/signup/page.tsx`
-- `piggles/apps/account/app/signup/actions.ts`
-- `piggles/apps/account/components/signup-form.tsx`
-- `piggles/apps/account/app/accept-invite/page.tsx`
+- `packages/auth-handoff/src/origins.ts`
+- `packages/auth-handoff/src/index.ts`
+- `packages/auth-handoff/src/return-path.test.ts` (new)
+- `apps/account/app/sign-in/page.tsx`
+- `apps/account/app/signup/page.tsx`
+- `apps/account/app/signup/actions.ts`
+- `apps/account/components/signup-form.tsx`
+- `apps/account/app/accept-invite/page.tsx`
 - `scripts/british-words.mjs`
-- `piggles/apps/account/components/assurances.tsx`
-- `piggles/apps/web/components/marketing/home/questions.tsx`
-- `piggles/apps/web/app/trust/page.tsx`
-- `piggles/apps/web/app/terms/page.tsx`
-- `piggles/apps/web/app/privacy/page.tsx`
-- `piggles/apps/web/app/data-processing/page.tsx`
+- `apps/account/components/assurances.tsx`
+- `apps/web/components/marketing/home/questions.tsx`
+- `apps/web/app/trust/page.tsx`
+- `apps/web/app/terms/page.tsx`
+- `apps/web/app/privacy/page.tsx`
+- `apps/web/app/data-processing/page.tsx`
 
 ## The thing to remember
 

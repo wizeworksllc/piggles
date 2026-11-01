@@ -16,7 +16,7 @@ import { HeroPanel, HeroPanelBar } from '@/components/marketing/hero/panel';
 // this page cannot name a service the app pages do not, and adding one to an
 // app page adds it here. The "not yet" list is the other half of the same
 // honesty: the names people ask about that do NOT connect, checked in the
-// deploy config on 2026-09-30 (piggles/docs/marketing/HANDOFF-2026-09-30.md §3).
+// deploy config on 2026-09-30 (docs/marketing/HANDOFF-2026-09-30.md §3).
 
 export const metadata: Metadata = {
   title: 'What Piggles connects to',

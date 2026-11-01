@@ -1,6 +1,6 @@
 import type { ComparePage } from './types';
 
-// Facts about HubSpot: piggles/docs/marketing/COMPETITORS-2026-09-30.md §HubSpot.
+// Facts about HubSpot: docs/marketing/COMPETITORS-2026-09-30.md §HubSpot.
 
 export const HUBSPOT: ComparePage = {
   slug: 'hubspot',

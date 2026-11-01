@@ -104,7 +104,7 @@ Where the six disagreed, the word that says what HAPPENED won:
 A marketplace order still names the marketplace — "Marketplace" alone tells a
 seller nothing they can act on — and `sparx_market` keeps the written Piggles
 string (_"Another marketplace"_) rather than a hardcoded word, so the boundary in
-piggles/CLAUDE.md holds through the consolidation: no Piggles surface may print
+CLAUDE.md holds through the consolidation: no Piggles surface may print
 another company's product name, and the fallback would have printed the slug.
 
 ## Confirmed

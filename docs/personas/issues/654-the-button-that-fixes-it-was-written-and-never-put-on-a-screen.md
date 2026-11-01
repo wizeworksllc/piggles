@@ -202,7 +202,7 @@ states, no cleverness. [[feedback_codemod_diff_your_own_sweep]]
 - `wizeworks/services/api-rest/src/routes/v1/inventory/barcodes.ts`
 - `piggles|sparx/apps/workbench/surfaces/inventory/{product-labels,barcodes-list,scan-data}.tsx|ts`
 - `piggles|sparx/apps/workbench/surfaces/crm/segment-detail.tsx`
-- `piggles/apps/workbench/lib/console/copy.ts`
-- `piggles/apps/workbench/surfaces/onboarding/welcome/welcome-banner.tsx` (deleted)
+- `apps/workbench/lib/console/copy.ts`
+- `apps/workbench/surfaces/onboarding/welcome/welcome-banner.tsx` (deleted)
 - `scripts/check-orphan-surfaces.mjs` (new), `package.json`, `.githooks/pre-push`
 - `docs/150-inventory-api-reference.md` (regenerated)

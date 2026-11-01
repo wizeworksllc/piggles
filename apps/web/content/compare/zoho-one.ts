@@ -1,7 +1,7 @@
 import { APP_COUNT_WORD } from '@piggles/config';
 import type { ComparePage } from './types';
 
-// Facts about Zoho One: piggles/docs/marketing/COMPETITORS-2026-09-30.md §Zoho One.
+// Facts about Zoho One: docs/marketing/COMPETITORS-2026-09-30.md §Zoho One.
 
 export const ZOHO_ONE: ComparePage = {
   slug: 'zoho-one',

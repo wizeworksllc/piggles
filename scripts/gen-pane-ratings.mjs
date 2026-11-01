@@ -1,4 +1,4 @@
-// Regenerate the pane tables in piggles/docs/personas/rating.md.
+// Regenerate the pane tables in docs/personas/rating.md.
 //
 // The ratings exercise asks for a score on EVERY pane, so the list has to be the
 // shipped one — a hand-kept table is one surface behind within a week, and an
@@ -22,28 +22,29 @@
 // refuses when the block already carries scores, and --force is the deliberate
 // reset. See the guard further down.
 //
-//   node piggles/scripts/gen-pane-ratings.mjs
-//   node piggles/scripts/gen-pane-ratings.mjs --force   # reset every score
+//   node scripts/gen-pane-ratings.mjs
+//   node scripts/gen-pane-ratings.mjs --force   # reset every score
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = 'g:/code/@wizeworks/sparx.works';
-const CATALOG = join(ROOT, 'piggles/apps/workbench/lib/surfaces/catalog');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CATALOG = join(ROOT, 'apps/workbench/lib/surfaces/catalog');
 // Piggles registers one surface of its OWN outside that folder -- `piggles.home`,
 // its answer to "what needs me today", which replaces the platform's Start here
 // and is the first screen most people see. Scanning only `catalog/` left the
 // most-opened pane in the console absent from the ratings table, and an absent
 // row reads as a covered pane rather than a missing one, which is the thing
 // this script exists to prevent.
-const EXTRA_CATALOGS = [join(ROOT, 'piggles/apps/workbench/lib/surfaces/piggles-catalog.ts')];
-const RATING = join(ROOT, 'piggles/docs/personas/rating.md');
-const APPS_SRC = readFileSync(join(ROOT, 'piggles/packages/config/src/apps.ts'), 'utf8');
-const HIDDEN_SRC = readFileSync(join(ROOT, 'piggles/apps/workbench/lib/console/hidden.ts'), 'utf8');
+const EXTRA_CATALOGS = [join(ROOT, 'apps/workbench/lib/surfaces/piggles-catalog.ts')];
+const RATING = join(ROOT, 'docs/personas/rating.md');
+const APPS_SRC = readFileSync(join(ROOT, 'packages/config/src/apps.ts'), 'utf8');
+const HIDDEN_SRC = readFileSync(join(ROOT, 'apps/workbench/lib/console/hidden.ts'), 'utf8');
 // What Piggles CALLS each screen. A raw catalog title is sparx's word for it,
 // and the whole exercise judges what a person reads.
 const VOCAB_SRC = readFileSync(
-  join(ROOT, 'piggles/apps/workbench/lib/console/vocabulary.ts'),
+  join(ROOT, 'apps/workbench/lib/console/vocabulary.ts'),
   'utf8'
 );
 const vocab = new Map(

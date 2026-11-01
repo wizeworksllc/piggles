@@ -158,9 +158,9 @@ list uses, and AM-2198 reads **in 9 days** where it read "next week".
 
 ## Files
 
-- `piggles/apps/workbench/lib/console/days.ts`
+- `apps/workbench/lib/console/days.ts`
 - `sparx/apps/workbench/lib/console/days.ts`
-- `piggles/apps/workbench/surfaces/inventory/day-countdown.test.ts` (new)
+- `apps/workbench/surfaces/inventory/day-countdown.test.ts` (new)
 - `sparx/apps/workbench/surfaces/inventory/day-countdown.test.ts` (new)
 - both consoles' `purchase-orders-data.ts`, `supplier-bills-data.ts`,
   `supplier-bills-list.tsx`, `supplier-bill-detail.tsx`, `asn-detail.tsx`,

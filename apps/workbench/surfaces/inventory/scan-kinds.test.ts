@@ -19,9 +19,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { PLATFORM_ROOT, platformPath } from '../../lib/platform-source';
+import { PLATFORM_ROOT, platformPath } from '../../test/platform-source';
 
-// The server's list lives in the platform (lib/platform-source.ts).
+// The server's list lives in the platform (test/platform-source.ts).
 const SERVER =
   PLATFORM_ROOT === null
     ? null

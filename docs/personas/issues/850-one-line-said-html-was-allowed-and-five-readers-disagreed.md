@@ -181,7 +181,7 @@ leaves the 18 that hold the rule itself. [[feedback_a_test_that_cannot_go_red]]
 - `wizeworks/services/api-rest/src/routes/v1/dropship/suppliers.ts`
 - `wizeworks/apps/site/` — five files repointed at the shared rule
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/product-seo.tsx`
-- `piggles/apps/workbench/surfaces/commerce/product-overview-draft.ts`
+- `apps/workbench/surfaces/commerce/product-overview-draft.ts`
 - `sparx/apps/workbench/surfaces/commerce/product-overview.tsx`
 
 ## The thing to remember

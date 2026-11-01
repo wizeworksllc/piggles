@@ -206,7 +206,7 @@ come from `SPARX_ZONE_DOMAIN`, and an env var is fixed per deployment while both
 brands are served by the SAME processes, so every Piggles signup would have been
 handed a `sparx.zone` address. `wizeworks/packages/auth` typechecks clean.
 
-**The handoff** lives in `piggles/packages/auth-handoff` and holds BOTH halves,
+**The handoff** lives in `packages/auth-handoff` and holds BOTH halves,
 so the console side is a five-line call when it is built. It mints a one-time,
 60-second, audience-bound token into Better Auth's existing `verification` table
 (already reused this way by the MCP OAuth provider, so no new model and no
@@ -459,7 +459,7 @@ rather than two (the console did not exist when that list was written).
 
 | Piece           | Where                                                               |
 | --------------- | ------------------------------------------------------------------- |
-| Dockerfiles     | `piggles/apps/{web,account,workbench}/Dockerfile`                   |
+| Dockerfiles     | `apps/{web,account,workbench}/Dockerfile`                           |
 | Release matrix  | `release.yml` — `piggles-web`, `piggles-account`, `piggles-console` |
 | Manifests       | `k8s/apps/piggles-{web,account,console}.yaml` + both kustomizations |
 | Routing         | wize-infrastructure's `k8s/ingress/Caddyfile` — four host blocks    |
@@ -477,7 +477,7 @@ imports — which is the exact failure it exists to prevent, one directory over.
 
 Fixed by extracting `WORKSPACE_GROUPS` (one list, used by all three loops) and
 teaching the COPY matcher both prefixes. **The two prefixes are kept apart on
-purpose:** `sparx/packages/brand` and `piggles/packages/brand` are different packages,
+purpose:** `sparx/packages/brand` and `packages/brand` are different packages,
 and a Piggles image needs BOTH — matching on the slug alone would let either
 satisfy the other and pass an image that cannot build.
 
@@ -671,7 +671,7 @@ What it fixed, each a real bug:
   brands' zones, the second named after a product it has never heard of.
 - **`cnameTargetFor`** replaces the constant, so a Piggles customer connecting
   their own domain is told to point it at `customers.piggles.site` (which is what
-  `piggles/packages/config` already advertises) rather than at another company's
+  `packages/config` already advertises) rather than at another company's
   hostname.
 
 **No brand conditional anywhere.** `tenantZone(tenantId)` reads the zone off the
@@ -706,7 +706,7 @@ Both build locally and neither can ship. Nothing about them is wired into the
 deploy path:
 
 1. **No Dockerfiles.** Every shipped app has one (`apps/{web,site,market,admin,workbench}/Dockerfile`);
-   `piggles/apps/web` and `piggles/apps/account` have none, despite both being
+   `apps/web` and `apps/account` have none, despite both being
    configured `output: 'standalone'`.
 2. **Not in the release matrix.** `.github/workflows/release.yml` (~line 265)
    hardcodes 14 image targets by name and Dockerfile path. Neither is listed, so
@@ -850,7 +850,7 @@ meant a re-cut would land in the catalog and silently miss this screen.
 
 ### THE LOCKOUT — read this before debugging any Piggles auth problem
 
-`piggles/apps/account/.env` did not exist, so `BETTER_AUTH_URL` fell back to
+`apps/account/.env` did not exist, so `BETTER_AUTH_URL` fell back to
 `http://localhost:3001` while the app runs on **3021**. Better Auth derives its
 trusted origin from that value and answered `Invalid origin` to every
 BROWSER sign-in.
@@ -886,12 +886,12 @@ silent no-op and both recovery paths do nothing while claiming success
 `sparx/apps/workbench` has **zero modifications**. The console has its own dock:
 
 ```
-piggles/apps/workbench/lib/dock/console-dock.tsx    the dockview component
+apps/workbench/lib/dock/console-dock.tsx    the dockview component
                             /pane-tab.tsx           the title bar
                             /group-actions.tsx      its buttons
                             /default-layout.ts      the six opening windows
-piggles/apps/workbench/lib/dock-theme.ts            theme + gap
-piggles/apps/workbench/lib/window-mode.ts           windows ⇄ tabs
+apps/workbench/lib/dock-theme.ts            theme + gap
+apps/workbench/lib/window-mode.ts           windows ⇄ tabs
 ```
 
 The split: **presentation is Piggles', plumbing is platform.** It still imports
@@ -914,8 +914,8 @@ do?" search, quick-add, help and named avatar.
    `/_next/static/chunks/*globals_css*.single.css` and grep it before believing
    any CSS change landed.
 2. **There are two directories called `workbench`.** Clearing
-   `sparx/apps/workbench/.next` or `piggles/apps/account/.next` does nothing for the
-   console. The console's cache is `piggles/apps/workbench/.next`, and a plain
+   `sparx/apps/workbench/.next` or `apps/account/.next` does nothing for the
+   console. The console's cache is `apps/workbench/.next`, and a plain
    restart reuses it.
 3. **`<DockviewReact theme={…}>` typechecks and does nothing.** The props
    interface extends `DockviewOptions`, so TypeScript accepts it; the React
@@ -1040,7 +1040,7 @@ survived a name swap looking perfect:
   partner repeating that would be misselling
 
 This is the whole argument against find-and-replace on prose, and it is now a
-rule in [piggles/CLAUDE.md](CLAUDE.md): **"A sparx PRODUCT is not a Piggles
+rule in [CLAUDE.md](CLAUDE.md): **"A sparx PRODUCT is not a Piggles
 capability."** Exclude, never rename, never ask. Excluded so far: `sparx.market`
 (whole surface), the marketplace card on a product's Channels tab, and the
 `sparx_pay` gateway.
@@ -1081,7 +1081,7 @@ is written above.
 
 ### What was true before
 
-`piggles/apps/workbench` MOUNTED `sparx/apps/workbench` through a `@workbench/*`
+`apps/workbench` MOUNTED `sparx/apps/workbench` through a `@workbench/*`
 tsconfig alias — 84 imports reaching into sparx's application for the surfaces,
 the dock plumbing, the controller, the registry and three API routes. The old
 RULE #0 called for it in as many words: _"mount them, never fork them."_
@@ -1100,7 +1100,7 @@ PIGGLES build, in a file under `sparx/apps/workbench`.)
 ### What was done
 
 1. Copied `sparx/apps/workbench/{components,lib,surfaces}` + `app/surface-support.css`
-   into `piggles/apps/workbench`, from the WORKING TREE — so every Piggles-facing
+   into `apps/workbench`, from the WORKING TREE — so every Piggles-facing
    change made that day came along.
 2. Rewrote all 84 `@workbench/*` imports and 5 escaping relative paths to `@/`,
    the console's alias for itself. Directory shape was preserved exactly, which
@@ -1152,7 +1152,7 @@ nobody re-derives the old arrangement from first principles.
 
 All of it survived the copy and now lives in Piggles' own tree:
 
-- **The console could not load anything.** `piggles/apps/workbench` had no
+- **The console could not load anything.** `apps/workbench` had no
   `.env`, so `/api/token` answered 500 and every pane failed at once while the
   chrome rendered perfectly. Same shape as THE LOCKOUT.
 - **Home rebuilt** — sentences, not a KPI grid. Pale-pink hero, greeting by
@@ -1421,20 +1421,20 @@ The console had ONE editor that owned every document at once: the site's pages, 
 chrome, its look, its saved pieces and its emails, all held in one in-memory `Site`
 and written back through one whole-site save. It has been replaced by **eight panes,
 one document each** — page, header & footer, look, saved piece, email, plus history,
-preview and publish — over a new engine, `piggles/packages/studio`.
+preview and publish — over a new engine, `packages/studio`.
 
 **Why per-document, in one sentence:** two panes can now be open on two documents at
 once and neither is a copy of the other, so a look edits beside the page it repaints,
 and a footer typo ships without shipping every half-built page with it.
 
-| Thing                           | Where                                      | State                                                                                                      |
-| ------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| The engine                      | `piggles/packages/studio`                  | Documents, ops with self-computed inverses, per-doc undo, the theme→layout→page resolution chain. 94 tests |
-| Page / layout / piece builders  | `piggles/apps/workbench/surfaces/studio/*` | Canvas, layers, insert, inspector; save + publish per document                                             |
-| Look builder                    | same                                       | Every silica token, live contrast warnings, own + ready-made + marketplace shelves                         |
-| Email builder                   | same                                       | Its own node vocabulary, own session, merge tags resolved against sample data                              |
-| History · Preview · Publish     | same                                       | Per-document history + restore; the real page in a pane; whole-site publish + rollback                     |
-| Piggles' copy of the old editor | `surfaces/builder/{studio,email}`          | **Deleted** — nine files, 4,810 lines                                                                      |
+| Thing                           | Where                              | State                                                                                                      |
+| ------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| The engine                      | `packages/studio`                  | Documents, ops with self-computed inverses, per-doc undo, the theme→layout→page resolution chain. 94 tests |
+| Page / layout / piece builders  | `apps/workbench/surfaces/studio/*` | Canvas, layers, insert, inspector; save + publish per document                                             |
+| Look builder                    | same                               | Every silica token, live contrast warnings, own + ready-made + marketplace shelves                         |
+| Email builder                   | same                               | Its own node vocabulary, own session, merge tags resolved against sample data                              |
+| History · Preview · Publish     | same                               | Per-document history + restore; the real page in a pane; whole-site publish + rollback                     |
+| Piggles' copy of the old editor | `surfaces/builder/{studio,email}`  | **Deleted** — nine files, 4,810 lines                                                                      |
 
 **sparx's editor is untouched and is not going anywhere.** The fork on 2026-08-14
 gave Piggles its own copy of that tree; what was deleted is that copy.
@@ -1516,10 +1516,10 @@ it needs the pipeline, or a local `migrate dev`. A look's history is empty until
 
 ## Known defect
 
-**`piggles/apps/workbench/.next` predates the fork.** The dev server hot-patched
+**`apps/workbench/.next` predates the fork.** The dev server hot-patched
 through 668 moved files, three replaced route handlers and a `tsconfig` paths
 change. It survived, but `/api/token` wedged once (see above) and a clean
-`rm -rf piggles/apps/workbench/.next` before the next session would remove the
+`rm -rf apps/workbench/.next` before the next session would remove the
 whole class of problem.
 
 ## The reverted sparx work
@@ -1534,7 +1534,7 @@ a wrong one to make silently.
 
 ## How to resume
 
-Read this file, then `piggles/CLAUDE.md` (RULE #0 is rewritten — the two
+Read this file, then `CLAUDE.md` (RULE #0 is rewritten — the two
 products share nothing), `piggles/DESIGN.md` and `docs/FOLLOW_UPS.md`.
 
 **The habit this build keeps re-teaching: a green typecheck, lint and build says

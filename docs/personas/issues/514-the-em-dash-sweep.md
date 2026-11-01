@@ -16,19 +16,19 @@ the sentence. It had been followed for new copy and never applied backwards.
 Measured before starting, counting only text a PERSON READS (string literals,
 template literal chunks and JSX text, never comments):
 
-| tree                     |     before |
-| ------------------------ | ---------: |
-| `wizeworks/packages`     |      2,756 |
-| `piggles/apps/workbench` |      2,097 |
-| `sparx/apps/workbench`   |      2,032 |
-| `sparx/apps/web`         |      1,572 |
-| `piggles/apps/web`       |        556 |
-| `wizeworks/services`     |       ~250 |
-| `wizeworks/apps/admin`   |         93 |
-| `wizeworks/apps/site`    |         51 |
-| `piggles/apps/account`   |         36 |
-| `sparx/apps/market`      |         26 |
-| **total**                | **~9,500** |
+| tree                   |     before |
+| ---------------------- | ---------: |
+| `wizeworks/packages`   |      2,756 |
+| `apps/workbench`       |      2,097 |
+| `sparx/apps/workbench` |      2,032 |
+| `sparx/apps/web`       |      1,572 |
+| `apps/web`             |        556 |
+| `wizeworks/services`   |       ~250 |
+| `wizeworks/apps/admin` |         93 |
+| `wizeworks/apps/site`  |         51 |
+| `apps/account`         |         36 |
+| `sparx/apps/market`    |         26 |
+| **total**              | **~9,500** |
 
 About 7,800 sentences were rewritten. What is left is listed at the bottom, and
 every one of it is there on purpose.

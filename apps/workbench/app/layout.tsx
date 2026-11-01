@@ -18,7 +18,7 @@ import './globals.css';
 // ── WHAT THIS APP IS, AND IS NOT ────────────────────────────────────────────
 //
 // It is a SHELL. Every screen inside it is a shared workbench surface, mounted
-// its own, forked from the platform on 2026-08-14 (piggles/CLAUDE.md RULE #0). What Piggles
+// its own, forked from the platform on 2026-08-14 (CLAUDE.md RULE #0). What Piggles
 // owns is everything around them: the chrome, the navigation, the vocabulary,
 // the theme, and the first run.
 //
@@ -30,7 +30,7 @@ import './globals.css';
 //
 // It is also NOT where anybody pays us. Platform billing lives on getpiggles;
 // the console carries the quick path at the point of friction and never knows a
-// price (piggles/CLAUDE.md RULE #2).
+// price (CLAUDE.md RULE #2).
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 // Variable, not a weight list: Fredoka's wght axis stops at 700.

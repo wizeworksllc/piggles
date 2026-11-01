@@ -29,7 +29,7 @@ export const PIGGLES_HIDDEN_SURFACES: ReadonlySet<string> = new Set([
   // What a business pays WizeWorks. `finance.subscription` is registered as
   // "Your sparx bill" under a section called "What you pay sparx", and there is
   // no Piggles screen to rename it INTO: platform billing deliberately lives on
-  // getpiggles.com and never in the operating console (piggles/CLAUDE.md, "The
+  // getpiggles.com and never in the operating console (CLAUDE.md, "The
   // three surfaces"). The rail's plan card already says which phase the account
   // is in and links out to the one place allowed to talk about money.
   'finance.subscription',
@@ -41,7 +41,7 @@ export const PIGGLES_HIDDEN_SURFACES: ReadonlySet<string> = new Set([
   'platform.settings.modules',
 
   // sparx's RESELLER PROGRAMME — referrals, commissions, tier, bootcamps, and a
-  // listing in the sparx partner directory. Named in piggles/CLAUDE.md as a
+  // listing in the sparx partner directory. Named in CLAUDE.md as a
   // sparx product, and the default for those is exclude.
   //
   // Note what this does NOT remove. Piggles HAS a Partners app; it is about the
@@ -60,7 +60,7 @@ export const PIGGLES_HIDDEN_SURFACES: ReadonlySet<string> = new Set([
   'platform.settings.partner',
 
   // sparx's SETUP FLOWS: the story canvas and the step-by-step switchboard.
-  // Setting a business up is getpiggles' job (piggles/CLAUDE.md, "The three
+  // Setting a business up is getpiggles' job (CLAUDE.md, "The three
   // surfaces"), and every Piggles business has been through it before this
   // console exists for them: it names the business, picks the trade and lays
   // down a design. So `SetupGate` found every one of them "already set up",
@@ -74,7 +74,7 @@ export const PIGGLES_HIDDEN_SURFACES: ReadonlySet<string> = new Set([
 /**
  * Blocks inside a shared surface that belong to a sparx PRODUCT.
  *
- * Same rule as above, one level down (piggles/CLAUDE.md, "A sparx PRODUCT is not
+ * Same rule as above, one level down (CLAUDE.md, "A sparx PRODUCT is not
  * a Piggles capability"): exclude, never rename, never ask.
  *
  *   commerce.channels.market      the "offer it on the sparx marketplace" card

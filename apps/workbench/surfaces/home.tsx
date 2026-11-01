@@ -17,7 +17,7 @@
 // actually arrive with is not "how do I arrange this" but "what needs me". An
 // empty canvas cannot answer that.
 //
-// So this is an ADDITION, not a fork (piggles/CLAUDE.md RULE #0): a surface only
+// So this is an ADDITION, not a fork (CLAUDE.md RULE #0): a surface only
 // the Piggles console registers, sitting beside the platform's own. Nothing in
 // sparx knows it exists, and its own Start here is untouched.
 //

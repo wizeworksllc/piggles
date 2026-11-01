@@ -3,7 +3,7 @@
 //
 // A PRODUCT ADAPTER, not a feature gate: every app here is included in the
 // standard subscription, and `defaultEnabled` only decides what the rail shows on
-// day one (piggles/CLAUDE.md RULE #2). Derived lookups live in `app-index.ts`.
+// day one (CLAUDE.md RULE #2). Derived lookups live in `app-index.ts`.
 
 import type { PigglesGroup } from '@piggles/brand';
 

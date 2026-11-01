@@ -84,8 +84,8 @@ It is also a promise made in writing on two screens and kept on neither.
 - `wizeworks/packages/commerce/src/services/shipping-service.ts` — `rateShipment`
 - `wizeworks/packages/commerce/src/services/product-service.ts` — the product read + update
 - `wizeworks/packages/commerce-schemas/src/products.ts` — `UpdateProductInput`
-- `piggles/apps/workbench/surfaces/commerce/product-attributes.tsx` — and its sparx twin
-- `piggles/apps/workbench/surfaces/commerce/shipping.tsx`, `shipping-profile-detail.tsx`
+- `apps/workbench/surfaces/commerce/product-attributes.tsx` — and its sparx twin
+- `apps/workbench/surfaces/commerce/shipping.tsx`, `shipping-profile-detail.tsx`
 
 ## The fix
 

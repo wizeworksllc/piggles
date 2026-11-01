@@ -81,7 +81,7 @@ It is a tidy-up, not a fix for anything a shop owner would have noticed. Recorde
 as such rather than dressed up as the cause.
 
 `product-media.tsx` was also 791 lines against
-[piggles/CLAUDE.md](../../../CLAUDE.md) RULE #0.5's 250-line ceiling, and touching
+[CLAUDE.md](../../../CLAUDE.md) RULE #0.5's 250-line ceiling, and touching
 it obliged the split:
 
 | File                        | Lines | What it is                                |

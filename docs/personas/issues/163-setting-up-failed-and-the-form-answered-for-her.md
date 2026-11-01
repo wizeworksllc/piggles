@@ -66,7 +66,7 @@ one is the worst of the possible failure states.
 
 ## Where it lives
 
-[piggles/apps/account/components/onboarding.tsx](../../../apps/account/components/onboarding.tsx)
+[apps/account/components/onboarding.tsx](../../../apps/account/components/onboarding.tsx)
 
 React resets a form's DOM after every `<form action>` completes, failures
 included. It then re-applies only the props that **changed** since the previous

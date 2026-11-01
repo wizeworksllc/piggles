@@ -99,13 +99,13 @@ exists to avoid.
 
 ## Where it lives
 
-- [piggles/apps/workbench/surfaces/commerce/products-data.ts:1533](../../../apps/workbench/surfaces/commerce/products-data.ts#L1533)
+- [apps/workbench/surfaces/commerce/products-data.ts:1533](../../../apps/workbench/surfaces/commerce/products-data.ts#L1533)
   — `suggestSku` calls `slugifyUpper(title, 20)`. The 20 is the whole bug: the
   column is `varchar(127)` and the schema's `Sku` allows 127, so the suggestion
   was being cut to a sixth of the available length for no stated reason. Anything
   past character 20 of the name — which is where a shop's distinguishing word
   usually is — is discarded before the code is formed.
-- [piggles/apps/workbench/surfaces/commerce/product-add.tsx:121](../../../apps/workbench/surfaces/commerce/product-add.tsx#L121)
+- [apps/workbench/surfaces/commerce/product-add.tsx:121](../../../apps/workbench/surfaces/commerce/product-add.tsx#L121)
   — the `onError` branch builds a toast from nothing but the count. The real
   reason is on the error (`VariantAfterCreateError.reason`) and is rendered into
   an `Alert` on this pane, but the same handler navigates away to the detail pane

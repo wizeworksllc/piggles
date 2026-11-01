@@ -73,7 +73,7 @@ Three things at once, and each one alone would have been enough:
 
 ## Files
 
-- `piggles/apps/account/app/sign-out/route.ts`
+- `apps/account/app/sign-out/route.ts`
 
 ## The thing to remember
 

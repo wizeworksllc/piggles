@@ -54,7 +54,7 @@ kept and comes back if you restore it."_ That is a good plain phrase and it is
 a deliberate choice.
 
 It is also only one of three. Counted 2026-09-25 across rendered strings in
-`piggles/apps/workbench/surfaces` and `components`, comments and identifiers
+`apps/workbench/surfaces` and `components`, comments and identifiers
 excluded:
 
 | word     | rendered uses |
@@ -83,6 +83,6 @@ first sight, and because the console already explains itself in those words.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/crm/meeting-links-body.tsx`
-- `piggles/apps/workbench/surfaces/crm/meeting-links-toolbar.tsx`
-- `piggles/apps/workbench/surfaces/crm/pipelines-list.tsx`
+- `apps/workbench/surfaces/crm/meeting-links-body.tsx`
+- `apps/workbench/surfaces/crm/meeting-links-toolbar.tsx`
+- `apps/workbench/surfaces/crm/pipelines-list.tsx`

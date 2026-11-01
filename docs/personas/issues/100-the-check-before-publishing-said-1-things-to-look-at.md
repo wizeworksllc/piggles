@@ -30,7 +30,7 @@ her business's website is the wrong place to sound careless.
 
 ## Where it lives
 
-[piggles/apps/workbench/surfaces/studio/publish-checks.tsx](../../../apps/workbench/surfaces/studio/publish-checks.tsx)
+[apps/workbench/surfaces/studio/publish-checks.tsx](../../../apps/workbench/surfaces/studio/publish-checks.tsx)
 — two template literals, each pluralised by never doing it:
 
 ```ts

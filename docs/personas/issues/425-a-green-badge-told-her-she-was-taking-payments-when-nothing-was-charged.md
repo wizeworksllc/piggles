@@ -66,9 +66,9 @@ measured (a charge) rendering as though it were.
 
 ## Where it lives
 
-- `piggles/apps/workbench/surfaces/commerce/providers-data.ts` — `gatewayState`
-- `piggles/apps/workbench/surfaces/commerce/payment-providers.tsx` — the header badge
-- `piggles/apps/workbench/surfaces/commerce/payment-provider-detail.tsx` — the active-provider alert
+- `apps/workbench/surfaces/commerce/providers-data.ts` — `gatewayState`
+- `apps/workbench/surfaces/commerce/payment-providers.tsx` — the header badge
+- `apps/workbench/surfaces/commerce/payment-provider-detail.tsx` — the active-provider alert
 - and all three again in `sparx/apps/workbench/...`
 
 The fact needed to tell the two apart was already on the descriptor and already

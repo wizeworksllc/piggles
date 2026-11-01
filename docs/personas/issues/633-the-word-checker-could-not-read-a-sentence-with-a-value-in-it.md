@@ -3,7 +3,7 @@
 **Status:** fixed
 **Severity:** medium
 **Found by:** P03 · Juniper Row · act 214 (while fixing [632](632-my-footer-social-column-was-a-grey-box-saying-live-region.md))
-**Surface:** `piggles/scripts/check-plain-words.mjs`, and Pulse
+**Surface:** `scripts/check-plain-words.mjs`, and Pulse
 **Filed:** 2026-09-17
 **Fixed:** 2026-09-17
 

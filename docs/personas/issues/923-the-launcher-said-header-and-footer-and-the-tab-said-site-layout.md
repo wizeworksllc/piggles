@@ -28,11 +28,11 @@ is the same rule). And an example that fits any business, or none.
 
 ## Where it lives
 
-1. `piggles/apps/workbench/surfaces/studio/layout-pane.tsx` set the tab to the
+1. `apps/workbench/surfaces/studio/layout-pane.tsx` set the tab to the
    layout row's stored name. Nobody types that name: 43 businesses have "Site
    layout" from the starter, others "Tempo layout" or "Forge layout" from a
    design, and no screen renames it.
-2. `piggles/packages/studio/src/react/inspector/settings-tab.tsx`, the shared
+2. `packages/studio/src/react/inspector/settings-tab.tsx`, the shared
    editor for every business type.
 
 ## The fix

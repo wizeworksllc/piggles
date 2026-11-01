@@ -162,11 +162,11 @@ Description saves, and the box is still empty when the pane reopens.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/dropship/dropship-data.ts`
+- `apps/workbench/surfaces/dropship/dropship-data.ts`
 - `sparx/apps/workbench/surfaces/dropship/dropship-data.ts`
-- `piggles/apps/workbench/surfaces/dropship/supplier-detail.tsx`
+- `apps/workbench/surfaces/dropship/supplier-detail.tsx`
 - `sparx/apps/workbench/surfaces/dropship/supplier-detail.tsx`
-- `piggles/apps/workbench/surfaces/dropship/credential-blanks.test.ts` (new)
+- `apps/workbench/surfaces/dropship/credential-blanks.test.ts` (new)
 - `sparx/apps/workbench/surfaces/dropship/credential-blanks.test.ts` (new)
 
 ## Measured

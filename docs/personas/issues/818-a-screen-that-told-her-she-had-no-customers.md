@@ -145,9 +145,9 @@ does not say what failed.
 - `piggles|sparx/apps/workbench/surfaces/crm/customer-orders.tsx`
 - `piggles|sparx/apps/workbench/surfaces/commerce/orders-list-filters.test.ts` — the fourth-copy guard
 - `piggles|sparx/apps/workbench/surfaces/crm/phone-system-connect.tsx`
-- `piggles/apps/workbench/surfaces/crm/{phone-systems-list,mailboxes-list,task-detail,templates-list,customer-documents-tab,customer-related}.tsx`
-- `piggles/apps/workbench/surfaces/{funnels/campaign-setup,scheduling/booking-editing}.tsx`
-- `piggles/apps/workbench/lib/console/copy.ts`
+- `apps/workbench/surfaces/crm/{phone-systems-list,mailboxes-list,task-detail,templates-list,customer-documents-tab,customer-related}.tsx`
+- `apps/workbench/surfaces/{funnels/campaign-setup,scheduling/booking-editing}.tsx`
+- `apps/workbench/lib/console/copy.ts`
 
 ## Noted, not fixed
 

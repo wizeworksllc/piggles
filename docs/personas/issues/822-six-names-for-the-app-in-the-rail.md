@@ -115,7 +115,7 @@ one-line table:
 ```
 ✖ app names: 1 surface keeps its own names for the apps
 
-  piggles/apps/workbench/surfaces/sample-data/data.ts
+  apps/workbench/surfaces/sample-data/data.ts
      names cms, commerce, crm itself.
 ```
 
@@ -159,9 +159,9 @@ glyph.
 
 - `piggles|sparx/apps/workbench/lib/surfaces/nav.ts` — `moduleLabel` takes a slug
 - `piggles|sparx/apps/workbench/surfaces/{automations/automations-catalog,industry/data,integrations/data,sample-data/data,builder/blueprints-*}.ts`
-- `piggles/apps/workbench/surfaces/sites/site-manage-scope.tsx`, `sparx/.../sites/site-detail.tsx`
+- `apps/workbench/surfaces/sites/site-manage-scope.tsx`, `sparx/.../sites/site-detail.tsx`
 - `piggles|sparx/apps/workbench/surfaces/industry/industry.tsx` — one chip per app, a toolbar status
-- `piggles/apps/workbench/lib/console/industry-words.ts` — NEW
-- `piggles/apps/workbench/lib/console/industry-words.test.ts` — NEW, 5 tests
+- `apps/workbench/lib/console/industry-words.ts` — NEW
+- `apps/workbench/lib/console/industry-words.test.ts` — NEW, 5 tests
 - `wizeworks/services/api-rest/src/lib/industry-starters.ts`
 - `scripts/check-app-names.mjs` — NEW, wired into `package.json` + `.githooks/pre-push`

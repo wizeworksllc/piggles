@@ -1,6 +1,6 @@
 // The product adapter — the ONE seam through which a brand reaches shared code.
 //
-// This app owns its surfaces outright (piggles/CLAUDE.md RULE #0), so nothing
+// This app owns its surfaces outright (CLAUDE.md RULE #0), so nothing
 // here is forced on it by another product. It survives the fork because the
 // problem it solves is still real: ~220 screens and several hundred sentences
 // would otherwise each need editing by hand to say "Piggles", and a wording
@@ -98,7 +98,7 @@ interface ProductAdapter {
    * is worse than the leak it replaces.
    *
    * A brand states its own absences, so nothing here is a brand check in shared
-   * code — the platform reads a list it was handed (piggles/CLAUDE.md RULE #0).
+   * code — the platform reads a list it was handed (CLAUDE.md RULE #0).
    *
    * Read through `surfaceIsVisible`, which the rail AND the launcher both go
    * through, so a hidden surface is hidden in both. Hiding is about what is
@@ -155,7 +155,7 @@ interface ProductAdapter {
    * Fitment · Configurator · Product types · Collections · Price lists ·
    * Checkout sessions. Every one of those is a category name written for an
    * operator, and two of them — "collections" and price books — are named in
-   * piggles/CLAUDE.md RULE #3 as terms a person must never be made to learn.
+   * CLAUDE.md RULE #3 as terms a person must never be made to learn.
    *
    * Two were worse than jargon. `finance.subscription` was titled "Your sparx
    * bill" and `platform.settings.modules` sat under a section called "What sparx

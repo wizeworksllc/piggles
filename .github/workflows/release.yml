@@ -1,0 +1,323 @@
+name: Release
+
+# Every push to main ships: verify (ci.yml) → build the three images → prove the
+# cluster can pull them → roll out to the `piggles` namespace. Data first is
+# not a stage here: Piggles owns no database (its rows are the platform's, and
+# api-rest's release applies their schema), so a release is images and
+# manifests only.
+#
+# ── WHERE THIS RUNS ────────────────────────────────────────────────────────
+#
+# A co-tenant on `aks-sparx-prod-cus`, like wize.works and kanNINJA. The cloud
+# under it (the cluster, the `kv-piggles-prod-cus` vault, this pipeline's
+# identity `gha-piggles-prod`) and the Caddy routes for meetpiggles.com,
+# getpiggles.com and mypiggles.com are wize-infrastructure's. Repository
+# variables AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and
+# AZURE_KEY_VAULT_NAME come from that repository's `piggles_github_setup` output.
+#
+# Images go to GHCR as ghcr.io/wizeworksllc/piggles-{web,account,console}. The
+# cluster pulls WITHOUT credentials, like every other tenant, so each package
+# must be public; `verify-pullable` says so by name before a rollout can hang
+# on ImagePullBackOff.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time, and never cancelled halfway: a rollout stopped between
+# the Secret and the Deployments leaves pods reading a half-updated set.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: rg-sparx-prod-cus
+  CLUSTER: aks-sparx-prod-cus
+  NAMESPACE: piggles
+
+jobs:
+  verify:
+    name: Verify
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+      packages: read
+    secrets:
+      FONTAWESOME_NPM_TOKEN: ${{ secrets.FONTAWESOME_NPM_TOKEN }}
+
+  build:
+    name: Build ${{ matrix.image }}
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: piggles-web, dockerfile: apps/web/Dockerfile, actions_key: next-actions-key-piggles-web }
+          - {
+              image: piggles-account,
+              dockerfile: apps/account/Dockerfile,
+              actions_key: next-actions-key-piggles-account,
+            }
+          # Directory `apps/workbench`, image `piggles-console`: the console is a
+          # workbench-shaped app, and "workbench" is not a word this product uses.
+          - {
+              image: piggles-console,
+              dockerfile: apps/workbench/Dockerfile,
+              actions_key: next-actions-key-piggles-console,
+            }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Skipped until the repository variables exist, so the images still build
+      # and push (and their GHCR packages exist to be made public) before the
+      # Azure side is wired. The deploy job refuses to run without them.
+      - uses: azure/login@v2
+        if: vars.AZURE_CLIENT_ID != ''
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      # The key Next derives server-action ids from (SI-2). The same vault value
+      # reaches the running pod as NEXT_SERVER_ACTIONS_ENCRYPTION_KEY, so a page
+      # left open across a deploy still posts to an action the new build knows.
+      # Optional: without it Next picks its own key, and the pod gets none either.
+      - name: Server-action key from Key Vault
+        env:
+          VAULT: ${{ vars.AZURE_KEY_VAULT_NAME }}
+          NAME: ${{ matrix.actions_key }}
+        run: |
+          set -euo pipefail
+          if [ -n "$VAULT" ] && key=$(az keyvault secret show --vault-name "$VAULT" --name "$NAME" --query value -o tsv 2>/dev/null) && [ -n "$key" ]; then
+            echo "::add-mask::$key"
+            printf '%s' "$key" > "$RUNNER_TEMP/next_actions_key"
+          else
+            echo "::notice::No $NAME in Key Vault ${VAULT:-(AZURE_KEY_VAULT_NAME unset)}: Next picks its own server-action key."
+            : > "$RUNNER_TEMP/next_actions_key"
+          fi
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          # The repository root: every Dockerfile copies from it.
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          provenance: false
+          # The PostHog PROJECT key ships inside the browser bundle and can only
+          # send events in, so it is a build-arg, not a secret. NEXT_PUBLIC_* is
+          # inlined at compile time, which is why it cannot arrive at deploy.
+          build-args: |
+            NEXT_PUBLIC_POSTHOG_KEY=${{ vars.POSTHOG_PROJECT_KEY }}
+            APP_VERSION=${{ github.sha }}
+            WIZELENS_RELEASE=${{ github.sha }}
+          # BuildKit secrets, never build-args: an arg stays readable in the
+          # image's layer history. GITHUB_TOKEN reads the @wizeworksllc/*
+          # packages for the install and expires with this job.
+          secrets: |
+            github_packages_token=${{ secrets.GITHUB_TOKEN }}
+            fontawesome_npm_token=${{ secrets.FONTAWESOME_NPM_TOKEN }}
+          secret-files: |
+            next_actions_key=${{ runner.temp }}/next_actions_key
+          tags: |
+            ghcr.io/wizeworksllc/${{ matrix.image }}:${{ github.sha }}
+            ghcr.io/wizeworksllc/${{ matrix.image }}:latest
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=min,scope=${{ matrix.image }},ignore-error=true
+
+  # ------------------------------------------------------------------
+  # Prove the kubelet will be able to pull, BEFORE asking it to.
+  #
+  # Nothing in k8s/ carries an imagePullSecret: the cluster pulls anonymously.
+  # A package pushed from a PRIVATE repository starts private, and a private
+  # package fails as ImagePullBackOff, found as a rollout that never becomes
+  # ready. GHCR answers an unauthorised anonymous manifest fetch with 404, not
+  # 401, so a 404 is told apart below rather than guessed at.
+  # ------------------------------------------------------------------
+  verify-pullable:
+    name: Verify the images pull anonymously
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Anonymous pull check
+        env:
+          TAG: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          # All four media types: this build is single-platform with provenance
+          # off, so its manifest is a plain image manifest, not an index, and a
+          # registry serves a manifest only when its type is in Accept.
+          ACCEPT='application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.list.v2+json,application/vnd.oci.image.manifest.v1+json,application/vnd.docker.distribution.manifest.v2+json'
+          bad=0
+          for PKG in piggles-web piggles-account piggles-console; do
+            TOKEN=$(curl -fsS "https://ghcr.io/token?scope=repository:wizeworksllc/${PKG}:pull&service=ghcr.io" | jq -r .token)
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${TOKEN}" -H "Accept: ${ACCEPT}" \
+              "https://ghcr.io/v2/wizeworksllc/${PKG}/manifests/${TAG}")
+            if [ "$CODE" = "200" ]; then
+              echo "OK: ghcr.io/wizeworksllc/${PKG}:${TAG} pulls anonymously."
+              continue
+            fi
+            bad=1
+            if curl -s -H "Authorization: Bearer ${TOKEN}" "https://ghcr.io/v2/wizeworksllc/${PKG}/tags/list" | grep -q '"tags"'; then
+              echo "::error::${PKG} is public but ${TAG} did not come back (HTTP ${CODE}): a missing tag or a media type outside Accept."
+            else
+              echo "::error::${PKG} is PRIVATE, so the cluster cannot pull it. Make it public once: github.com/orgs/wizeworksllc/packages/container/${PKG}/settings -> Change visibility -> Public. Then re-run this workflow."
+            fi
+          done
+          exit "$bad"
+
+  deploy:
+    name: Roll out to AKS
+    needs: verify-pullable
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Repository variables are set
+        env:
+          CLIENT: ${{ vars.AZURE_CLIENT_ID }}
+          TENANT: ${{ vars.AZURE_TENANT_ID }}
+          SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          VAULT: ${{ vars.AZURE_KEY_VAULT_NAME }}
+        run: |
+          missing=""
+          [ -n "$CLIENT" ] || missing="$missing AZURE_CLIENT_ID"
+          [ -n "$TENANT" ] || missing="$missing AZURE_TENANT_ID"
+          [ -n "$SUBSCRIPTION" ] || missing="$missing AZURE_SUBSCRIPTION_ID"
+          [ -n "$VAULT" ] || missing="$missing AZURE_KEY_VAULT_NAME"
+          if [ -n "$missing" ]; then
+            echo "::error::Repository variable(s) not set:$missing. Run the commands in wize-infrastructure's \`piggles_github_setup\` output (terraform/bootstrap-azure), then re-run this workflow."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Cluster credentials and the namespace
+        run: |
+          set -euo pipefail
+          az aks get-credentials --resource-group "$RESOURCE_GROUP" --name "$CLUSTER" --overwrite-existing
+          # Before the Secret below, which needs somewhere to live. The same
+          # object is in k8s/kustomization.yaml, so the apply later owns it.
+          kubectl apply -f k8s/namespace.yaml
+
+      # Key Vault -> the `piggles-app-secrets` Secret, before the apply, so a new
+      # pod starts with its keys in place. Every one is optional: an app runs
+      # without its WizeLens key, and without a server-action key Next picks
+      # its own. Values go into `data` as base64 built with jq from files, never
+      # through $(…), which would strip a trailing newline from key material.
+      - name: Secrets from Key Vault
+        env:
+          VAULT: ${{ vars.AZURE_KEY_VAULT_NAME }}
+          SECRETS: |
+            NEXT_ACTIONS_KEY_PIGGLES_WEB=next-actions-key-piggles-web
+            NEXT_ACTIONS_KEY_PIGGLES_ACCOUNT=next-actions-key-piggles-account
+            NEXT_ACTIONS_KEY_PIGGLES_CONSOLE=next-actions-key-piggles-console
+            WIZELENS_KEY_PIGGLES_WEB=wizelens-key-piggles-web
+            WIZELENS_KEY_PIGGLES_ACCOUNT=wizelens-key-piggles-account
+            WIZELENS_KEY_PIGGLES_CONSOLE=wizelens-key-piggles-console
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/secrets"; mkdir -p "$work"
+          echo '{}' > "$work/data.json"
+          while IFS= read -r line; do
+            [ -z "$line" ] && continue
+            env_name="${line%%=*}"; name="${line#*=}"
+            if [ -z "$VAULT" ] || ! az keyvault secret show --vault-name "$VAULT" --name "$name" -o json > "$work/one.json" 2>/dev/null; then
+              echo "::notice::$name is not in Key Vault ${VAULT:-(AZURE_KEY_VAULT_NAME unset)}: $env_name stays unset."
+              continue
+            fi
+            jq -j '.value' "$work/one.json" | base64 -w0 > "$work/one.b64"
+            jq --arg k "$env_name" --rawfile v "$work/one.b64" '. + {($k): $v}' "$work/data.json" > "$work/next.json"
+            mv "$work/next.json" "$work/data.json"
+          done <<< "$SECRETS"
+          jq --arg ns "$NAMESPACE" \
+            '{apiVersion: "v1", kind: "Secret", type: "Opaque",
+              metadata: {name: "piggles-app-secrets", namespace: $ns}, data: .}' \
+            "$work/data.json" | kubectl apply -f -
+          echo "piggles-app-secrets: $(jq 'length' "$work/data.json") key(s)."
+          rm -rf "$work"
+
+      # Pinned to the commit's tag, never `:latest`: a rollout to a mutable tag
+      # cannot be reproduced or rolled back by revision.
+      #
+      # --prune, scoped to the label k8s/kustomization.yaml stamps: an app taken
+      # out of the kustomization is deleted here on the next release. The Secret
+      # above carries no such label, so it is never pruned.
+      - name: Pin images and apply
+        run: |
+          set -euo pipefail
+          cd k8s
+          for app in piggles-web piggles-account piggles-console; do
+            kustomize edit set image "ghcr.io/wizeworksllc/${app}=ghcr.io/wizeworksllc/${app}:${GITHUB_SHA}"
+          done
+          cd ..
+          kubectl apply -k k8s/ --prune -l app.kubernetes.io/part-of=piggles
+
+      # A pod reads its Secret only when it starts, and an unchanged image
+      # leaves the pods alone, so a changed key would go unread. A hash of the
+      # Secret on each pod template changes exactly when the Secret does.
+      - name: Restart pods when the Secret changes
+        run: |
+          set -euo pipefail
+          # The single quotes are a Go template for kubectl, not shell.
+          # shellcheck disable=SC2016
+          hash=$(kubectl get secret piggles-app-secrets -n "$NAMESPACE" \
+            -o go-template='{{range $k, $v := .data}}{{$k}}={{$v}};{{end}}' | sha256sum | cut -c1-16)
+          patch="{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"piggles/secrets-hash\":\"$hash\"}}}}}"
+          for d in $(kubectl get deploy -n "$NAMESPACE" -l app.kubernetes.io/part-of=piggles -o name); do
+            kubectl patch "$d" -n "$NAMESPACE" --type merge -p "$patch"
+          done
+
+      - name: Wait for every rollout
+        run: |
+          set -euo pipefail
+          for d in $(kubectl get deploy -n "$NAMESPACE" -l app.kubernetes.io/part-of=piggles -o name); do
+            if ! kubectl rollout status -n "$NAMESPACE" "$d" --timeout=300s; then
+              echo "::error::$d did not become ready. Recent state:"
+              kubectl get pods -n "$NAMESPACE" -o wide
+              kubectl describe -n "$NAMESPACE" "$d" | tail -40
+              kubectl logs -n "$NAMESPACE" "$d" --tail=100 --all-containers || true
+              exit 1
+            fi
+          done
+
+      # From inside the cluster, through each Service, at the path its own
+      # readiness probe uses. The public hostnames depend on Caddy routes in
+      # wize-infrastructure, so a green rollout here does not prove those.
+      - name: Smoke test each Service
+        run: |
+          set -euo pipefail
+          for d in $(kubectl get deploy -n "$NAMESPACE" -l app.kubernetes.io/part-of=piggles -o jsonpath='{.items[*].metadata.name}'); do
+            path=$(kubectl get deploy "$d" -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].readinessProbe.httpGet.path}')
+            echo "→ http://$d.$NAMESPACE.svc.cluster.local:3000$path"
+            kubectl run "smoke-$d-$RANDOM" --namespace "$NAMESPACE" --image=curlimages/curl:8.10.1 \
+              --restart=Never --rm -i --quiet --command -- \
+              curl -fsS --max-time 10 "http://$d.$NAMESPACE.svc.cluster.local:3000$path"
+            echo
+          done

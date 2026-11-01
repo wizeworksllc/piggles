@@ -66,7 +66,7 @@ Two reasons, and the second is why this is a blocker rather than an annoyance.
 
 ## Where it lives
 
-`piggles/packages/config/src/product.ts` — `accountUrl()` built
+`packages/config/src/product.ts` — `accountUrl()` built
 `https://${PRODUCT.hosts.account}/${path}` unconditionally.
 
 The account app's outbound links did the same inline, in six files

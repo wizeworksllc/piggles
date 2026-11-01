@@ -38,7 +38,7 @@ reading it.** Thirty were live:
 | Wholesale pricing          | "Only certain **collections**"                                       |
 
 `module`, `CRM` and `collection` are all on the banned list. `collection` is
-named in piggles/CLAUDE.md RULE #3 outright, as a term a person must never be
+named in CLAUDE.md RULE #3 outright, as a term a person must never be
 made to learn.
 
 Devi has SEVEN sites. She has met the Builder-module sentence.

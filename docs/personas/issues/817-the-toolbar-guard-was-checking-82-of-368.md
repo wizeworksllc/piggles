@@ -35,7 +35,7 @@ titled "Build a report" and was never renamed, so nothing ever looked at it.
 **2. It scanned one console.** Exactly the way `check-toolbar-primary` did
 until 2026-09-19, which `pane-toolbar.tsx` complains about in its own header:
 _"It scans BOTH consoles. It did not until 2026-09-19 — it computed its scan
-root from its own location inside piggles/scripts."_ The same file, the same
+root from its own location inside scripts."_ The same file, the same
 mistake, a second time.
 
 Measured the moment both holes closed:
@@ -117,7 +117,7 @@ is no single right answer to guess at.
 
 ## Files
 
-- `piggles/scripts/check-toolbar-names.mjs` — both consoles, catalog-title fallback
-- 79 files under `piggles/apps/workbench/surfaces/`
+- `scripts/check-toolbar-names.mjs` — both consoles, catalog-title fallback
+- 79 files under `apps/workbench/surfaces/`
 - 140 files under `sparx/apps/workbench/surfaces/`
 - `piggles|sparx/apps/workbench/surfaces/crm/dashboards.tsx`

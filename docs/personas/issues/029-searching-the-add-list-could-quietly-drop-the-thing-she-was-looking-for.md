@@ -48,7 +48,7 @@ Every time, before the fix.
 
 ## Where it lives
 
-[piggles/packages/studio/src/react/palette/palette.tsx](../../../packages/studio/src/react/palette/palette.tsx)
+[packages/studio/src/react/palette/palette.tsx](../../../packages/studio/src/react/palette/palette.tsx)
 
 Rows were keyed on the item's own key:
 

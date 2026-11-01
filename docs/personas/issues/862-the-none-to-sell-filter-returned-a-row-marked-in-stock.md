@@ -147,7 +147,7 @@ piggles workbench inventory 21 files / 201. ESLint and prettier clean.
 
 - `wizeworks/packages/inventory/src/services/public-api.ts` (send the fourth number)
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/data.ts` (`levelState` asks for it)
-- `piggles/apps/workbench/surfaces/inventory/level-state.test.ts` (new)
+- `apps/workbench/surfaces/inventory/level-state.test.ts` (new)
 
 ## The thing to remember
 

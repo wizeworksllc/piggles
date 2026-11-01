@@ -1,7 +1,7 @@
 import type { AppMarketing } from './types';
 
 // Campaigns fronts the `funnels` module. Every line below was checked against
-// piggles/apps/workbench/surfaces/funnels, the /v1/funnels routes and
+// apps/workbench/surfaces/funnels, the /v1/funnels routes and
 // @wizeworksllc/funnels (library.ts, install.ts, advance.ts, abandon.ts).
 //
 // RECORDING IS AUTOMATIC. The automation worker sees every event and moves

@@ -105,5 +105,5 @@ The inbound figure is its own fact, on the row and now in the dialog.
 - `wizeworks/packages/inventory/src/services/reorder.ts`
 - `wizeworks/packages/inventory/test/integration/reorder.test.ts`
 - `piggles|sparx/apps/workbench/surfaces/inventory/{reorder-supplier-words.ts,reorder-data.ts}` + test
-- `piggles/apps/workbench/surfaces/inventory/reorder-selection.ts`
+- `apps/workbench/surfaces/inventory/reorder-selection.ts`
 - `sparx/apps/workbench/surfaces/inventory/reorder-list.tsx`

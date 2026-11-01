@@ -3,7 +3,7 @@
 **Status:** fixed and proven
 **Severity:** low
 **Found by:** Devi, on Stock → Counting, in her ordinary three-pane layout
-**Surface:** `piggles/apps/workbench/surfaces/inventory/counts-list-unpriced.tsx`
+**Surface:** `apps/workbench/surfaces/inventory/counts-list-unpriced.tsx`
 **Filed:** 2026-09-16
 **Family:** [[feedback_copy_edit_breaks_identity_lookups]] · [[feedback_responsive_top2_rule]]
 

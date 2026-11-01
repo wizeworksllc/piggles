@@ -104,9 +104,9 @@ order_. And its failure toast reads the document's noun.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/invoicing/stage-presentation.ts`, `sparx/…` — `typeBadge`
-- `piggles/apps/workbench/surfaces/invoicing/lifecycle.tsx`, `sparx/…` — badge, gate, door, label
-- `piggles/apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — passes `noun` + `priceOffer`
+- `apps/workbench/surfaces/invoicing/stage-presentation.ts`, `sparx/…` — `typeBadge`
+- `apps/workbench/surfaces/invoicing/lifecycle.tsx`, `sparx/…` — badge, gate, door, label
+- `apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — passes `noun` + `priceOffer`
 
 ## Proof
 

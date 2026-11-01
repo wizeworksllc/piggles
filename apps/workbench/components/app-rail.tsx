@@ -4,7 +4,7 @@
 // person looks at every single day.
 //
 // Fifteen APPS, not twenty modules: Piggles sells one plan with everything in it
-// (piggles/CLAUDE.md RULE #2), so the unit is the thing you are doing. Everything
+// (CLAUDE.md RULE #2), so the unit is the thing you are doing. Everything
 // here is derived from the app registry crossed with the surface registry
 // (lib/console/nav.ts), so an app cannot exist without being reachable.
 //

@@ -5,7 +5,7 @@ import type { AppChapter } from '../types';
 // chapters follow how somebody adopts it: turn on a ready-made one, build their
 // own, make it smarter, trust it, then change it safely.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/automations
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/automations
 // (automations-catalog.ts is the list of triggers and steps actually OFFERED),
 // wizeworks/packages/automation (the engine re-reads the record at every step)
 // and api-rest /v1/automations/*. DELIBERATELY ABSENT: every step the catalog

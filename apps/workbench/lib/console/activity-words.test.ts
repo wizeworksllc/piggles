@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PLATFORM_ROOT, platformPath } from '../platform-source';
+import { PLATFORM_ROOT, platformPath } from '../../test/platform-source';
 import { RENAMED_ACTIONS, activityWord } from './activity-words';
 
 // A RENAME FOR AN ACTION NOTHING WRITES RENAMES NOTHING.
@@ -72,7 +72,7 @@ const WRITTEN_ANOTHER_WAY = new Set([
 ]);
 
 describe('the words Piggles uses for what has been happening', () => {
-  // The platform's source, where the actions are written (lib/platform-source.ts).
+  // The platform's source, where the actions are written (test/platform-source.ts).
   const written = PLATFORM_ROOT === null ? new Set<string>() : auditActions();
   const onPlatform = it.skipIf(PLATFORM_ROOT === null);
 
@@ -127,7 +127,7 @@ describe('the words Piggles uses for what has been happening', () => {
   });
 
   it('never reaches for a word the brand has taken off its screens', () => {
-    // The words piggles/CLAUDE.md RULE #3 and the vocabulary file name as terms
+    // The words CLAUDE.md RULE #3 and the vocabulary file name as terms
     // a shop owner must not be made to learn. A rename that used one of them
     // would be renaming a platform word to another platform word.
     const BANNED = [

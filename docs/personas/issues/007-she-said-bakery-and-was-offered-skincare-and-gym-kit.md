@@ -74,7 +74,7 @@ whole onboarding promise is "you answer two questions, it arrives set up".
 
 ## Where it lives
 
-`piggles/apps/account/components/onboarding.tsx`, the `looks` memo, via a
+`apps/account/components/onboarding.tsx`, the `looks` memo, via a
 `TRADE_SHELF` map of trade → one of four verticals.
 
 The mechanism: filter the catalog to the trade's vertical, then `.slice(0, 6)` in
@@ -92,7 +92,7 @@ was hiding the rest, because the filter ran before the slice.
 
 ## The fix
 
-New `piggles/apps/account/lib/looks.ts`, holding a `rankLooks()` that scores each
+New `apps/account/lib/looks.ts`, holding a `rankLooks()` that scores each
 template instead of gating it:
 
 - **Relevance decides.** Each trade carries the words its templates would use

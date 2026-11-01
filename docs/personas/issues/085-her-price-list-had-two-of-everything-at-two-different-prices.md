@@ -99,7 +99,7 @@ at Halo & Hem, offered to her clients. She deleted them one at a time.
 
 `POST /internal/tenant/furnish` applies the industry sample pack and the
 blueprint in one call —
-[piggles/apps/account/lib/furnish.ts](../../../apps/account/lib/furnish.ts) sends
+[apps/account/lib/furnish.ts](../../../apps/account/lib/furnish.ts) sends
 both `industry` and `blueprintKey` and the platform honours both. The pack lives
 in `wizeworks/packages/db/src/sample-data/packs`, the menu in
 `marketplace-catalog/blueprints/sparx-salon-editorial/scheduling.json`.

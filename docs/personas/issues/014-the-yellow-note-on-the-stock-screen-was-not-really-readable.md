@@ -54,7 +54,7 @@ a workshop. Pale amber at 14px is not for them.
 
 The same structural mistake as issue #003, one family over.
 
-`piggles/packages/brand/src/theme/palette.css` chooses the semantic hues as
+`packages/brand/src/theme/palette.css` chooses the semantic hues as
 **fills** — light, warm, friendly, each with a dark `-content` to sit on it. That
 is the brand and it is right; those colors are lovely as a filled badge.
 

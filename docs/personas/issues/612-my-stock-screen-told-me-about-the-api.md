@@ -60,7 +60,7 @@ five places on one pane in 607.
 
 ## Guard
 
-**`piggles/scripts/check-plain-words.mjs`**, wired as
+**`scripts/check-plain-words.mjs`**, wired as
 `pnpm check:piggles-plain-words` and a line in `.githooks/pre-push`.
 
 It reads what a person reads: text between JSX tags, and the props that carry a

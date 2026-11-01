@@ -85,7 +85,7 @@ always for.
 
 - `scripts/british-words.mjs`, `scripts/british-words.d.mts` — the one list
 - `scripts/check-american-spelling.mjs` — reads it
-- `piggles/apps/workbench/lib/console/american-spelling.test.ts`, `sparx/…` — read it
+- `apps/workbench/lib/console/american-spelling.test.ts`, `sparx/…` — read it
 - the fifteen files above
 
 ## Proof

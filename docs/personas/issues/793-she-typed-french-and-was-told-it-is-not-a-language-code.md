@@ -86,6 +86,6 @@ on the page by itself.
 - `piggles|sparx/apps/workbench/surfaces/commerce/product-translations.tsx`
 - `piggles|sparx/apps/workbench/surfaces/commerce/products-data.ts`
 - `piggles|sparx/apps/workbench/surfaces/cms/translations-locale.ts`
-- `piggles/apps/workbench/surfaces/cms/translation-editor.tsx`
+- `apps/workbench/surfaces/cms/translation-editor.tsx`
 - `sparx/apps/workbench/surfaces/cms/translation-detail.tsx`
-- deleted: `piggles/apps/workbench/surfaces/cms/translation-add-language.tsx`, `translation-languages.ts`
+- deleted: `apps/workbench/surfaces/cms/translation-add-language.tsx`, `translation-languages.ts`

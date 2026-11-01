@@ -62,7 +62,7 @@ Every time:
 
 ## Where it lives
 
-`piggles/apps/workbench/components/status-bar.tsx`. `useDirtyPanes()` returns pane
+`apps/workbench/components/status-bar.tsx`. `useDirtyPanes()` returns pane
 descriptors — the file's own header comment is honest about it ("The chip counts it")
 — and the label just used the wrong noun:
 

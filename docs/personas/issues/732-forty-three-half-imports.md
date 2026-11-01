@@ -48,7 +48,7 @@ was guessed.
 
 ## Files
 
-- 16 files in `piggles/apps/workbench/surfaces/`
+- 16 files in `apps/workbench/surfaces/`
 - 27 files in `sparx/apps/workbench/surfaces/`
 - plus 5 unused silicaui imports left behind by the 730 edits
 

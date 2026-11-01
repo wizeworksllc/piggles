@@ -1,8 +1,8 @@
 # CLAUDE.md — @piggles/ui
 
 Piggles-specific compositions over silicaui. Binding for anything under
-`piggles/packages/ui/`; where it is silent, [piggles/CLAUDE.md](../../CLAUDE.md)
-and the root file still apply.
+`packages/ui/`; where it is silent, [CLAUDE.md](../../CLAUDE.md) still
+applies.
 
 ## This is NOT a component library
 
@@ -34,10 +34,10 @@ the same panel chrome across `sparx/apps/web`.
 app needs a line in its own `globals.css`:
 
 ```css
-@source '../../../sparx/packages/ui/src/**/*.{ts,tsx}';
+@source '../../../packages/ui/src/**/*.{ts,tsx}';
 ```
 
-Three `../` reaches `piggles/packages`; four reaches the repo-root `packages`.
+From `apps/<app>/app/globals.css`, three `../` reach the repository root.
 The wrong depth generates nothing, reports nothing, and the component renders
 with no layout — the same trap that shipped the Piggles logo at the size of the
 viewport.

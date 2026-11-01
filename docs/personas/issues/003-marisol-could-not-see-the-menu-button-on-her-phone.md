@@ -27,7 +27,7 @@ navigation a visitor can see at all**.
 ## What should have happened
 
 Both controls legible in both themes. Piggles' own audience is named as a
-61-year-old on a phone in a workshop (piggles/CLAUDE.md, personas CLAUDE.md
+61-year-old on a phone in a workshop (CLAUDE.md, personas CLAUDE.md
 "Without a mouse") — the phone nav is not an edge case here, it is the case.
 
 ## How to reproduce
@@ -45,9 +45,9 @@ Returning customers reach the console through that Sign in link.
 
 ## Where it lives
 
-`piggles/apps/web/components/marketing/site-header.tsx` lines 101, 115, 136.
+`apps/web/components/marketing/site-header.tsx` lines 101, 115, 136.
 
-The cause is one token doing two jobs. `piggles/packages/brand/src/theme/palette.css`
+The cause is one token doing two jobs. `packages/brand/src/theme/palette.css`
 defines `--color-neutral` as the **chrome fill** — `#514b52` light, `#27232a`
 dark, deliberately dark in both themes so the rail never inverts. But silica's
 `.btn-neutral` sets `--btn-accent: var(--color-neutral)`, and `--btn-accent` is

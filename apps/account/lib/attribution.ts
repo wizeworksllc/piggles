@@ -9,7 +9,7 @@ const MAX_LEN = 64;
 /** Real snapshots are well under a kilobyte; this stops a crafted link making us parse megabytes. */
 const MAX_PAYLOAD = 4096;
 
-/** Placements the marketing site emits (`accountUrl('signup', …)` in piggles/apps/web).
+/** Placements the marketing site emits (`accountUrl('signup', …)` in apps/web).
  *  Anything else is dropped: it lands on the tenant row once and is never corrected. */
 const KNOWN_PREFIXES = [
   'header',

@@ -213,7 +213,7 @@ centre, the pane would name a framing the baked crop does not use.
 ## Files
 
 - `{piggles,sparx}/apps/workbench/surfaces/cms/focal-point.ts` (new)
-- `piggles/apps/workbench/surfaces/cms/focal-point.test.ts` (new)
+- `apps/workbench/surfaces/cms/focal-point.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/cms/media-detail.tsx` (the control)
 - `{piggles,sparx}/apps/workbench/surfaces/cms/media-admin.ts` (stop dropping it)
 - `{piggles,sparx}/apps/workbench/surfaces/social/post-preview.tsx` (the function moves)

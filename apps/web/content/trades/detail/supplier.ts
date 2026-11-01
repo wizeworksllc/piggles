@@ -3,7 +3,7 @@ import type { TradePage } from '../types';
 // The deeper half of /for/supplier. Every capability below is one content/apps/*.ts
 // already states (sell.ts for price tiers, agreed prices, credit and sign-off;
 // partners.ts for buying in). `switching` was checked against the console's Move in
-// screen (piggles/apps/workbench/surfaces/migration): customers, companies,
+// screen (apps/workbench/surfaces/migration): customers, companies,
 // products, stock by location, suppliers and past orders import from a file. Price
 // tiers, agreed prices, terms, credit limits and invoices already sent are set up
 // by hand, and the copy says so.

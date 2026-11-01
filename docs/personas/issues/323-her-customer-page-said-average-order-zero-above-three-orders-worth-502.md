@@ -72,7 +72,7 @@ console uses one label for two different quantities.
 
 ## Where it lives
 
-[piggles/apps/workbench/surfaces/crm/customer-overview.tsx](../../../../piggles/apps/workbench/surfaces/crm/customer-overview.tsx):
+[apps/workbench/surfaces/crm/customer-overview.tsx](../../../../piggles/apps/workbench/surfaces/crm/customer-overview.tsx):
 
 ```tsx
 const spent = Number(customer.totalSpent); // money RECEIVED

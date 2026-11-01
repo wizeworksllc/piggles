@@ -127,7 +127,7 @@ On screen: typing into **b2b-quotes** now changes nothing, and the field reads
 - `wizeworks/packages/crm/test/integration/workflow-system-slug.test.ts` (new)
 - `piggles|sparx/apps/workbench/surfaces/invoicing/stage-inspector.tsx`
 - `piggles|sparx/apps/workbench/surfaces/invoicing/workflow-editor.tsx`
-- `piggles/apps/workbench/surfaces/invoicing/workflow-editor-panes.tsx`
+- `apps/workbench/surfaces/invoicing/workflow-editor-panes.tsx`
 
 ## What was looked at and left
 

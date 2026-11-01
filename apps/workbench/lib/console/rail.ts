@@ -4,7 +4,7 @@
 //
 // ── WHY THIS IS NOT MODULE STATE ────────────────────────────────────────────
 //
-// Piggles includes every app on every plan (piggles/CLAUDE.md RULE #2), so a
+// Piggles includes every app on every plan (CLAUDE.md RULE #2), so a
 // module flag cannot carry this: turning one off to tidy the rail would take the
 // app's workers, routes and rows down with it. "Not on my rail" and "I did not
 // buy this" are different sentences, and only the second is sparx's.

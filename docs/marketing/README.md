@@ -49,7 +49,7 @@ own failure — but every article answers these, in roughly this order:
 6. **What it does not do.** Stated plainly. A page that claims no limits is not
    believed, and the reader finds the limit later anyway, in a worse mood.
 
-**Voice.** [piggles/CLAUDE.md](../../CLAUDE.md) RULE #3. Playful, never childish;
+**Voice.** [CLAUDE.md](../../CLAUDE.md) RULE #3. Playful, never childish;
 plain and calm around money, tax and deletion. No acronym a reader has to learn.
 
 **The jargon, once.** Each article may name the industry term for its subject

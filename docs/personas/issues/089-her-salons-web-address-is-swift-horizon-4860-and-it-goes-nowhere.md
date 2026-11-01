@@ -134,11 +134,11 @@ Two sources for one fact, and nothing keeping them together.
    sign-up, when the only slug that exists is the generated placeholder, because
    sign-up asks for an email and a password and not for a business name.
 2. **Onboarding renames the slug but not the row.**
-   [piggles/apps/account/lib/business-slug.ts](../../../apps/account/lib/business-slug.ts)'s
+   [apps/account/lib/business-slug.ts](../../../apps/account/lib/business-slug.ts)'s
    `claimBusinessSlug` updates `tenants.slug` inside the rename transaction. It
    does not touch `domains`.
 3. **The account page composes a string instead of reading the row.**
-   [piggles/apps/account/app/account/page.tsx](../../../apps/account/app/account/page.tsx)
+   [apps/account/app/account/page.tsx](../../../apps/account/app/account/page.tsx)
    renders `{tenant?.slug}.{PRODUCT.tenantSites.suffix}`, which is why it looks
    right while the stored row is wrong, and why nobody noticed.
 
@@ -164,7 +164,7 @@ and that somewhere else is what should have been read.
 **Made, in two parts.**
 
 **1. The address follows the business name.**
-[piggles/apps/account/lib/business-slug.ts](../../../apps/account/lib/business-slug.ts)
+[apps/account/lib/business-slug.ts](../../../apps/account/lib/business-slug.ts)
 now claims the `domains` host in the same transaction as the slug, so the two
 can never be renamed apart. Three details worth keeping:
 

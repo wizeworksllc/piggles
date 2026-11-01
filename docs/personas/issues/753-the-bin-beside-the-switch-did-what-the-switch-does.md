@@ -113,7 +113,7 @@ throws before anything is written.
 | --------------------------------------- | ------------------------------------------------- |
 | the pane put back exactly as it shipped | `approvals.tsx:520  deleteRule`                   |
 | the media-picker allowance deleted      | `media-picker.tsx:283  removeFromCollection`      |
-| a scan root renamed                     | cannot find `piggles/apps/workbench/screens`      |
+| a scan root renamed                     | cannot find `apps/workbench/screens`              |
 | an allowance pointing at nothing        | `media-gone.tsx` no longer has a destructive call |
 
 It prints its denominator rather than a bare tick: _41 destructive mutations

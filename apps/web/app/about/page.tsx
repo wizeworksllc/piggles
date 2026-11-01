@@ -13,7 +13,7 @@ import { HeroPanel, HeroPanelBar, HeroRow, HeroRows } from '@/components/marketi
 //
 // Only facts that are true today. WizeWorks LLC, Visalia, California,
 // incorporated 2026 (the same facts /terms states). The beliefs are the product
-// principles in piggles/docs/initial/docs/product/PRODUCT_PRINCIPLES.md, each
+// principles in docs/initial/docs/product/PRODUCT_PRINCIPLES.md, each
 // told with the thing in the product that keeps it. No team photo, no customer
 // count, no invented milestone (piggles/DESIGN.md §10).
 

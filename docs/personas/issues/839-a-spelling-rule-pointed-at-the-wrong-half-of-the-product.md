@@ -84,7 +84,7 @@ and `wizeworks/services` — **the shared server**. So a rule about the words a
 business owner reads was applied everywhere except the two places she mostly
 reads them: the brands' own apps. [[feedback_structural_checks_go_blind]]
 
-Adding `piggles/apps`, `piggles/packages` and `sparx/apps`:
+Adding `apps`, `packages` and `sparx/apps`:
 
 |                |  Before |       After |
 | -------------- | ------: | ----------: |
@@ -160,7 +160,7 @@ The copy half — what a customer actually reads — is done and guarded.
 
 ## Files
 
-- `piggles/apps/workbench/components/rail/app-groups.tsx`
+- `apps/workbench/components/rail/app-groups.tsx`
 - 19 files renamed `favourite` → `favorite` across both consoles
 - 30 files, 50 spellings, in copy customers read
 - `scripts/check-american-spelling.mjs` (three more trees, and the story)

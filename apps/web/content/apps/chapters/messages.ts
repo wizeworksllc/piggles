@@ -4,7 +4,7 @@ import type { AppChapter } from '../types';
 // follow what a person does with it: answer the website, let an assistant take
 // the easy ones, write to a group, follow up over time, and make sure it lands.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/chat (inbox,
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/chat (inbox,
 // thread, settings, quick-replies, overview), api-rest lib/chat/ai-handler.ts
 // (answers from the catalog and published pages with read-only lookups, never
 // books or buys, hands over below its confidence bar), surfaces/email

@@ -126,7 +126,7 @@ export function Topbar({
           <Logo className="mx-3 h-7 w-auto" title={PRODUCT.name} />
         </span>
 
-        {/* "Business", never "tenant" (piggles/CLAUDE.md RULE #3). Rendered as a
+        {/* "Business", never "tenant" (CLAUDE.md RULE #3). Rendered as a
             switcher only when there is more than one, so the majority who have
             exactly one see a name rather than a control implying a choice they
             do not have. */}

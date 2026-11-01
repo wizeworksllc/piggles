@@ -4,7 +4,7 @@ import type { AppChapter } from '../types';
 // tools": the services they already pay for, the AI assistant they already use,
 // the AI account Piggles writes with, and getting records in and out.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/integrations
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/integrations
 // (the one list, test mode, Test connection, pause, disconnect, admins only),
 // wizeworks/packages/payments/src/catalog.ts and provider-shippo (connected by
 // pasting keys, no platform setup needed), surfaces/ai-connections, surfaces/ai

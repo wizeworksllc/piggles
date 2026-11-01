@@ -127,7 +127,7 @@ slugs. Wired into `pre-push`.
 - `wizeworks/packages/automation-actions/src/resolvers.ts` — reads it rather than keeping its own copy
 - `wizeworks/services/api-rest/src/routes/v1/invoicing/documents.ts` — `documentId`, `workflowSlug`
 - `wizeworks/services/api-rest/src/lib/invoice-tree-render.ts` — the chrome binding
-- `piggles/apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — publishes identity
+- `apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — publishes identity
 - `scripts/check-price-offers.mjs`, `package.json`, `.githooks/pre-push`
 
 ## Proof

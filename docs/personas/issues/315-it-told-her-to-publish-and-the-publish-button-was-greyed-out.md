@@ -90,8 +90,8 @@ first. The repair itself runs on **studio load** (`healFrameTx`, called from
 **Header & footer** — which nothing on either screen mentions.
 
 - [wizeworks/packages/silica-catalog/src/live-chrome-gap.ts](../../../../wizeworks/packages/silica-catalog/src/live-chrome-gap.ts)
-- [piggles/apps/workbench/surfaces/home/site-refresh.tsx](../../../../piggles/apps/workbench/surfaces/home/site-refresh.tsx)
-- [piggles/apps/workbench/surfaces/studio/publish-gaps.tsx](../../../../piggles/apps/workbench/surfaces/studio/publish-gaps.tsx)
+- [apps/workbench/surfaces/home/site-refresh.tsx](../../../../piggles/apps/workbench/surfaces/home/site-refresh.tsx)
+- [apps/workbench/surfaces/studio/publish-gaps.tsx](../../../../piggles/apps/workbench/surfaces/studio/publish-gaps.tsx)
 
 ## The fix
 

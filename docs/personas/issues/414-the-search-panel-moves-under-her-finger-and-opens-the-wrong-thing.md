@@ -69,7 +69,7 @@ exactly the kind of thing that stops someone using a feature at all.
 
 ## The fix
 
-**`piggles/apps/workbench/components/launcher.tsx`** and
+**`apps/workbench/components/launcher.tsx`** and
 **`sparx/apps/workbench/components/launcher.tsx`** — the panel now has a fixed
 height rather than a maximum:
 

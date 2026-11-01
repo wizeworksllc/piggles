@@ -93,5 +93,5 @@ them fail, naming Shelves, Categories, Companies and Quick replies.
 - `piggles|sparx/apps/workbench/components/word-forms.ts` (new)
 - `piggles|sparx/apps/workbench/components/word-forms.test.ts` (new)
 - `piggles|sparx/apps/workbench/components/launcher-match.ts`
-- `piggles/apps/workbench/components/app-panel.tsx`
+- `apps/workbench/components/app-panel.tsx`
 - `sparx/apps/workbench/components/module-panel.tsx`

@@ -1,7 +1,7 @@
 # CLAUDE.md — Piggles persona testing
 
-Binding for anything under `piggles/docs/personas/`. Where it is silent,
-[piggles/CLAUDE.md](../../CLAUDE.md) and then the root file apply.
+Binding for anything under `docs/personas/`. Where it is silent,
+[CLAUDE.md](../../CLAUDE.md) and then the root file apply.
 
 This folder is not documentation about testing. It **is** the test: ten real
 businesses, each with a person behind it, each set up from nothing and operated
@@ -109,7 +109,7 @@ design`.
 sparx's prose, and sparx charges per module. Any sentence promising a smaller
 bill for using less, naming a product Piggles does not have (sparx.market, sparx
 Pay), or pointing at a screen this console excludes, is wrong rather than
-off-voice. See piggles/CLAUDE.md — "A sparx PRODUCT is not a Piggles capability."
+off-voice. See CLAUDE.md — "A sparx PRODUCT is not a Piggles capability."
 
 ## RULE #4 — never present absence as measurement
 
@@ -308,7 +308,7 @@ they are the only comparable data across ten businesses:
 **This section used to say the opposite, and it was wrong.** It described a
 transport selector that no longer exists: `SPARX_DEV_WORKER_ROUTES`, unset,
 falling through to `{ kind: 'log' }`, so every `email.send` was logged and
-never rendered. The selector is `EVENT_BROKER` now, `piggles/apps/account/.env`
+never rendered. The selector is `EVENT_BROKER` now, `apps/account/.env`
 sets it to `nats`, and the whole path runs. Measured end to end on 2026-09-01
 (issue [368](issues/368-the-sign-in-screen-said-it-had-emailed-her-a-link-and-had-not.md)):
 a magic link published as `sparx.email.send`, and the email-worker delivered and

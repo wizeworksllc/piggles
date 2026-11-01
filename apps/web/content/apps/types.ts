@@ -20,7 +20,7 @@ import type { PigglesAppId } from '@piggles/config';
 //      asserted. Delete this field and the page becomes a feature list.
 //
 // It is the ONE sanctioned place on a Piggles surface where a technical term is
-// allowed to appear (piggles/CLAUDE.md RULE #3 bans them "outside an explicitly
+// allowed to appear (CLAUDE.md RULE #3 bans them "outside an explicitly
 // advanced context" — a page whose subject is the translation is that context).
 // Do not let the vocabulary leak from here into `does[]` or into a chapter.
 //

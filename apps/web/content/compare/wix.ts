@@ -1,6 +1,6 @@
 import type { ComparePage } from './types';
 
-// Facts about Wix: piggles/docs/marketing/COMPETITORS-2026-09-30.md §Wix.
+// Facts about Wix: docs/marketing/COMPETITORS-2026-09-30.md §Wix.
 
 export const WIX: ComparePage = {
   slug: 'wix',

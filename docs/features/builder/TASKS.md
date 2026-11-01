@@ -35,7 +35,7 @@ still unproven is how it FEELS in a browser, which is task 9.4.
 
 ## Phase 1 — the package
 
-- [x] 1.1 `piggles/packages/studio` — both exports (`.` and `./react`), in the
+- [x] 1.1 `packages/studio` — both exports (`.` and `./react`), in the
       workspace glob, typecheck + lint clean, 94 tests. Built by hand rather than
       through the `new-workspace-package` skill, which is why this sat open; the
       package it produced is complete either way
@@ -324,7 +324,7 @@ hash}`, so one document's history is the points where ITS hash changed. No
 **SPARX IS NOT TOUCHED BY ANY OF THIS.** `sparx/apps/workbench` keeps its editor
 exactly as it is, forever as far as this plan is concerned. What Phase 9 retires is
 **Piggles' own copy** of it: the fork on 2026-08-14 duplicated the whole tree, so
-`piggles/apps/workbench/surfaces/builder/studio/` is thirteen files of Piggles' own
+`apps/workbench/surfaces/builder/studio/` is thirteen files of Piggles' own
 that reference nothing under `sparx/` and that nothing under `sparx/` references.
 Deleting them is invisible to the other product — which is the entire point of the
 fork, and the reason this is safe to do at all. Root RULE #0 is the check.
@@ -362,7 +362,7 @@ fork, and the reason this is safe to do at all. Root RULE #0 is the check.
 - [ ] 9.4 Drive it as a business owner: build a site end to end — theme, layout,
       three pages, a component, an email — and publish it. Click it, do not
       `fetch` it.
-- [x] 9.5 `piggles/apps/workbench` typechecks and lints clean (`--max-warnings=0`),
+- [x] 9.5 `apps/workbench` typechecks and lints clean (`--max-warnings=0`),
       prettier clean, `@piggles/studio` 94 tests green, and `check:routes` (336
       surfaces) / `check:events` / `check:boundaries` (0 `@sparx/*` under piggles) /
       `check:deletability` all pass. **`check:migration-order` cannot run yet** — it
@@ -446,7 +446,7 @@ keeps producing: **absent behaves like a confident wrong answer.**
 | `@piggles/studio` typecheck · lint · tests                      | clean · clean · **58 passing**  |
 | `@wizeworksllc/builder` typecheck · lint · tests                | clean · clean · **112 passing** |
 | `wizeworks/services/api-rest` typecheck · lint                  | clean                           |
-| `piggles/apps/workbench` typecheck · lint                       | clean                           |
+| `apps/workbench` typecheck · lint                               | clean                           |
 | `check:routes` · `check:events` · `check:boundaries` · order    | all pass                        |
 | prettier                                                        | clean                           |
 | Every new Piggles file under 250 lines, every function under 50 | yes                             |
@@ -464,7 +464,7 @@ share a repo with: `wizeworks/packages/auth/src/server.ts` cannot resolve
 `@wizeworksllc/silica-corrections`, and `check:docker` wants 14 COPY lines for
 `silica-corrections` / `ui` / `brand`. One knock-on lands in api-rest's own lint:
 `routes/internal/operator-feedback.ts` reports six unsafe-type errors, all from an
-import it can no longer resolve. `piggles/packages/studio` is copied correctly in the
+import it can no longer resolve. `packages/studio` is copied correctly in the
 Piggles console image, and every file in this slice is clean on its own.
 
 Phase 6's full-`src` lint also caught eight `await`s on `toBuilderTenantContext`,
@@ -487,7 +487,7 @@ make.
 ## Open questions
 
 - [x] Q1 Package name — ANSWERED 2026-08-16. `@piggles/studio` in root
-      `piggles/packages/studio`. Piggles takes no new `@sparx/*` dependency; the twenty it
+      `packages/studio`. Piggles takes no new `@sparx/*` dependency; the twenty it
       already has are unchanged, and the package itself may still import
       `@wizeworksllc/silica-catalog` + `@wizeworksllc/site-themes`.
 - [ ] Q2 Does `frameId = 'none'` survive the one-layout-per-site decision?

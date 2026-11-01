@@ -1,20 +1,18 @@
 # syntax=docker/dockerfile:1.7
 #
 # @piggles/web — meetpiggles.com, the marketing site. Standalone Next.js on
-# Node 24 alpine, built from the repo ROOT context:
+# Node 24 alpine, built from the repository root:
 #
-#   docker build -f piggles/apps/web/Dockerfile -t piggles/web:tag .
+#   docker build -f apps/web/Dockerfile \
+#     --secret id=github_packages_token,env=GITHUB_PACKAGES_TOKEN \
+#     --secret id=fontawesome_npm_token,env=FONTAWESOME_NPM_TOKEN \
+#     -t piggles-web:tag .
 #
-# THE SMALLEST IMAGE IN THE REPO, and deliberately so: this app's entire
-# workspace closure is `@piggles/{brand,config,mascot}` and NOT ONE `@sparx/*`
-# package. It talks to nothing — no database, no api-rest, no auth — which is
-# also why it is the one Piggles surface that can ship on its own (STATUS.md's
-# sequencing note: the account app before the console gives a live funnel with a
-# dead end, but the marketing site stands alone).
-#
-# Keep it that way. A `@sparx/*` dependency appearing here is worth a second
-# look before it is copied in: it would mean the marketing site had grown a
-# server-side call it did not have.
+# THE SMALLEST IMAGE HERE, and deliberately so. Its one server-side call is the
+# header notice, an unauthenticated GET to api-rest that fails closed. No
+# database, no auth, which is also why it is the one Piggles surface that can
+# ship on its own. A new platform dependency is worth a second look: it would
+# mean the marketing site had grown a call it did not have.
 
 ARG NODE_VERSION=24-alpine
 
@@ -28,37 +26,33 @@ FROM base AS builder
 
 # Workspace metadata first — maximises layer cache reuse across source changes.
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json tsconfig.base.json .npmrc ./
-COPY piggles/apps/web/package.json piggles/apps/web/
-# The whole closure, and it is three packages.
-COPY wizeworks/packages/app-kit/package.json wizeworks/packages/app-kit/
-COPY wizeworks/packages/attribution/package.json wizeworks/packages/attribution/
-COPY wizeworks/packages/brand-registry/package.json wizeworks/packages/brand-registry/
-COPY wizeworks/packages/legal/package.json wizeworks/packages/legal/
-COPY piggles/packages/brand/package.json piggles/packages/brand/
-COPY piggles/packages/config/package.json piggles/packages/config/
-COPY piggles/packages/mascot/package.json piggles/packages/mascot/
-COPY piggles/packages/ui/package.json piggles/packages/ui/
+COPY apps/web/package.json apps/web/
+# Piggles' own workspace members. The platform packages (app-kit, attribution,
+# brand-registry, legal) install from GitHub Packages.
+COPY packages/brand/package.json packages/brand/
+COPY packages/config/package.json packages/config/
+COPY packages/mascot/package.json packages/mascot/
+COPY packages/ui/package.json packages/ui/
 
-# The Font Awesome Pro token reaches pnpm as an env var for one command, read
-# from a BuildKit secret mount. It is never COPYed and never lands in a layer.
+# Both tokens reach pnpm as env vars for this one command, read from BuildKit
+# secret mounts, so neither is COPYed or lands in a layer. Font Awesome falls
+# back to empty, which pnpm still counts as set: an UNSET variable makes pnpm
+# drop the whole .npmrc, registry lines included.
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
     --mount=type=secret,id=fontawesome_npm_token \
+    --mount=type=secret,id=github_packages_token,required=true \
     FONTAWESOME_NPM_TOKEN="$(cat /run/secrets/fontawesome_npm_token 2>/dev/null || true)" \
+    GITHUB_PACKAGES_TOKEN="$(cat /run/secrets/github_packages_token)" \
     pnpm install --frozen-lockfile --filter @piggles/web...
 
-# Source for every workspace dep + the app itself. All three ship TypeScript
-# source rather than a build output (`exports` points at `./src/…`), so the app's
-# `transpilePackages` compiles them — which means the SOURCE has to be here, not
-# just the manifest.
-COPY wizeworks/packages/app-kit wizeworks/packages/app-kit
-COPY wizeworks/packages/attribution wizeworks/packages/attribution
-COPY wizeworks/packages/brand-registry wizeworks/packages/brand-registry
-COPY wizeworks/packages/legal wizeworks/packages/legal
-COPY piggles/packages/brand piggles/packages/brand
-COPY piggles/packages/config piggles/packages/config
-COPY piggles/packages/mascot piggles/packages/mascot
-COPY piggles/packages/ui piggles/packages/ui
-COPY piggles/apps/web piggles/apps/web
+# Every package, ours and the platform's, ships TypeScript source (`exports`
+# points at `./src/…`) and the app's `transpilePackages` compiles it, so the
+# workspace members' SOURCE has to be here, not just the manifest.
+COPY packages/brand packages/brand
+COPY packages/config packages/config
+COPY packages/mascot packages/mascot
+COPY packages/ui packages/ui
+COPY apps/web apps/web
 
 # Stamped into the client bundle at build time (NEXT_PUBLIC_* is inlined), and
 # exposed again at runtime below so a running pod can report what it is serving.
@@ -72,10 +66,10 @@ ENV NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY
 ARG NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 ENV NEXT_PUBLIC_POSTHOG_HOST=$NEXT_PUBLIC_POSTHOG_HOST
 
-# No NODE_OPTIONS bump here. 44 static routes over three small packages is
-# nowhere near the ceiling the console and api-rest run into; adding a cap this
-# build does not need would only hide the day it starts to.
-# Stable server-action ids across builds (SI-2). No secret = Next picks a random key, as before.
+# No NODE_OPTIONS bump here. 44 static routes over a few small packages is
+# nowhere near the ceiling the console runs into; adding a cap this build does
+# not need would only hide the day it starts to.
+# Stable server-action ids across builds (SI-2). No secret = Next picks a random key.
 RUN --mount=type=secret,id=next_actions_key \
     key="$(cat /run/secrets/next_actions_key 2>/dev/null || true)"; \
     if [ -n "$key" ]; then export NEXT_SERVER_ACTIONS_ENCRYPTION_KEY="$key"; fi; \
@@ -98,11 +92,11 @@ RUN addgroup --system --gid 1001 nodejs \
 
 # `outputFileTracingRoot` is the repo root, so the standalone tree reproduces the
 # repo's own shape and the server entrypoint keeps its full path.
-COPY --from=builder --chown=nextjs:nodejs /repo/piggles/apps/web/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /repo/piggles/apps/web/.next/static ./piggles/apps/web/.next/static
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/web/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/web/.next/static ./apps/web/.next/static
 # public/ is NOT bundled into standalone output — and here it is 38 MB of video,
 # photography and the mascot, which is most of what this site IS.
-COPY --from=builder --chown=nextjs:nodejs /repo/piggles/apps/web/public ./piggles/apps/web/public
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/web/public ./apps/web/public
 
 USER nextjs
 
@@ -112,4 +106,4 @@ EXPOSE 3000
 ARG WIZELENS_RELEASE=local
 ENV WIZELENS_RELEASE=$WIZELENS_RELEASE
 
-CMD ["node", "piggles/apps/web/server.js"]
+CMD ["node", "apps/web/server.js"]

@@ -21,7 +21,7 @@
 // `Record<string, …>`, so both lists typecheck while incomplete.
 //
 // HIDDEN SURFACES DO NOT NEED A DOOR. `partner.*` is sparx's reseller programme and
-// is excluded from this brand outright (piggles/CLAUDE.md), so its eight surfaces are
+// is excluded from this brand outright (CLAUDE.md), so its eight surfaces are
 // correctly unreachable. The check reads that exclusion list rather than carrying its
 // own copy, or it would be a third list that has to agree with the other three.
 //

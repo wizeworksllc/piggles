@@ -57,7 +57,7 @@ other direction was simply never added.
 "Set up by sparx". These take Piggles' own words, or `{platform}`.
 
 **Half two is not.** sparx Pay, sparx.market and the sparx marketplace are sparx
-PRODUCTS. [piggles/CLAUDE.md](../../../CLAUDE.md) is explicit and this issue does not
+PRODUCTS. [CLAUDE.md](../../../CLAUDE.md) is explicit and this issue does not
 reopen it:
 
 > **sparx.market, sparx Pay, sparx Commerce, the sparx partner directory — these do
@@ -74,7 +74,7 @@ work with its own decisions about which surfaces go, and it is not a string edit
 ## What was done today
 
 A **ratchet**, not a ban: `checkOtherBrandProse` counts sparx sentences under
-`piggles/` against `piggles/docs/migration/sparx-prose-baseline.txt`, currently **49**.
+`piggles/` against `docs/migration/sparx-prose-baseline.txt`, currently **49**.
 The number may only fall.
 
 A hard failure would have priced the surface-removal work into every unrelated push
@@ -105,7 +105,7 @@ spellings (`behaviour` 35, `recognise` 66, `licence` 25, `favourite` 43).
 
 ## Act 324: where it stands
 
-The decision this waited on was already made: piggles/CLAUDE.md says sparx's
+The decision this waited on was already made: CLAUDE.md says sparx's
 products are excluded from Piggles, never renamed, and not asked about. They are
 excluded now, in `lib/console/product.tsx`:
 

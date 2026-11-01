@@ -59,8 +59,8 @@ and 7 under "Delivered"**. On Juniper Row's own wholesale list it is 2 rows of 3
 ## And there were four copies of the chips
 
 ```
-piggles/apps/workbench/surfaces/b2b/orders-list.tsx             5 chips
-piggles/apps/workbench/surfaces/commerce/orders-list-filters.ts 6 chips
+apps/workbench/surfaces/b2b/orders-list.tsx             5 chips
+apps/workbench/surfaces/commerce/orders-list-filters.ts 6 chips
 sparx/apps/workbench/surfaces/b2b/orders-list.tsx               5 chips
 sparx/apps/workbench/surfaces/commerce/orders-list.tsx          6 chips
 ```
@@ -95,9 +95,9 @@ gathers several markings at once. It now says which filter is on.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/commerce/orders-list-filters.ts`, `sparx/…` — the one list
-- `piggles/apps/workbench/surfaces/commerce/orders-list-filters.test.ts`, `sparx/…` — the guard
-- `piggles/apps/workbench/surfaces/b2b/orders-list.tsx`, `sparx/…` — import it
+- `apps/workbench/surfaces/commerce/orders-list-filters.ts`, `sparx/…` — the one list
+- `apps/workbench/surfaces/commerce/orders-list-filters.test.ts`, `sparx/…` — the guard
+- `apps/workbench/surfaces/b2b/orders-list.tsx`, `sparx/…` — import it
 - `sparx/apps/workbench/surfaces/commerce/orders-list.tsx` — imports it
 
 ## Proof

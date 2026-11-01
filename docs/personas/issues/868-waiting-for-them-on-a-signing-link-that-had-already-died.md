@@ -161,7 +161,7 @@ ESLint and prettier clean.
 ## Files
 
 - `{piggles,sparx}/apps/workbench/surfaces/invoicing/signature-state.ts` (new)
-- `piggles/apps/workbench/surfaces/invoicing/signature-state.test.ts` (new)
+- `apps/workbench/surfaces/invoicing/signature-state.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/invoicing/signatures.tsx`
 
 ## The thing to remember

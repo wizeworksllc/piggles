@@ -11,7 +11,7 @@ import { METER_LABEL, useCapacity, worstMeter } from '@/surfaces/finance/capacit
 // about to stop being addable — plus a door out.
 //
 // No number with a currency symbol, and no ceiling arithmetic: the console never
-// knows a price (piggles/CLAUDE.md RULE #2).
+// knows a price (CLAUDE.md RULE #2).
 
 export function CapacityNotice({ accountOrigin }: { accountOrigin: string }) {
   const { data: capacity } = useCapacity();

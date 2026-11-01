@@ -276,7 +276,7 @@ list instead of filing itself as collected.
 
 Two things that are known and unresolved rather than not checked:
 
-- `piggles/apps/workbench/surfaces/commerce/products-data.ts` is **3,014 lines**
+- `apps/workbench/surfaces/commerce/products-data.ts` is **3,014 lines**
   and RULE #0.5 was not applied to it. Two type additions were made and nothing
   else; splitting the console's highest-traffic data module mid-feature was the
   larger risk. It is owed, and it is its own piece of work.

@@ -11,7 +11,7 @@ import type { MetadataRoute } from 'next';
 //
 // It is deliberately a blanket disallow with no exceptions and no sitemap. The
 // marketing site (meetpiggles.com) is where crawlers are welcomed, including
-// answer-engine ones — see piggles/apps/web/app/robots.ts, which is the opposite
+// answer-engine ones — see apps/web/app/robots.ts, which is the opposite
 // posture for the opposite reason.
 //
 // The layout's `robots: { index: false, follow: false }` metadata says the same

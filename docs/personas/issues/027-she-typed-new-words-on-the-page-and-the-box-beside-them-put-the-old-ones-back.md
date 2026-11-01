@@ -62,7 +62,7 @@ between those two fixes, and it was not there before either of them.
 
 ## Where it lives
 
-[piggles/packages/studio/src/react/inspector/settings-tab.tsx](../../../packages/studio/src/react/inspector/settings-tab.tsx)
+[packages/studio/src/react/inspector/settings-tab.tsx](../../../packages/studio/src/react/inspector/settings-tab.tsx)
 
 Every box in the Settings tab is **uncontrolled** — `defaultValue` plus a commit
 on blur, which is the right choice (an op per keystroke would bury undo). React

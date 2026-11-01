@@ -189,7 +189,7 @@ order carried it to `orders.customer_note`, and the order pane now prints it und
 - `wizeworks/apps/site/lib/checkout-client.ts`,
   `components/checkout/{checkout-flow,delivery-step,collection-step}.tsx`
 - `{piggles,sparx}/apps/workbench/surfaces/commerce/order-notes.tsx` (new, identical)
-- `piggles/apps/workbench/surfaces/commerce/{order-actions,order-detail-risk,order-detail-body}.tsx`
+- `apps/workbench/surfaces/commerce/{order-actions,order-detail-risk,order-detail-body}.tsx`
 - `sparx/apps/workbench/surfaces/commerce/{data.ts,order-detail.tsx}`
 
 ## A second thing the move fixed

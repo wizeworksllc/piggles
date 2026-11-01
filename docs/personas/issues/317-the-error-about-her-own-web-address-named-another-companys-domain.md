@@ -81,7 +81,7 @@ them.** `check:boundaries`' brand-prose rule ends its brand-word pattern with `(
 so a brand name followed by a dot is exempt. That exemption is right — measured across
 2,547 files it covers eighteen sentences, and seventeen of them are legitimate:
 `sparx.navbar` is a block id, `sparx.json` is a filename on disk, and `sparx.market` is a
-sparx PRODUCT that `piggles/CLAUDE.md` excludes from Piggles rather than renames.
+sparx PRODUCT that `CLAUDE.md` excludes from Piggles rather than renames.
 
 `sparx.zone` is the eighteenth, and it is not like the other seventeen: it is the
 **tenant's own address**, and it differs per brand. So the one dotted token that had to

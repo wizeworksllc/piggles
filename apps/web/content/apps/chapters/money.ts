@@ -4,7 +4,7 @@ import type { AppChapter } from '../types';
 // going out, did we make money) plus the handover to an accountant. The chapters
 // follow those questions rather than the screens.
 //
-// VERIFIED 2026-09-30 against piggles/apps/workbench/surfaces/finance, the
+// VERIFIED 2026-09-30 against apps/workbench/surfaces/finance, the
 // finance catalog in lib/surfaces/catalog/finance.ts, api-rest /v1/finance/*,
 // @wizeworksllc/finance (expenses, recurring, accounting/export) and the labor
 // deriver in @wizeworksllc/staff.

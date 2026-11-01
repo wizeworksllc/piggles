@@ -2,7 +2,7 @@
  *
  * The Piggles brand as the `light` / `dark` silicaui themes. Both brands run on
  * ONE platform and ONE database; the theme is one of the adapters that makes them
- * different products. See piggles/CLAUDE.md for the boundary and piggles/DESIGN.md
+ * different products. See CLAUDE.md for the boundary and piggles/DESIGN.md
  * for the contract.
  *
  * WHY THE BARE NAMES ARE SAFE. sparx's blocks answer to `[data-theme='sparx']` AND

@@ -48,7 +48,7 @@ color that is actually a _color_ fails, and `warning` — the one that means
 pale yellow.
 
 **The same recipe, and so the same numbers, in three components.** Counted across
-`piggles/apps`:
+`apps`:
 
 | component | `variant="soft"` call sites |
 | --------- | --------------------------- |

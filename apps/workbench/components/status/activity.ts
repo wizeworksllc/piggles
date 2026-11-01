@@ -4,7 +4,7 @@
 // strip that renders them.
 //
 // Lifted out of components/status-bar.tsx, which had grown past the 250-line
-// ceiling (piggles/CLAUDE.md RULE #0.5).
+// ceiling (CLAUDE.md RULE #0.5).
 
 import { useEffect, useRef } from 'react';
 import { useToast } from '@wizeworks/silicaui-react';

@@ -141,7 +141,7 @@ CTA 2 · bound to 1 · overflow 1 · variant 1 · responsive 9      →  all 0
 ## The guard that promised to grow, and had not
 
 Every one of the findings above lives OUTSIDE the console, and
-`check:em-dashes` scans `piggles/apps/workbench` and nothing else. Its own
+`check:em-dashes` scans `apps/workbench` and nothing else. Its own
 header has always said it "will grow to the seed packages." It had not.
 
 So the guard reads them now: the Add palette, the demo business, the prompt
@@ -173,7 +173,7 @@ gone blind, and each half asserts its own denominator.
 - `wizeworks/packages/db/prisma/migrations/20270521000000_the_instruction_itself_still_said_storefront/migration.sql` (new)
 - `wizeworks/packages/db/src/sample-data/engine/ai.ts`
 - `wizeworks/packages/builder-schemas/src/catalog/{navigation,data-display,actions,commerce,email,feedback,marketing,content,layout}.ts`
-- `piggles/scripts/check-em-dashes.mjs`
+- `scripts/check-em-dashes.mjs`
 
 ## Measured, not swept
 

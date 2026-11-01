@@ -83,7 +83,7 @@ list. The sweep was reverted off a backup and the sentences were written:
 now calls `surfaceTitle('inventory.warehouse')`, so the sentence follows the
 rename instead of needing to be found again next time.
 
-**`piggles/scripts/check-screen-names.mjs`** — new, wired into
+**`scripts/check-screen-names.mjs`** — new, wired into
 `pnpm check:screen-names` and pre-push. It compares each pane's sentences with
 the name THAT pane has, resolved through the catalog's import line, and prints
 the denominator.
@@ -106,7 +106,7 @@ it cannot spread.
 
 ## Files
 
-- `piggles/scripts/check-screen-names.mjs` — new, wired into pre-push
+- `scripts/check-screen-names.mjs` — new, wired into pre-push
 - 23 surfaces across seven modules, plus `document-label.tsx` in both consoles
 
 ## Proof

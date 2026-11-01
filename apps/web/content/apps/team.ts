@@ -5,7 +5,7 @@ import type { AppMarketing } from './types';
 // in the console's account settings) and the workforce itself (the `staff`
 // module: people, timesheets, schedule, time off, tickets and licenses).
 //
-// Checked against piggles/apps/workbench/surfaces/team, surfaces/security,
+// Checked against apps/workbench/surfaces/team, surfaces/security,
 // surfaces/partner, surfaces/staff and /v1/staff/*.
 //
 // DELIBERATELY ABSENT: access limited to one location or one site. The teammate

@@ -125,11 +125,11 @@ consoles, which was wrong. The endpoint serves both; the pane is Piggles' alone.
 
 - `wizeworks/packages/commerce/src/services/pricing-service.ts` — `resolveForCustomer`
 - `wizeworks/services/api-rest/src/routes/v1/commerce/pricing.ts` — the endpoint
-- `piggles/apps/workbench/surfaces/commerce/sale-data.ts` — `useAgreedPrices`, the reason map
-- `piggles/apps/workbench/surfaces/commerce/sale-detail.tsx` — when it asks
-- `piggles/apps/workbench/surfaces/commerce/sale-lines.tsx` — the row
-- `piggles/apps/workbench/surfaces/commerce/sale-price-note.ts` — new
-- `piggles/apps/workbench/surfaces/commerce/sale-price-note.test.ts` — new
+- `apps/workbench/surfaces/commerce/sale-data.ts` — `useAgreedPrices`, the reason map
+- `apps/workbench/surfaces/commerce/sale-detail.tsx` — when it asks
+- `apps/workbench/surfaces/commerce/sale-lines.tsx` — the row
+- `apps/workbench/surfaces/commerce/sale-price-note.ts` — new
+- `apps/workbench/surfaces/commerce/sale-price-note.test.ts` — new
 
 ## Proof
 

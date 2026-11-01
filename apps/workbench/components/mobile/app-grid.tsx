@@ -7,7 +7,7 @@
 // Every app in one column is four thumb-scrolls and reads as a menu. The same
 // list in three columns fits one screen, and that is the whole point of this
 // sheet: the answer to "what else is there" has to be seeable, not scrollable
-// (piggles/CLAUDE.md RULE #2 — everything is included, and the only thing that
+// (CLAUDE.md RULE #2 — everything is included, and the only thing that
 // makes that true rather than stated is whether somebody can SEE it).
 //
 // It is also the one place the six color groups pay off hardest. At tile size

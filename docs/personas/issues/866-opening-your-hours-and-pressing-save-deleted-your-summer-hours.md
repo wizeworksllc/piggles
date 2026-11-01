@@ -144,7 +144,7 @@ a shortcut, so a year boundary is pinned both ways.
 ## Files
 
 - `{piggles,sparx}/apps/workbench/surfaces/scheduling/season-window.ts` (new)
-- `piggles/apps/workbench/surfaces/scheduling/season-window.test.ts` (new)
+- `apps/workbench/surfaces/scheduling/season-window.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/scheduling/setup-data.ts` (the write shape)
 - `{piggles,sparx}/apps/workbench/surfaces/scheduling/availability-settings.tsx`
 

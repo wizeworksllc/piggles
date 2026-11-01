@@ -126,7 +126,7 @@ export function ViewerMenu({
           ) : null}
           {/* Off to the account app, because that is where the subscription
               lives. The console never shows a price and never takes a payment
-              (piggles/CLAUDE.md RULE #2). */}
+              (CLAUDE.md RULE #2). */}
           <DropdownMenuItem
             onClick={() => {
               window.location.href = `${accountOrigin}/account`;

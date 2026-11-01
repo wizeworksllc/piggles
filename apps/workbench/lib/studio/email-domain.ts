@@ -3,7 +3,7 @@
 // The one place the email studio reaches into the platform's email vocabulary.
 //
 // One seam, deliberately: the scope it imports from is being renamed
-// (piggles/docs/migration/), and a single import statement makes that a one-line
+// (docs/migration/), and a single import statement makes that a one-line
 // change here rather than a sweep through the panes. Everything below is
 // re-exported for the rest of the studio to use.
 //

@@ -183,9 +183,9 @@ asserted first — the failure it guards was one entry out of nine.
 - `piggles|sparx/apps/workbench/surfaces/analytics/charts.tsx` — `TrendChart` takes a formatter and a name
 - `piggles|sparx/apps/workbench/surfaces/analytics/tiles.tsx` — the formatter, the delta chip, the one-slice rule
 - `piggles|sparx/apps/workbench/surfaces/analytics/dashboards-list.tsx`
-- `piggles/apps/workbench/surfaces/analytics/dashboard-view.tsx`
-- `piggles/apps/workbench/surfaces/analytics/data.ts` — the channel boundary
-- `piggles/apps/workbench/surfaces/analytics/channel-words.test.ts` — NEW, 4 tests
+- `apps/workbench/surfaces/analytics/dashboard-view.tsx`
+- `apps/workbench/surfaces/analytics/data.ts` — the channel boundary
+- `apps/workbench/surfaces/analytics/channel-words.test.ts` — NEW, 4 tests
 - `wizeworks/services/api-rest/src/lib/analytics/metrics/commerce-sales.ts`
 
 ## Noted, not fixed

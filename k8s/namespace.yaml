@@ -1,0 +1,17 @@
+# Piggles is a CO-TENANT on `aks-sparx-prod-cus`, like wize.works, kanNINJA and
+# silicaui: its own namespace, deployed from its own repository. What it shares
+# with sparx is the platform (the database and api-rest, both in `sparx-prod`,
+# reached by Service name) and the one Caddy ingress, which wize-infrastructure
+# owns and which reaches in here by Service name too.
+#
+# No NetworkPolicy. None of the namespaces Piggles talks to (`sparx-prod` for
+# api-rest, `wize-infrastructure` for Caddy) runs one, so the default allow is
+# what both directions rely on. Adding a default-deny here means allowing Caddy's
+# namespace in by name first.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: piggles
+  labels:
+    app.kubernetes.io/name: piggles
+    app.kubernetes.io/part-of: piggles

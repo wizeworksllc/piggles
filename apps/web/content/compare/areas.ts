@@ -3,7 +3,7 @@ import type { AreaCell, AreaId } from './types';
 
 // The Piggles column of every comparison table, written ONCE so six pages cannot
 // describe the same product six ways. Each line was checked against the code on
-// 2026-09-30 (piggles/docs/marketing/HANDOFF-2026-09-30.md §3). The two "no"
+// 2026-09-30 (docs/marketing/HANDOFF-2026-09-30.md §3). The two "no"
 // rows and the "partly" rows are the ones a rival's customer will test first,
 // so they are the ones that must never drift toward optimism.
 

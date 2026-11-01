@@ -25,7 +25,7 @@ import { useCountUp } from './use-count-up';
  * The second question, verbatim from `apps/account/components/onboarding.tsx`.
  *
  * A copy, not an import: the account app is a different application and this one
- * may not reach into it (piggles/CLAUDE.md RULE #0). If that screen's wording
+ * may not reach into it (CLAUDE.md RULE #0). If that screen's wording
  * changes, this has drifted and the fix is to bring it back into line.
  *
  * Five and not six — `home` has no row there either, because Your day is not

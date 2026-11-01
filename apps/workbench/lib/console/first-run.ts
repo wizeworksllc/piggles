@@ -7,7 +7,7 @@
 // sparx greets a new account with `OnboardingGate` — a six-step wizard that owns
 // the whole viewport, and whose spine is the MODULES step, because modules are
 // what sparx bills for. Piggles includes every app in one flat price
-// (piggles/CLAUDE.md RULE #2), so that step does not exist here; and a wizard
+// (CLAUDE.md RULE #2), so that step does not exist here; and a wizard
 // that opens over a working console contradicts the one promise this product
 // makes, which is that you are already in.
 //

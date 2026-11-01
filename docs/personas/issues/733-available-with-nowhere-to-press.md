@@ -83,7 +83,7 @@ matches it. [[feedback_copy_the_house_layout_before_building]]
 - `piggles|sparx/apps/workbench/surfaces/commerce/channels.tsx`
 - `piggles|sparx/apps/workbench/surfaces/commerce/channels-data.ts`
 - `piggles|sparx/apps/workbench/app/commerce/sales-channels/callback/page.tsx` — new
-- `piggles/apps/workbench/lib/console/copy.ts` — the hint
+- `apps/workbench/lib/console/copy.ts` — the hint
 
 ## Proof
 

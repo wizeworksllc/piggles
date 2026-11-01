@@ -156,7 +156,7 @@ reddens the truncation pair and leaves the stem tests green.
 
 ### Where the code changed
 
-- `piggles/apps/workbench/surfaces/commerce/product-variants/slots.ts` —
+- `apps/workbench/surfaces/commerce/product-variants/slots.ts` —
   `normalize`, `token`, new `skuStem`, `suggestSlotSku(stem, …)`
 - `…/product-variants/use-variants-tab.ts` — derives `stem` and `taken` ONCE and
   hands them down; three places offer a code and a stem derived three times is a

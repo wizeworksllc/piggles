@@ -120,9 +120,9 @@ green. Typecheck 0 on both. ESLint and prettier clean.
 
 ## Files
 
-- `piggles/apps/workbench/surfaces/crm/segments-list.tsx`
+- `apps/workbench/surfaces/crm/segments-list.tsx`
 - `sparx/apps/workbench/surfaces/crm/segments-list.tsx`
-- `piggles/apps/workbench/surfaces/crm/segment-kind-names-both-sides.test.ts` (new)
+- `apps/workbench/surfaces/crm/segment-kind-names-both-sides.test.ts` (new)
 - `sparx/apps/workbench/surfaces/crm/segment-kind-names-both-sides.test.ts` (new)
 
 ## Not changed, and why

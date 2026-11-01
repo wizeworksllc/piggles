@@ -106,7 +106,7 @@ tests weakened.
 
 ## Files
 
-- `piggles/scripts/check-screen-names.mjs` — widened
+- `scripts/check-screen-names.mjs` — widened
 - 55 surfaces and data modules across nine modules
 - 2 tests whose expected copy moved with it
 

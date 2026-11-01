@@ -36,8 +36,8 @@ The tenant has its own owner and no other account is a member of it:
 owner@wildroot-flowers.demo.sparx.test / demo-password-2026
 ```
 
-> **Local prerequisite.** `piggles/apps/account/.env` and
-> `piggles/apps/workbench/.env` must carry the SAME `BETTER_AUTH_SECRET`. On
+> **Local prerequisite.** `apps/account/.env` and
+> `apps/workbench/.env` must carry the SAME `BETTER_AUTH_SECRET`. On
 > localhost both apps share one cookie jar (cookies ignore port), so a mismatch
 > makes `/auth/callback` overwrite the account app's session with one it cannot
 > verify — the `/handoff` 303 → 307 → `/sign-in` loop. Invisible in production,

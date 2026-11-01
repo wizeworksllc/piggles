@@ -137,7 +137,7 @@ because it says the same thing a second time:
 - `wizeworks/services/api-rest/src/routes/v1/inventory/reorder.ts`
 - `piggles|sparx/apps/workbench/surfaces/inventory/reorder-supplier-words.ts` (new) + test
 - `piggles|sparx/apps/workbench/surfaces/inventory/{reorder-data.ts,suppliers-data.ts}`
-- `piggles/apps/workbench/surfaces/inventory/{reorder-list.tsx,reorder-list-empty.tsx,reorder-list-footer.tsx,reorder-window.ts}`
+- `apps/workbench/surfaces/inventory/{reorder-list.tsx,reorder-list-empty.tsx,reorder-list-footer.tsx,reorder-window.ts}`
 - `sparx/apps/workbench/surfaces/inventory/reorder-list.tsx`
 - `piggles|sparx/apps/workbench/surfaces/inventory/{planning-data.ts,planning-explain.tsx}` + `planning-words.test.ts` (new)
 - `piggles|sparx/apps/workbench/lib/api/client.ts`

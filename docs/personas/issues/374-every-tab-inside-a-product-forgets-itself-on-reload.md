@@ -103,10 +103,10 @@ already passed a tab (Cost vs plan to Pricing, core choices to Options).
 
 ## Where it lives
 
-- `piggles/apps/workbench/surfaces/commerce/product-detail.tsx` — the `useState`
-- `piggles/apps/workbench/lib/surfaces/descriptor.ts` — `descriptorKey`
-- `piggles/apps/workbench/lib/surfaces/registry.ts` — `SurfaceContext.params`
-- `piggles/apps/workbench/lib/workbench/nav-history.tsx` — the address sync
+- `apps/workbench/surfaces/commerce/product-detail.tsx` — the `useState`
+- `apps/workbench/lib/surfaces/descriptor.ts` — `descriptorKey`
+- `apps/workbench/lib/surfaces/registry.ts` — `SurfaceContext.params`
+- `apps/workbench/lib/workbench/nav-history.tsx` — the address sync
 - `wizeworks/packages/links/src/routes.ts` — where a `tab` segment or param would
   be declared
 

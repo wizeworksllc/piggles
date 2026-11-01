@@ -147,6 +147,6 @@ reports pane (issue 813).
 - `piggles|sparx/apps/workbench/surfaces/crm/lead-sources.ts` — NEW
 - `piggles|sparx/apps/workbench/surfaces/crm/lead-sources.test.ts` — NEW, 11 tests
 - `piggles|sparx/apps/workbench/surfaces/crm/reports.tsx`
-- `piggles/apps/workbench/surfaces/crm/reports-data.ts` — `label` removed from the type
-- `piggles/apps/workbench/lib/console/channels.ts` — `channelKeyLabel`
-- `piggles/apps/workbench/surfaces/crm/reports-tiles-name-what-they-count.test.ts`
+- `apps/workbench/surfaces/crm/reports-data.ts` — `label` removed from the type
+- `apps/workbench/lib/console/channels.ts` — `channelKeyLabel`
+- `apps/workbench/surfaces/crm/reports-tiles-name-what-they-count.test.ts`

@@ -1,6 +1,6 @@
 import type { ComparePage } from './types';
 
-// Facts about Square: piggles/docs/marketing/COMPETITORS-2026-09-30.md §Square.
+// Facts about Square: docs/marketing/COMPETITORS-2026-09-30.md §Square.
 
 export const SQUARE: ComparePage = {
   slug: 'square',

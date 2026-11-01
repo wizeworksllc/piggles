@@ -74,8 +74,8 @@ The row wraps now, which is what `flex-wrap` was on it for.
 
 ## Files
 
-- `piggles/apps/workbench/lib/dock/window-canvas.tsx`, `sparx/…` — the marker
-- `piggles/apps/workbench/components/list-pagination.tsx`, `sparx/…` — keeps clear, and wraps
+- `apps/workbench/lib/dock/window-canvas.tsx`, `sparx/…` — the marker
+- `apps/workbench/components/list-pagination.tsx`, `sparx/…` — keeps clear, and wraps
 
 ## Proof
 

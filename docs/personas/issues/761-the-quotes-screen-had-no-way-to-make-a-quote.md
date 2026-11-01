@@ -81,11 +81,11 @@ same registry row, different errand — the rule issue 743 set for the till.
 
 ## Files
 
-- `piggles/apps/workbench/lib/surfaces/catalog/b2b.ts`, `sparx/…` — `createSurface` + `createParams` + `createLabel`
-- `piggles/apps/workbench/lib/surfaces/catalog/invoicing.ts`, `sparx/…` — the title follows the kind
-- `piggles/apps/workbench/surfaces/b2b/quotes-list.tsx`, `sparx/…` — the button, and `ListEmptyState`
-- `piggles/apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — the `workflow` param
-- `piggles/apps/workbench/surfaces/invoicing/document-words.ts`, `sparx/…` — new
+- `apps/workbench/lib/surfaces/catalog/b2b.ts`, `sparx/…` — `createSurface` + `createParams` + `createLabel`
+- `apps/workbench/lib/surfaces/catalog/invoicing.ts`, `sparx/…` — the title follows the kind
+- `apps/workbench/surfaces/b2b/quotes-list.tsx`, `sparx/…` — the button, and `ListEmptyState`
+- `apps/workbench/surfaces/invoicing/invoice-editor.tsx`, `sparx/…` — the `workflow` param
+- `apps/workbench/surfaces/invoicing/document-words.ts`, `sparx/…` — new
 
 ## Proof
 

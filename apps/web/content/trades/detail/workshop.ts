@@ -2,7 +2,7 @@ import type { TradePage } from '../types';
 
 // The deeper half of /for/workshop. Every capability below is one content/apps/*.ts
 // already states. `switching` was checked against the console's Move in screen
-// (piggles/apps/workbench/surfaces/migration): customers, products, stock levels,
+// (apps/workbench/surfaces/migration): customers, products, stock levels,
 // suppliers and open jobs import from a spreadsheet; custom records, recipes and
 // already-sent quotes or invoices do not, and the copy says so.
 

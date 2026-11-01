@@ -14,7 +14,7 @@
 // failure into a sentence a person can act on.
 //
 // This is a deliberate near-twin of sparx's own tools action rather than shared
-// code: `piggles/apps/web` may not import from `sparx/`, and the shared half —
+// code: `apps/web` may not import from `sparx/`, and the shared half —
 // the endpoint, the email template, the delivery gate — already lives in
 // `wizeworks/`, which is where sharing belongs.
 

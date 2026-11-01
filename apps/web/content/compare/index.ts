@@ -12,7 +12,7 @@ export { AREA_LABELS, AREA_APP, PIGGLES_AREAS } from './areas';
 /**
  * The day every competitor fact on these pages was read from the competitor's
  * own site. Shown on every page. Change it only after re-checking every row in
- * piggles/docs/marketing/COMPETITORS-2026-09-30.md, never to make a page look fresh.
+ * docs/marketing/COMPETITORS-2026-09-30.md, never to make a page look fresh.
  */
 export const CHECKED_ON = '2026-09-30';
 

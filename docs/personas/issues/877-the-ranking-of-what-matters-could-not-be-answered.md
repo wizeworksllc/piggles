@@ -198,7 +198,7 @@ returned to **No cost price**, with 0 overrides left on the platform.
 
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/classify-by-hand.ts` (new, identical)
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/classify-dialog.tsx` (new, identical)
-- `piggles/apps/workbench/surfaces/inventory/classify-by-hand.test.ts` (new)
+- `apps/workbench/surfaces/inventory/classify-by-hand.test.ts` (new)
 - `{piggles,sparx}/apps/workbench/surfaces/inventory/planning-classes.tsx`
 
 ## The thing to remember

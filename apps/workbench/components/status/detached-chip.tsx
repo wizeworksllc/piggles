@@ -2,7 +2,7 @@
 
 // Panes torn onto other monitors — the one fact this window cannot show.
 // Lifted out of components/status-bar.tsx, which had grown past the 250-line
-// ceiling (piggles/CLAUDE.md RULE #0.5). The strip itself is now just the strip.
+// ceiling (CLAUDE.md RULE #0.5). The strip itself is now just the strip.
 
 import {
   Button,
