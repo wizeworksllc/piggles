@@ -27,7 +27,7 @@ labels:
 resources:
   - namespace.yaml
   - apps/piggles-web.yaml
-  # - apps/piggles-account.yaml  (second)
+  - apps/piggles-account.yaml
   # - apps/piggles-console.yaml  (third)
 
 # Hashed name (`piggles-app-env-<hash>`), and the Deployments' references are
