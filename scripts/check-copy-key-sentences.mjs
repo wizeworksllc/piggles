@@ -35,15 +35,15 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { PIGGLES, requirePlatform } from './lib/platform-dir.mjs';
+import { PIGGLES, requireSparx } from './lib/platform-dir.mjs';
 
-const PLATFORM = requirePlatform('check:copy-key-sentences');
+const SPARX = requireSparx('check:copy-key-sentences');
 
 /** A path as the report prints it: Piggles' own from here, sparx's marked as sparx's. */
 const shown = (path) =>
   (path.startsWith(PIGGLES)
     ? relative(PIGGLES, path)
-    : `sparx: ${relative(PLATFORM, path)}`
+    : `sparx: ${relative(SPARX, path)}`
   ).replaceAll('\\', '/');
 
 /** Fail loudly rather than scanning nothing — [[feedback_structural_checks_go_blind]]. */
@@ -57,7 +57,7 @@ function mustExist(path, what) {
 
 const ROOTS = [
   mustExist(join(PIGGLES, 'apps', 'workbench'), 'the Piggles workbench'),
-  mustExist(join(PLATFORM, 'sparx', 'apps', 'workbench'), 'the sparx workbench'),
+  mustExist(join(SPARX, 'apps', 'workbench'), 'the sparx workbench'),
 ];
 
 const SKIP = new Set(['node_modules', '.next', 'dist', '.turbo', 'coverage']);

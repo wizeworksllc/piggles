@@ -41,14 +41,14 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { PIGGLES, requirePlatform } from './lib/platform-dir.mjs';
+import { PIGGLES, requireSparx } from './lib/platform-dir.mjs';
 
-const PLATFORM = requirePlatform('check:toolbar-names');
+const SPARX = requireSparx('check:toolbar-names');
 
-/** Each console's workbench: Piggles' here, sparx's in the platform checkout. */
+/** Each console's workbench: Piggles' here, sparx's in the sparx checkout. */
 const WORKBENCH = {
   piggles: join(PIGGLES, 'apps', 'workbench'),
-  sparx: join(PLATFORM, 'sparx', 'apps', 'workbench'),
+  sparx: join(SPARX, 'apps', 'workbench'),
 };
 
 /** Fail loudly rather than scanning nothing — [[feedback_structural_checks_go_blind]]. */

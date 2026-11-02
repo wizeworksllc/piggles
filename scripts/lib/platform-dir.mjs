@@ -63,3 +63,54 @@ export function requirePlatform(check) {
   );
   process.exit(0);
 }
+
+// sparx's own console left the platform for wizeworksllc/sparx (sparx docs/153,
+// Phase 5), so the checks that compare the two consoles read it from a sparx
+// checkout, not from the platform's. Found, in order: $SPARX_DIR, then a checkout
+// beside this repository named `sparx` with its workbench at apps/workbench. CI
+// checks sparx out at `platform/sparx`, which is beside `platform/piggles`, so
+// one rule covers both. A missing checkout fails in CI and skips locally, the
+// same as the platform's.
+
+/** A sparx checkout is one with its console where the checks expect it. */
+function isSparx(dir) {
+  return existsSync(join(dir, 'apps', 'workbench'));
+}
+
+function findSparx() {
+  const named = process.env.SPARX_DIR;
+  if (named) {
+    const dir = resolve(named);
+    if (!isSparx(dir)) {
+      console.error(`✗ SPARX_DIR is ${dir}, which has no apps/workbench.`);
+      process.exit(1);
+    }
+    return dir;
+  }
+  const dir = join(dirname(PIGGLES), 'sparx');
+  if (isSparx(dir)) return dir;
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.error(
+      '✗ CI has no sparx checkout. Check out wizeworksllc/sparx at platform/sparx, beside this repository.'
+    );
+    process.exit(1);
+  }
+  return null;
+}
+
+/** The sparx checkout's root, or null on a local run with none beside this one. */
+export const SPARX = findSparx();
+
+/**
+ * The sparx root for a check that compares the two consoles. Locally, with no
+ * checkout, it prints that the check was skipped and exits 0; in CI `findSparx`
+ * has already failed.
+ */
+export function requireSparx(check) {
+  if (SPARX !== null) return SPARX;
+  console.warn(
+    `${check} skipped: no wizeworksllc/sparx checkout beside this repository and no ` +
+      'SPARX_DIR. CI runs it against a fresh checkout.'
+  );
+  process.exit(0);
+}

@@ -67,9 +67,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { PIGGLES, requirePlatform } from './lib/platform-dir.mjs';
+import { PIGGLES, requireSparx } from './lib/platform-dir.mjs';
 
-const PLATFORM = requirePlatform('check:screen-name-collisions');
+const SPARX = requireSparx('check:screen-name-collisions');
 
 /** The two consoles. Piggles renames the shared screens; sparx does not, so its
  *  vocabulary file is absent and its catalog titles stand as written. */
@@ -84,11 +84,11 @@ const CONSOLES = [
   },
   {
     name: 'sparx',
-    workbench: join(PLATFORM, 'sparx', 'apps', 'workbench'),
+    workbench: join(SPARX, 'apps', 'workbench'),
     vocabulary: null,
     hiddenFrom: null,
     // sparx groups by MODULE, one heading each.
-    headings: { file: join(PLATFORM, 'sparx', 'apps', 'workbench', 'lib', 'surfaces', 'nav.ts') },
+    headings: { file: join(SPARX, 'apps', 'workbench', 'lib', 'surfaces', 'nav.ts') },
   },
 ];
 

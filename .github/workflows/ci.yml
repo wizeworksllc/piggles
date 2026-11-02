@@ -8,17 +8,21 @@ name: CI
 # Piggles installs the platform as published packages, but several of its
 # checks compare this console with sparx's workbench, and a few tests read the
 # server's source (the scan kinds api-rest accepts, the starters it offers).
-# So the job checks sparx out at `platform/` and THIS repository at
-# `platform/piggles/`, the layout both repositories had before Piggles moved
-# out (sparx docs/153, Phase 4):
+# So the job checks the platform (wizeworksllc/platform) out at `platform/`,
+# THIS repository at `platform/piggles/`, and sparx's console
+# (wizeworksllc/sparx) at `platform/sparx/`: the layout all three had before
+# Piggles and sparx moved out (sparx docs/153, Phases 4 and 5):
 #
-#   - sparx's cross-console checks join `piggles/...` onto the sparx root, so
-#     they run unchanged and read this console (scripts/platform-checks.mjs).
-#   - PLATFORM_DIR points the tests and the local checks at the same checkout.
+#   - the platform's cross-console checks join `piggles/...` and `sparx/...`
+#     onto its root, so they run unchanged and compare both consoles
+#     (scripts/platform-checks.mjs).
+#   - PLATFORM_DIR points the tests and the local checks at the platform;
+#     the checks that compare consoles find sparx beside this checkout
+#     (scripts/lib/platform-dir.mjs).
 #
 # Every command for this repository runs in `platform/piggles`. pnpm, turbo,
-# Prettier and ESLint all stop at this repository's own root, so the sparx
-# checkout around it is never installed, linted or formatted.
+# Prettier and ESLint all stop at this repository's own root, so the platform
+# and sparx checkouts around it are never installed, linted or formatted.
 
 on:
   pull_request:
@@ -52,8 +56,9 @@ jobs:
       run:
         working-directory: platform/piggles
     steps:
-      # sparx is public, so no token. Its main is what the console is compared
-      # against, which is the same main the platform packages are published from.
+      # The platform and sparx are both public, so no token. Their main is what
+      # the console is compared against, the same main the platform packages are
+      # published from.
       - name: Check out the platform (wizeworksllc/platform)
         uses: actions/checkout@v4
         with:
@@ -61,12 +66,24 @@ jobs:
           ref: main
           path: platform
 
-      # Until sparx's own cleanup lands, its tree still carries the old copy of
-      # Piggles at `piggles/`. Removed first, so nothing of it survives under
-      # this checkout and no check reads a stale console.
-      - name: Clear the platform's old copy of Piggles
+      # Until the platform's own cleanup lands, its tree still carries old
+      # copies of both consoles, at `piggles/` and `sparx/`. Removed first, so
+      # nothing of them survives under this checkout and no check reads a stale
+      # console.
+      - name: Clear the platform's old copies of the consoles
         working-directory: ${{ github.workspace }}
-        run: rm -rf platform/piggles
+        run: rm -rf platform/piggles platform/sparx
+
+      # sparx's console left the platform for its own public repository (sparx
+      # docs/153, Phase 5). It goes where the platform's checks look for it
+      # (`sparx/` under the platform root) and where this repository's own
+      # cross-console checks look (`sparx`, beside this checkout).
+      - name: Check out sparx (wizeworksllc/sparx) inside it
+        uses: actions/checkout@v4
+        with:
+          repository: wizeworksllc/sparx
+          ref: main
+          path: platform/sparx
 
       - name: Check out Piggles inside it
         uses: actions/checkout@v4
