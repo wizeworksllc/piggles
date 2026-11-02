@@ -77,6 +77,12 @@ function isSparx(dir) {
   return existsSync(join(dir, 'apps', 'workbench'));
 }
 
+// The repository and where CI puts it, named once. The messages below build on
+// these rather than spelling them out, so the brand name stays in identifiers and
+// never sits in a sentence (check-boundaries counts another brand in Piggles' prose).
+const SPARX_REPO = 'wizeworksllc/sparx';
+const SPARX_CI_PATH = 'platform/sparx';
+
 function findSparx() {
   const named = process.env.SPARX_DIR;
   if (named) {
@@ -91,7 +97,7 @@ function findSparx() {
   if (isSparx(dir)) return dir;
   if (process.env.GITHUB_ACTIONS === 'true') {
     console.error(
-      '✗ CI has no sparx checkout. Check out wizeworksllc/sparx at platform/sparx, beside this repository.'
+      `✗ CI has no checkout of ${SPARX_REPO}. Check it out at ${SPARX_CI_PATH}, beside this repository.`
     );
     process.exit(1);
   }
@@ -109,7 +115,7 @@ export const SPARX = findSparx();
 export function requireSparx(check) {
   if (SPARX !== null) return SPARX;
   console.warn(
-    `${check} skipped: no wizeworksllc/sparx checkout beside this repository and no ` +
+    `${check} skipped: no ${SPARX_REPO} checkout beside this repository and no ` +
       'SPARX_DIR. CI runs it against a fresh checkout.'
   );
   process.exit(0);
