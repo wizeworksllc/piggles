@@ -41,7 +41,7 @@ export async function purchaseDomain(input: PendingDomain): Promise<{ host: stri
 }
 
 // ── Step 5 — Payments ────────────────────────────────────────────────────────
-// Stripe Connect EXPRESS (the same model as Settings → Payments). The hosted
+// Stripe Connect, Stripe-hosted (the same model as Settings → Payments). The hosted
 // Account Link opens in a popup, not a full-page redirect, so the in-page
 // onboarding keeps its state; the popup returns to /onboarding/stripe-callback,
 // which postMessages a "done" signal. There is no OAuth code to exchange — the
