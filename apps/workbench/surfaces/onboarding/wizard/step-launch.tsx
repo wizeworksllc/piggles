@@ -202,7 +202,7 @@ export function StepLaunch({
         <ValuePoint
           icon={<Icon glyph={faReceipt} className="text-module size-4" aria-hidden />}
           title="One login, one invoice"
-          body="One flat price with every app in it: no per-seat fees and no upgrade button between you and a feature. Card payments through the Stripe account you connect here carry one flat 0.5% fee."
+          body="One flat price with every app in it: no per-seat fees and no upgrade button between you and a feature. Card payments through the Stripe account you connect here carry only Stripe’s card fee: Piggles adds nothing."
         />
         <ValuePoint
           icon={<Icon glyph={faArrowTrendUp} className="text-module size-4" aria-hidden />}
