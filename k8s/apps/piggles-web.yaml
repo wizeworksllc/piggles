@@ -81,11 +81,11 @@ spec:
             # leaves the app running and untraced in the cloud rather than failing.
             - name: WIZELENS_ENABLED
               value: 'true'
-            - name: WIZELENS_HUB
+            - name: WIZELENS_ENDPOINT
               value: https://app.wizelens.com
             - name: WIZELENS_SAMPLE_RATE
               value: '0.25'
-            - name: WIZELENS_HUB_TOKEN
+            - name: WIZELENS_TOKEN
               # ONE key, by name: this pod mounts no Secret wholesale.
               valueFrom:
                 secretKeyRef:
