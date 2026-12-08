@@ -41,7 +41,7 @@ import { DocumentFigure } from '@/components/marketing/hero/document-figure';
 //   • Sales channels and suppliers — wizeworks/packages/channels, packages/dropship.
 //   • Shipping, tax, dropship, AI — wizeworks/packages/integration-framework's provider
 //     kinds and the descriptors registered against packages/integrations.
-//   • Mailgun, Twilio, Stripe, PayPal, PostHog, Cloudflare — named across
+//   • Resend, Mailgun, Twilio, Stripe, PayPal, PostHog, Cloudflare — named across
 //     packages/* and services/*. PostHog was workbench-only (lib/analytics.ts)
 //     and is no longer: it also runs on THIS site, behind the consent bar
 //     (components/posthog-provider.tsx). Its row below says so.
@@ -141,8 +141,8 @@ const ALWAYS = [
     why: 'Take the money. Your subscription goes through them, and so do your own customers’ payments if you sell. They see the card; we see a token and the fact that it worked.',
   },
   {
-    who: 'Mailgun',
-    why: `Delivers the mail Piggles sends on your behalf (order confirmations, booking reminders, password resets, and anything you send from Messages) from ${PRODUCT.email}.`,
+    who: 'Resend and Mailgun',
+    why: `Deliver the mail Piggles sends on your behalf (order confirmations, booking reminders, password resets, and anything you send from Messages) from ${PRODUCT.email}. Resend is our email service; Mailgun still sends for addresses not yet moved to it.`,
   },
   {
     who: 'Twilio',

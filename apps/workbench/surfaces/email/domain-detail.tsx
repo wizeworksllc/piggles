@@ -39,7 +39,13 @@ import {
   Text,
   useToast,
 } from '@wizeworks/silicaui-react';
-import { faArrowsRotate, faPlus, faStar, faTrashCan } from '@fortawesome/pro-solid-svg-icons';
+import {
+  faArrowRightArrowLeft,
+  faArrowsRotate,
+  faPlus,
+  faStar,
+  faTrashCan,
+} from '@fortawesome/pro-solid-svg-icons';
 import { Icon } from '@piggles/ui';
 import { CopyValue } from '../../components/copy-value';
 import { useConfirm } from '../../lib/confirm';
@@ -58,6 +64,7 @@ import {
   sendingDomainState,
   useDeleteSendingDomain,
   useEmailSettings,
+  useMoveSendingDomain,
   useProvisionSendingDomain,
   useSendingDomain,
   useSetDefaultSendingDomain,
@@ -284,6 +291,7 @@ function ManageSendingAddress({ ctx, id }: { ctx: SurfaceContext; id: string }) 
   const verify = useVerifySendingDomain(id);
   const setDefault = useSetDefaultSendingDomain(id);
   const remove = useDeleteSendingDomain(id);
+  const move = useMoveSendingDomain(id);
   const rights = useManageRights();
   const locked = rights.known && !rights.canManage;
 
@@ -362,6 +370,32 @@ function ManageSendingAddress({ ctx, id }: { ctx: SurfaceContext; id: string }) 
       onError: (error) => {
         toast.add({
           title: 'Could not set the default',
+          description: emailDomainErrorMessage(error, 'Nothing was changed.'),
+          type: 'error',
+        });
+      },
+    });
+  };
+
+  const onMove = async () => {
+    const ok = await confirm({
+      title: `Move ${domain.domain} to the new email service?`,
+      description: `Piggles now sends email through a new service. After the move, you add a new set of DNS records for ${domain.domain}. Until they are checked, your email still goes out, from the Piggles address, and replies still come to you.`,
+      confirmLabel: 'Move this address',
+      cancelLabel: 'Not now',
+    });
+    if (!ok) return;
+    move.mutate(undefined, {
+      onSuccess: () => {
+        toast.add({
+          title: `${domain.domain} moved`,
+          description: 'Add the new DNS records below, then check them.',
+          type: 'success',
+        });
+      },
+      onError: (error) => {
+        toast.add({
+          title: 'Could not move this address',
           description: emailDomainErrorMessage(error, 'Nothing was changed.'),
           type: 'error',
         });
@@ -449,6 +483,19 @@ function ManageSendingAddress({ ctx, id }: { ctx: SurfaceContext; id: string }) 
           locked
             ? []
             : [
+                ...(domain.movable
+                  ? [
+                      {
+                        label: 'Move to new email service',
+                        title: 'Move this address to the email service Piggles now uses',
+                        icon: faArrowRightArrowLeft,
+                        loading: move.isPending,
+                        onClick: () => {
+                          void onMove();
+                        },
+                      },
+                    ]
+                  : []),
                 {
                   label: 'Remove',
                   title: 'Remove this address',
